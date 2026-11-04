@@ -1,0 +1,18 @@
+Δ log-loss modèle − marché : -0.0041  IC95 [-0.0061, -0.0020]
+
+Simple gagnant « valeur » : on joue 1 € quand p_modèle × cote > seuil
+| Seuil | Paris | Gagnants | ROI | IC95 ROI |
+|---|---|---|---|---|
+| 1.0 | 2223 | 479 | -7.2% | [-15.6%, +1.8%] |
+| 1.05 | 587 | 113 | -7.1% | [-24.8%, +11.7%] |
+| 1.1 | 172 | 24 | -36.0% | [-60.9%, -7.7%] |
+
+ROI d'un simple gagnant systématique par tranche de cote (marché) :
+            paris    roi
+tranche                 
+(1, 2]       2223 -0.108
+(2, 4]      11477 -0.113
+(4, 8]      22428 -0.160
+(8, 15]     28277 -0.192
+(15, 30]    24710 -0.231
+(30, 1000]  39548 -0.415

@@ -1,0 +1,475 @@
+<title>Pronostics du jour</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Mise en page : une colonne façon programme de courses, tableau des partants au centre */
+:root { --bg:#f3f5f1; --paper:#ffffff; --ink:#15302a; --muted:#5d6f69; --line:#d9e0db; --accent:#b5651d; --tint:#e8efe9; --ok:#2f7d4f; --ko:#a33a3a;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1a17; --paper:#15231f; --ink:#e6eee9; --muted:#9db0a8; --line:#2a3b35; --accent:#e0954f; --tint:#1d3029; --ok:#5fbf86; --ko:#e07b7b; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#0f1a17; --paper:#15231f; --ink:#e6eee9; --muted:#9db0a8; --line:#2a3b35; --accent:#e0954f; --tint:#1d3029; --ok:#5fbf86; --ko:#e07b7b; color-scheme:dark }
+body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:24px 48px; }
+main { max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:28px; }
+.top { display:flex; flex-direction:column; gap:4px; }
+.top h1 { font-family:var(--display); font-size:clamp(2.2rem, 7vw, 3.4rem); line-height:1; margin:0; letter-spacing:.01em; text-wrap:balance; }
+.top p { margin:0; color:var(--muted); }
+.eyebrow { font-family:var(--mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0; }
+.course, .suivi { background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:20px; display:flex; flex-direction:column; gap:12px; min-width:0; }
+.ch { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:flex-end; border-bottom:2px solid var(--ink); padding-bottom:12px; }
+h2 { font-family:var(--display); font-size:2rem; margin:0; line-height:1.05; }
+h3 { font-family:var(--display); font-size:1.25rem; margin:8px 0 0; letter-spacing:.02em; }
+dl { display:flex; flex-wrap:wrap; gap:6px 18px; margin:0; }
+dl div { display:flex; gap:6px; align-items:baseline; }
+dt { font-size:.85rem; color:var(--muted); }
+dd { margin:0; font-family:var(--mono); font-size:1rem; }
+.scroll { overflow-x:auto; }
+.tab { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.95rem; }
+.tab th { text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.tab td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+.tab .r { text-align:right; white-space:nowrap; }
+tr.in8 td { background:var(--tint); }
+.rk { color:var(--muted); font-family:var(--mono); font-size:.85rem; }
+.num { display:inline-grid; place-items:center; min-width:1.9em; height:1.9em; border-radius:4px; background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:.85rem; }
+.nom { font-weight:600; }
+.barcell { display:flex; align-items:center; gap:8px; min-width:150px; }
+.bar { flex:1; height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+.bar i { display:block; height:100%; background:var(--accent); }
+.barcell span { font-family:var(--mono); font-size:.85rem; min-width:3.2em; text-align:right; }
+.tag { font-weight:400; font-size:.72rem; padding:1px 6px; border-radius:3px; margin-left:4px; white-space:nowrap; }
+.tag.up { color:var(--ok); border:1px solid var(--ok); } .tag.down { color:var(--muted); border:1px solid var(--line); }
+.mono { font-family:var(--mono); font-size:.9rem; }
+.note { color:var(--muted); font-size:.88rem; margin:0; max-width:68ch; }
+.combis { margin:0; padding-left:1.4em; display:grid; gap:4px; }
+.combis small { color:var(--muted); margin-left:6px; }
+.chip { font-size:.75rem; padding:2px 8px; border-radius:10px; font-weight:600; }
+.chip.ok { color:var(--paper); background:var(--ok); } .chip.ko { color:var(--ko); border:1px solid var(--ko); }
+footer { color:var(--muted); font-size:.82rem; max-width:68ch; display:grid; gap:6px; }
+
+h4 { font-family:var(--display); font-size:1.3rem; margin:0; line-height:1.1; }
+.nav { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.pill { font-family:var(--mono); font-size:.78rem; padding:4px 10px; border-radius:14px; border:1px solid var(--line); color:var(--ink); text-decoration:none; background:var(--paper); }
+.pill.q { background:var(--accent); color:var(--paper); border-color:var(--accent); }
+.pill:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.reunion { display:flex; flex-direction:column; gap:12px; }
+.rh { border-bottom:2px solid var(--ink); padding-bottom:4px; }
+.reunion .course .ch { border-bottom-width:1px; }
+.reperes { margin:0; padding-left:1.1em; display:grid; gap:2px; font-size:.92rem; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+.kpis div { display:flex; flex-direction:column; border-top:2px solid var(--accent); padding-top:6px; }
+.kpis b { font-family:var(--display); font-size:1.8rem; line-height:1; font-variant-numeric:tabular-nums; }
+.kpis span { color:var(--muted); font-size:.8rem; }
+
+/* Sur téléphone : chaque cheval devient une fiche avec ses valeurs étiquetées « Cote : 6,8 » */
+@media (max-width: 560px) {
+  .tab.ch-tab thead { display:none; }
+  .tab.ch-tab tr { display:grid; grid-template-columns:auto auto 1fr; gap:2px 10px; padding:8px 4px; border-bottom:1px solid var(--line); }
+  .tab.ch-tab td { border:0; padding:0; }
+  .tab.ch-tab td.nom { grid-column:3; }
+  .tab.ch-tab td[data-l] { grid-column:1 / -1; display:flex; gap:6px; align-items:center; text-align:left; padding-left:4px; }
+  .tab.ch-tab td[data-l]::before { content:attr(data-l); color:var(--muted); font-size:.85rem; min-width:7.5em; }
+  .tab.ch-tab td.barcell { min-width:0; }
+}
+
+@media (max-width: 560px) {
+  .tab.champs tr { grid-template-columns:1fr; }
+  .tab.champs td.nom { grid-column:1; }
+  .tab.champs td[data-l]::before { min-width:9.5em; }
+}
+
+.choix { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:8px 10px; align-items:center; margin-top:12px; max-width:560px; }
+.choix label { font-size:.9rem; color:var(--muted); }
+.choix select { font:inherit; font-size:.95rem; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); min-width:0; width:100%; }
+.choix select:focus-visible, button.pill:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.choix button { grid-column:1 / -1; justify-self:start; cursor:pointer; font:inherit; font-family:var(--mono); font-size:.8rem; }
+.arrivee { border:2px solid var(--accent); border-radius:6px; padding:12px 14px; display:grid; gap:8px; }
+.arrivee h3 { margin:0; }
+.arr { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.arr li { display:grid; justify-items:center; gap:2px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; min-width:3.6em; }
+.arr li .pl { font-family:var(--mono); font-size:.75rem; color:var(--muted); }
+.arr li small { font-size:.75rem; color:var(--muted); white-space:nowrap; }
+.arr li.vu { background:var(--tint); border-color:var(--ok); }
+.arr li.vu small { color:var(--ok); font-weight:600; }
+</style>
+<main>
+<div class="top"><p class="eyebrow">Pronostic statistique · mis à jour le 04/11/2026 à 13h53</p><h1>Courses du mercredi 04 novembre 2026</h1>
+<p>Toutes les courses françaises, quinté en tête. Probabilités calculées à partir des cotes PMU, des masses d'enjeux et d'un modèle appris sur 56 000 courses depuis 2023.</p>
+<div class="choix"><label for="sel-reunion">Réunion :</label><select id="sel-reunion"></select>
+<label for="sel-course">Course :</label><select id="sel-course"></select>
+<button id="btn-quinte" type="button" class="pill q">Voir le quinté</button></div></div>
+<section class="course" id="r1c2" data-r="1"><header class="ch"><div><p class="eyebrow">R1C2 · Quinté+</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>13h55</dd></div><div><dt>Discipline :</dt><dd>Trot attelé</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>12</dd></div></dl></header><h3>Classement par chance de finir dans les 5</h3><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class="in8"><td class="rk">1</td><td><span class="num">12</span></td>
+<td class="nom">IBISCUS MAN <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">3,0</td><td class="r" data-l="Gagner :">28,3 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>74 %</span></td></tr><tr class="in8"><td class="rk">2</td><td><span class="num">7</span></td>
+<td class="nom">KARNAC WOOD <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">4,2</td><td class="r" data-l="Gagner :">20,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:93%"></i></div><span>68 %</span></td></tr><tr class="in8"><td class="rk">3</td><td><span class="num">6</span></td>
+<td class="nom">JENTIL DIESCHOOT </td><td class="r" data-l="Cote :">8,1</td><td class="r" data-l="Gagner :">10,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:77%"></i></div><span>56 %</span></td></tr><tr class="in8"><td class="rk">4</td><td><span class="num">1</span></td>
+<td class="nom">JERENAL D&#x27;HAMELINE </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">8,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:68%"></i></div><span>50 %</span></td></tr><tr class="in8"><td class="rk">5</td><td><span class="num">8</span></td>
+<td class="nom">KELLE BEAUTE </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">8,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:62%"></i></div><span>45 %</span></td></tr><tr class="in8"><td class="rk">6</td><td><span class="num">10</span></td>
+<td class="nom">JE REVE DU BOIS </td><td class="r" data-l="Cote :">14,0</td><td class="r" data-l="Gagner :">6,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:57%"></i></div><span>42 %</span></td></tr><tr class="in8"><td class="rk">7</td><td><span class="num">11</span></td>
+<td class="nom">HORATIUS D&#x27;ELA </td><td class="r" data-l="Cote :">13,0</td><td class="r" data-l="Gagner :">6,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:56%"></i></div><span>41 %</span></td></tr><tr class="in8"><td class="rk">8</td><td><span class="num">9</span></td>
+<td class="nom">HARMONY LA NUIT </td><td class="r" data-l="Cote :">12,0</td><td class="r" data-l="Gagner :">6,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:55%"></i></div><span>40 %</span></td></tr><tr class=""><td class="rk">9</td><td><span class="num">3</span></td>
+<td class="nom">HAPPY FACE </td><td class="r" data-l="Cote :">25,0</td><td class="r" data-l="Gagner :">2,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:42%"></i></div><span>31 %</span></td></tr><tr class=""><td class="rk">10</td><td><span class="num">2</span></td>
+<td class="nom">IDOLE DE MEAT <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">66,0</td><td class="r" data-l="Gagner :">0,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:24%"></i></div><span>18 %</span></td></tr><tr class=""><td class="rk">11</td><td><span class="num">5</span></td>
+<td class="nom">JANE AIMEE <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">84,0</td><td class="r" data-l="Gagner :">0,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:24%"></i></div><span>18 %</span></td></tr><tr class=""><td class="rk">12</td><td><span class="num">4</span></td>
+<td class="nom">HAPPY DANOVER <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">66,0</td><td class="r" data-l="Gagner :">0,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:23%"></i></div><span>17 %</span></td></tr></tbody></table></div>
+<p class="note">Les 8 premiers (fond teinté) forment le champ réduit conseillé. « Placé très joué » : les parieurs du simple placé misent beaucoup plus sur ce cheval que ceux du gagnant, un bon signe pour les places.</p>
+<h3>Champs réduits</h3><div class="scroll"><table class="tab ch-tab champs"><thead><tr><th>Chevaux pris</th><th class="r">Quinté désordre</th><th class="r">Quarté désordre</th><th class="r">Tiercé désordre</th><th class="r">2 sur 4</th></tr></thead><tbody><tr><td class="nom"><b>3 chevaux :</b> <span class="mono">12-7-6</span></td>
+<td class="r" data-l="Quinté désordre :">—</td><td class="r" data-l="Quarté désordre :">—</td><td class="r" data-l="Tiercé désordre :">6,2 %</td><td class="r" data-l="2 sur 4 :">67 %</td></tr><tr><td class="nom"><b>4 chevaux :</b> <span class="mono">12-7-6-1</span></td>
+<td class="r" data-l="Quinté désordre :">—</td><td class="r" data-l="Quarté désordre :">3,1 %</td><td class="r" data-l="Tiercé désordre :">15,3 %</td><td class="r" data-l="2 sur 4 :">83 %</td></tr><tr><td class="nom"><b>5 chevaux :</b> <span class="mono">12-7-6-1-8</span></td>
+<td class="r" data-l="Quinté désordre :">1,6 %</td><td class="r" data-l="Quarté désordre :">9,6 %</td><td class="r" data-l="Tiercé désordre :">26,7 %</td><td class="r" data-l="2 sur 4 :">92 %</td></tr><tr><td class="nom"><b>6 chevaux :</b> <span class="mono">12-7-6-1-8-10</span></td>
+<td class="r" data-l="Quinté désordre :">6,4 %</td><td class="r" data-l="Quarté désordre :">19,8 %</td><td class="r" data-l="Tiercé désordre :">39,2 %</td><td class="r" data-l="2 sur 4 :">97 %</td></tr><tr><td class="nom"><b>7 chevaux :</b> <span class="mono">12-7-6-1-8-10-11</span></td>
+<td class="r" data-l="Quinté désordre :">16,3 %</td><td class="r" data-l="Quarté désordre :">34,4 %</td><td class="r" data-l="Tiercé désordre :">54,3 %</td><td class="r" data-l="2 sur 4 :">99 %</td></tr><tr><td class="nom"><b>8 chevaux :</b> <span class="mono">12-7-6-1-8-10-11-9</span></td>
+<td class="r" data-l="Quinté désordre :">33,6 %</td><td class="r" data-l="Quarté désordre :">54,6 %</td><td class="r" data-l="Tiercé désordre :">72,4 %</td><td class="r" data-l="2 sur 4 :">100 %</td></tr></tbody></table></div><p class="note">Probabilité que l'arrivée soit entièrement couverte par les chevaux pris. 8 chevaux = 56 combinaisons au quinté.</p>
+<h3>Combinaisons les plus probables</h3><ol class="combis"><li><span class="mono">1-6-7-8-12</span> <small>1,61 %</small></li><li><span class="mono">1-6-7-10-12</span> <small>1,43 %</small></li><li><span class="mono">1-6-7-11-12</span> <small>1,35 %</small></li><li><span class="mono">1-6-7-9-12</span> <small>1,34 %</small></li><li><span class="mono">6-7-8-10-12</span> <small>1,24 %</small></li></ol></section>
+<section class="course" id="r1c1" data-r="1"><header class="ch"><div><p class="eyebrow">R1C1</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>13h10</dd></div><div><dt>Discipline :</dt><dd>Trot monté</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>15</dd></div></dl></header><div class="arrivee"><h3>Arrivée : <span class="mono">14-4-16-13-2</span></h3><ol class="arr"><li class="vu"><span class="pl">1<sup>er</sup></span><span class="num">14</span><small>rang 1</small></li><li class=""><span class="pl">2<sup>e</sup></span><span class="num">4</span><small>rang 11</small></li><li class=""><span class="pl">3<sup>e</sup></span><span class="num">16</span><small>rang 10</small></li></ol><p class="note">Sous chaque cheval, son rang dans le classement de l'outil (en couleur : dans les 5 premiers de l'outil).</p><ul class="reperes"><li>1er choix <b class="mono">14</b> : 1<sup>er</sup> (placé)</li><li>2 sur 4 <b class="mono">14-15</b> : <span class="chip ko">perdu</span></li><li>Tiercé avec 5 chevaux : <span class="chip ko">1 sur 3</span></li></ul></div><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">14</span></td>
+<td class="nom">LADY DE L&#x27;ELLE </td><td class="r" data-l="Cote :">6,0</td><td class="r" data-l="Gagner :">15,3 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>60 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">15</span></td>
+<td class="nom">LAMIRAL D&#x27;ERABLE </td><td class="r" data-l="Cote :">6,0</td><td class="r" data-l="Gagner :">14,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:85%"></i></div><span>51 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">9</span></td>
+<td class="nom">LOVE ME DE MALIGUE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">6,7</td><td class="r" data-l="Gagner :">13,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:79%"></i></div><span>47 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">10</span></td>
+<td class="nom">LOU DU BOUILLON </td><td class="r" data-l="Cote :">6,6</td><td class="r" data-l="Gagner :">11,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:77%"></i></div><span>46 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">13</span></td>
+<td class="nom">LEGENDE DEL PHEDO </td><td class="r" data-l="Cote :">13,0</td><td class="r" data-l="Gagner :">6,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:61%"></i></div><span>37 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">6</span></td>
+<td class="nom">LIBERTY ISLAND </td><td class="r" data-l="Cote :">13,0</td><td class="r" data-l="Gagner :">6,4 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:59%"></i></div><span>35 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">14</b> (43 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">14-15</b> (20 %)</li><li>Couplé placé : <b class="mono">14-15</b> (12 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">14-15-9-10-13</b> (12 %)</li></ul></section><section class="course" id="r1c3" data-r="1"><header class="ch"><div><p class="eyebrow">R1C3</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>14h30</dd></div><div><dt>Discipline :</dt><dd>Trot attelé</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>16</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">16</span></td>
+<td class="nom">KEMILLA DE BRION </td><td class="r" data-l="Cote :">3,8</td><td class="r" data-l="Gagner :">25,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>69 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">14</span></td>
+<td class="nom">JOISO POKER PRO </td><td class="r" data-l="Cote :">8,5</td><td class="r" data-l="Gagner :">10,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:65%"></i></div><span>45 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">11</span></td>
+<td class="nom">IRON MAN </td><td class="r" data-l="Cote :">7,5</td><td class="r" data-l="Gagner :">11,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:65%"></i></div><span>45 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">8</span></td>
+<td class="nom">HOBBY DE L&#x27;EVRE </td><td class="r" data-l="Cote :">9,5</td><td class="r" data-l="Gagner :">7,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:57%"></i></div><span>39 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">1</span></td>
+<td class="nom">KELROC </td><td class="r" data-l="Cote :">12,0</td><td class="r" data-l="Gagner :">6,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:51%"></i></div><span>36 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">12</span></td>
+<td class="nom">INKERMAN DE PLAY </td><td class="r" data-l="Cote :">16,0</td><td class="r" data-l="Gagner :">5,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:50%"></i></div><span>34 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">16</b> (55 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">16-14</b> (22 %)</li><li>Couplé placé : <b class="mono">16-14</b> (14 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">16-14-11-8-1</b> (11 %)</li></ul></section><section class="course" id="r1c4" data-r="1"><header class="ch"><div><p class="eyebrow">R1C4</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>15h05</dd></div><div><dt>Discipline :</dt><dd>Trot attelé</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>16</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">16</span></td>
+<td class="nom">NELSON EMGE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">1,6</td><td class="r" data-l="Gagner :">55,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>92 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">12</span></td>
+<td class="nom">NARCO DU CHATELET </td><td class="r" data-l="Cote :">6,5</td><td class="r" data-l="Gagner :">12,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:70%"></i></div><span>65 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">14</span></td>
+<td class="nom">NONONINO </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">7,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:57%"></i></div><span>53 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">13</span></td>
+<td class="nom">NONEKA </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">7,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:52%"></i></div><span>48 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">10</span></td>
+<td class="nom">NAEL D&#x27;AVEL </td><td class="r" data-l="Cote :">14,0</td><td class="r" data-l="Gagner :">5,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:45%"></i></div><span>41 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">15</span></td>
+<td class="nom">NELSON DE CHANLECY </td><td class="r" data-l="Cote :">19,0</td><td class="r" data-l="Gagner :">4,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:44%"></i></div><span>41 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">16</b> (85 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">16-12</b> (50 %)</li><li>Couplé placé : <b class="mono">16-12</b> (37 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">16-12-14-13-10</b> (34 %)</li></ul></section><section class="course" id="r1c5" data-r="1"><header class="ch"><div><p class="eyebrow">R1C5</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>15h40</dd></div><div><dt>Discipline :</dt><dd>Trot attelé</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>16</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">9</span></td>
+<td class="nom">JUILLET <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">4,3</td><td class="r" data-l="Gagner :">20,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>55 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">13</span></td>
+<td class="nom">KETBERNY </td><td class="r" data-l="Cote :">6,3</td><td class="r" data-l="Gagner :">14,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:98%"></i></div><span>54 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">2</span></td>
+<td class="nom">KELLY DU LUPIN </td><td class="r" data-l="Cote :">9,3</td><td class="r" data-l="Gagner :">9,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:89%"></i></div><span>49 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">15</span></td>
+<td class="nom">KRAKEN CASTELETS </td><td class="r" data-l="Cote :">9,2</td><td class="r" data-l="Gagner :">9,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:76%"></i></div><span>42 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">8</span></td>
+<td class="nom">KANELLE DE TILLARD </td><td class="r" data-l="Cote :">10,0</td><td class="r" data-l="Gagner :">8,9 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:72%"></i></div><span>40 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">6</span></td>
+<td class="nom">KIWI A TROIS </td><td class="r" data-l="Cote :">10,0</td><td class="r" data-l="Gagner :">8,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:70%"></i></div><span>38 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">9</b> (42 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">9-13</b> (21 %)</li><li>Couplé placé : <b class="mono">9-13</b> (13 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">9-13-2-15-8</b> (12 %)</li></ul></section><section class="course" id="r1c6" data-r="1"><header class="ch"><div><p class="eyebrow">R1C6</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>16h15</dd></div><div><dt>Discipline :</dt><dd>Trot monté</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>13</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">7</span></td>
+<td class="nom">JUST BIRD </td><td class="r" data-l="Cote :">3,4</td><td class="r" data-l="Gagner :">26,4 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>74 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">12</span></td>
+<td class="nom">JIMINY CRICKET </td><td class="r" data-l="Cote :">5,0</td><td class="r" data-l="Gagner :">18,9 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:91%"></i></div><span>67 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">8</span></td>
+<td class="nom">JOSELITO DU VIVIER <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">6,4</td><td class="r" data-l="Gagner :">13,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:73%"></i></div><span>54 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">10</span></td>
+<td class="nom">HOLD THE LINE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">6,7</td><td class="r" data-l="Gagner :">11,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:65%"></i></div><span>48 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">13</span></td>
+<td class="nom">ISOCRATE D&#x27;ELA </td><td class="r" data-l="Cote :">12,0</td><td class="r" data-l="Gagner :">7,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:57%"></i></div><span>42 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">4</span></td>
+<td class="nom">JACADI BROUETS <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">19,0</td><td class="r" data-l="Gagner :">4,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:54%"></i></div><span>40 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">7</b> (59 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">7-12</b> (38 %)</li><li>Couplé placé : <b class="mono">7-12</b> (26 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">7-12-8-10-13</b> (26 %)</li></ul></section><section class="course" id="r1c7" data-r="1"><header class="ch"><div><p class="eyebrow">R1C7</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>16h50</dd></div><div><dt>Discipline :</dt><dd>Trot attelé</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>18</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">13</span></td>
+<td class="nom">MATCH BOCNEUF <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">2,3</td><td class="r" data-l="Gagner :">37,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>80 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">17</span></td>
+<td class="nom">MIRAKALU MANAZIF </td><td class="r" data-l="Cote :">2,9</td><td class="r" data-l="Gagner :">30,4 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:97%"></i></div><span>78 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">9</span></td>
+<td class="nom">MISTRAL JANEIRO </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">7,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:56%"></i></div><span>45 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">10</span></td>
+<td class="nom">MIKADO CASTELETS </td><td class="r" data-l="Cote :">20,0</td><td class="r" data-l="Gagner :">4,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:44%"></i></div><span>35 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">16</span></td>
+<td class="nom">MACANA MONNERIE <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">29,0</td><td class="r" data-l="Gagner :">2,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:38%"></i></div><span>30 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">8</span></td>
+<td class="nom">MALICE DE FRECA </td><td class="r" data-l="Cote :">28,0</td><td class="r" data-l="Gagner :">3,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:37%"></i></div><span>30 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">13</b> (71 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">13-17</b> (54 %)</li><li>Couplé placé : <b class="mono">13-17</b> (44 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">13-17-9-10-16</b> (23 %)</li></ul></section><section class="course" id="r1c8" data-r="1"><header class="ch"><div><p class="eyebrow">R1C8</p><h2>NANTES</h2></div>
+<dl><div><dt>Départ :</dt><dd>17h25</dd></div><div><dt>Discipline :</dt><dd>Trot attelé</dd></div>
+<div><dt>Distance :</dt><dd>3000 m</dd></div><div><dt>Partants :</dt><dd>17</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">15</span></td>
+<td class="nom">LIBRIO BELLO <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">1,6</td><td class="r" data-l="Gagner :">57,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>93 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">13</span></td>
+<td class="nom">L&#x27;ATOLL <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">12,0</td><td class="r" data-l="Gagner :">7,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:62%"></i></div><span>57 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">7</span></td>
+<td class="nom">LEADER ATOUT <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">5,9</td><td class="r" data-l="Gagner :">13,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:57%"></i></div><span>53 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">10</span></td>
+<td class="nom">LOIC D&#x27;AVEL </td><td class="r" data-l="Cote :">12,0</td><td class="r" data-l="Gagner :">6,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:50%"></i></div><span>47 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">6</span></td>
+<td class="nom">LAMENTIN </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">6,3 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:48%"></i></div><span>45 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">11</span></td>
+<td class="nom">LORD DE CHENU </td><td class="r" data-l="Cote :">42,0</td><td class="r" data-l="Gagner :">1,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:26%"></i></div><span>24 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">15</b> (87 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">15-13</b> (42 %)</li><li>Couplé placé : <b class="mono">15-13</b> (29 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">15-13-7-10-6</b> (33 %)</li></ul></section><section class="course" id="r3c1" data-r="3"><header class="ch"><div><p class="eyebrow">R3C1</p><h2>AUTEUIL</h2></div>
+<dl><div><dt>Départ :</dt><dd>11h42</dd></div><div><dt>Discipline :</dt><dd>Obstacle</dd></div>
+<div><dt>Distance :</dt><dd>4400 m</dd></div><div><dt>Partants :</dt><dd>7</dd></div></dl></header><div class="arrivee"><h3>Arrivée : <span class="mono">4-6-2-5-3</span></h3><ol class="arr"><li class="vu"><span class="pl">1<sup>er</sup></span><span class="num">4</span><small>rang 1</small></li><li class="vu"><span class="pl">2<sup>e</sup></span><span class="num">6</span><small>rang 5</small></li><li class=""><span class="pl">3<sup>e</sup></span><span class="num">2</span><small>rang 6</small></li></ol><p class="note">Sous chaque cheval, son rang dans le classement de l'outil (en couleur : dans les 5 premiers de l'outil).</p><ul class="reperes"><li>1er choix <b class="mono">4</b> : 1<sup>er</sup> (placé)</li><li>2 sur 4 <b class="mono">4-1</b> : <span class="chip ko">perdu</span></li><li>Tiercé avec 5 chevaux : <span class="chip ko">2 sur 3</span></li></ul></div><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 3</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">4</span></td>
+<td class="nom">DUNSTALL RAMBLER </td><td class="r" data-l="Cote :">3,2</td><td class="r" data-l="Gagner :">29,1 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:100%"></i></div><span>68 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">1</span></td>
+<td class="nom">KIDNAPPEUR </td><td class="r" data-l="Cote :">4,8</td><td class="r" data-l="Gagner :">17,8 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:79%"></i></div><span>54 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">3</span></td>
+<td class="nom">LINGOT DE MEE </td><td class="r" data-l="Cote :">5,6</td><td class="r" data-l="Gagner :">15,8 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:73%"></i></div><span>50 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">7</span></td>
+<td class="nom">LEWIS DU SEUIL <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">5,9</td><td class="r" data-l="Gagner :">12,6 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:53%"></i></div><span>36 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">6</span></td>
+<td class="nom">LESTRU </td><td class="r" data-l="Cote :">9,0</td><td class="r" data-l="Gagner :">8,7 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:50%"></i></div><span>34 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">2</span></td>
+<td class="nom">KARAM LE ROUGE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">8,4</td><td class="r" data-l="Gagner :">10,0 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:45%"></i></div><span>31 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">4</b> (68 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">4-1</b> (55 %)</li><li>Couplé placé : <b class="mono">4-1</b> (33 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">4-1-3-7-6</b> (48 %)</li></ul></section><section class="course" id="r3c2" data-r="3"><header class="ch"><div><p class="eyebrow">R3C2</p><h2>AUTEUIL</h2></div>
+<dl><div><dt>Départ :</dt><dd>12h17</dd></div><div><dt>Discipline :</dt><dd>Obstacle</dd></div>
+<div><dt>Distance :</dt><dd>3500 m</dd></div><div><dt>Partants :</dt><dd>7</dd></div></dl></header><div class="arrivee"><h3>Arrivée : <span class="mono">1-3-7-2-4</span></h3><ol class="arr"><li class="vu"><span class="pl">1<sup>er</sup></span><span class="num">1</span><small>rang 3</small></li><li class="vu"><span class="pl">2<sup>e</sup></span><span class="num">3</span><small>rang 1</small></li><li class=""><span class="pl">3<sup>e</sup></span><span class="num">7</span><small>rang 7</small></li></ol><p class="note">Sous chaque cheval, son rang dans le classement de l'outil (en couleur : dans les 5 premiers de l'outil).</p><ul class="reperes"><li>1er choix <b class="mono">3</b> : 2<sup>e</sup> (placé)</li><li>2 sur 4 <b class="mono">3-4</b> : <span class="chip ko">perdu</span></li><li>Tiercé avec 5 chevaux : <span class="chip ko">2 sur 3</span></li></ul></div><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 3</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">3</span></td>
+<td class="nom">NOUVEAUTHAIX ALLEN </td><td class="r" data-l="Cote :">3,6</td><td class="r" data-l="Gagner :">25,7 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:100%"></i></div><span>66 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">4</span></td>
+<td class="nom">NELSON DU SEUIL </td><td class="r" data-l="Cote :">5,6</td><td class="r" data-l="Gagner :">16,0 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:77%"></i></div><span>51 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">1</span></td>
+<td class="nom">SAINT SAVIN <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">4,5</td><td class="r" data-l="Gagner :">16,4 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:67%"></i></div><span>44 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">5</span></td>
+<td class="nom">NEVERLAND DU CLOS <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">6,3</td><td class="r" data-l="Gagner :">14,6 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:64%"></i></div><span>43 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">2</span></td>
+<td class="nom">SPANISH BOY </td><td class="r" data-l="Cote :">8,0</td><td class="r" data-l="Gagner :">9,8 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:52%"></i></div><span>34 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">6</span></td>
+<td class="nom">L&#x27;ELEGANCE </td><td class="r" data-l="Cote :">10,0</td><td class="r" data-l="Gagner :">8,0 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:46%"></i></div><span>31 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">3</b> (66 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">3-4</b> (52 %)</li><li>Couplé placé : <b class="mono">3-4</b> (30 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">3-4-1-5-2</b> (45 %)</li></ul></section><section class="course" id="r3c3" data-r="3"><header class="ch"><div><p class="eyebrow">R3C3</p><h2>AUTEUIL</h2></div>
+<dl><div><dt>Départ :</dt><dd>12h55</dd></div><div><dt>Discipline :</dt><dd>Obstacle</dd></div>
+<div><dt>Distance :</dt><dd>4400 m</dd></div><div><dt>Partants :</dt><dd>6</dd></div></dl></header><div class="arrivee"><h3>Arrivée : <span class="mono">4-3-2-6-1</span></h3><ol class="arr"><li class="vu"><span class="pl">1<sup>er</sup></span><span class="num">4</span><small>rang 1</small></li><li class="vu"><span class="pl">2<sup>e</sup></span><span class="num">3</span><small>rang 3</small></li><li class="vu"><span class="pl">3<sup>e</sup></span><span class="num">2</span><small>rang 5</small></li></ol><p class="note">Sous chaque cheval, son rang dans le classement de l'outil (en couleur : dans les 5 premiers de l'outil).</p><ul class="reperes"><li>1er choix <b class="mono">4</b> : 1<sup>er</sup> (placé)</li><li>2 sur 4 <b class="mono">4-1</b> : <span class="chip ko">perdu</span></li><li>Tiercé avec 5 chevaux : <span class="chip ok">couvert</span></li></ul></div><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 3</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">4</span></td>
+<td class="nom">CALLISTO DU NORD <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">2,0</td><td class="r" data-l="Gagner :">45,5 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:100%"></i></div><span>82 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">1</span></td>
+<td class="nom">INLANDSIS </td><td class="r" data-l="Cote :">3,1</td><td class="r" data-l="Gagner :">28,4 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:91%"></i></div><span>75 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">3</span></td>
+<td class="nom">MON MILLESIME </td><td class="r" data-l="Cote :">6,4</td><td class="r" data-l="Gagner :">11,0 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:54%"></i></div><span>45 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">6</span></td>
+<td class="nom">BRESSLAND <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">10,0</td><td class="r" data-l="Gagner :">7,4 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:54%"></i></div><span>44 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">2</span></td>
+<td class="nom">KOFFI KOMET </td><td class="r" data-l="Cote :">14,0</td><td class="r" data-l="Gagner :">4,9 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:37%"></i></div><span>31 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">5</span></td>
+<td class="nom">LE VIOLONISTE <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">21,0</td><td class="r" data-l="Gagner :">2,8 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:28%"></i></div><span>23 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">4</b> (82 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">4-1</b> (79 %)</li><li>Couplé placé : <b class="mono">4-1</b> (60 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">4-1-3-6-2</b> (77 %)</li></ul></section><section class="course" id="r3c4" data-r="3"><header class="ch"><div><p class="eyebrow">R3C4</p><h2>AUTEUIL</h2></div>
+<dl><div><dt>Départ :</dt><dd>13h27</dd></div><div><dt>Discipline :</dt><dd>Obstacle</dd></div>
+<div><dt>Distance :</dt><dd>3900 m</dd></div><div><dt>Partants :</dt><dd>7</dd></div></dl></header><div class="arrivee"><h3>Arrivée : <span class="mono">3-1-4-7-8</span></h3><ol class="arr"><li class="vu"><span class="pl">1<sup>er</sup></span><span class="num">3</span><small>rang 1</small></li><li class="vu"><span class="pl">2<sup>e</sup></span><span class="num">1</span><small>rang 2</small></li><li class="vu"><span class="pl">3<sup>e</sup></span><span class="num">4</span><small>rang 4</small></li></ol><p class="note">Sous chaque cheval, son rang dans le classement de l'outil (en couleur : dans les 5 premiers de l'outil).</p><ul class="reperes"><li>1er choix <b class="mono">3</b> : 1<sup>er</sup> (placé)</li><li>2 sur 4 <b class="mono">3-1</b> : <span class="chip ok">gagné</span></li><li>Tiercé avec 5 chevaux : <span class="chip ok">couvert</span></li></ul></div><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 3</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">3</span></td>
+<td class="nom">PASCARD DE BEAUSSE </td><td class="r" data-l="Cote :">2,7</td><td class="r" data-l="Gagner :">37,9 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:100%"></i></div><span>81 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">1</span></td>
+<td class="nom">GARDIEN DE MUSEE </td><td class="r" data-l="Cote :">4,6</td><td class="r" data-l="Gagner :">18,2 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:77%"></i></div><span>62 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">5</span></td>
+<td class="nom">LORD RAFFLES <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">5,3</td><td class="r" data-l="Gagner :">14,2 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:53%"></i></div><span>43 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">4</span></td>
+<td class="nom">FILE AU POTEAU <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">6,7</td><td class="r" data-l="Gagner :">12,3 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:50%"></i></div><span>41 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">8</span></td>
+<td class="nom">KARYSMATIKA </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">6,7 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:38%"></i></div><span>31 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">7</span></td>
+<td class="nom">JIGORO <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">8,9</td><td class="r" data-l="Gagner :">7,7 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:34%"></i></div><span>27 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">3</b> (81 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">3-1</b> (73 %)</li><li>Couplé placé : <b class="mono">3-1</b> (48 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">3-1-5-4-8</b> (61 %)</li></ul></section><section class="course" id="r3c5" data-r="3"><header class="ch"><div><p class="eyebrow">R3C5</p><h2>AUTEUIL</h2></div>
+<dl><div><dt>Départ :</dt><dd>14h12</dd></div><div><dt>Discipline :</dt><dd>Obstacle</dd></div>
+<div><dt>Distance :</dt><dd>3500 m</dd></div><div><dt>Partants :</dt><dd>7</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 3</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">6</span></td>
+<td class="nom">MASKINA <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">2,5</td><td class="r" data-l="Gagner :">38,4 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:100%"></i></div><span>78 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">5</span></td>
+<td class="nom">BIASCA </td><td class="r" data-l="Cote :">4,2</td><td class="r" data-l="Gagner :">21,1 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:84%"></i></div><span>65 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">3</span></td>
+<td class="nom">LEGENDE D&#x27;AINAY <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">4,7</td><td class="r" data-l="Gagner :">16,9 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:81%"></i></div><span>63 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">2</span></td>
+<td class="nom">CHADOC <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">5,5</td><td class="r" data-l="Gagner :">13,9 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:60%"></i></div><span>47 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">4</span></td>
+<td class="nom">CIEL MON CASTOR <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">14,0</td><td class="r" data-l="Gagner :">4,9 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:27%"></i></div><span>21 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">1</span></td>
+<td class="nom">LET US BREATHE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">19,0</td><td class="r" data-l="Gagner :">3,5 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:22%"></i></div><span>17 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">6</b> (78 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">6-5</b> (72 %)</li><li>Couplé placé : <b class="mono">6-5</b> (48 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">6-5-3-2-4</b> (74 %)</li></ul></section><section class="course" id="r3c6" data-r="3"><header class="ch"><div><p class="eyebrow">R3C6</p><h2>AUTEUIL</h2></div>
+<dl><div><dt>Départ :</dt><dd>14h47</dd></div><div><dt>Discipline :</dt><dd>Obstacle</dd></div>
+<div><dt>Distance :</dt><dd>3500 m</dd></div><div><dt>Partants :</dt><dd>13</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">2</span></td>
+<td class="nom">NINETTE DU SEUIL </td><td class="r" data-l="Cote :">3,5</td><td class="r" data-l="Gagner :">24,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>76 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">11</span></td>
+<td class="nom">VIPERINE BLEUE </td><td class="r" data-l="Cote :">7,4</td><td class="r" data-l="Gagner :">11,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:73%"></i></div><span>55 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">1</span></td>
+<td class="nom">STEPPIN OUT QUEEN </td><td class="r" data-l="Cote :">7,8</td><td class="r" data-l="Gagner :">11,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:73%"></i></div><span>55 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">9</span></td>
+<td class="nom">IRENE HAS <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">8,2</td><td class="r" data-l="Gagner :">10,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:58%"></i></div><span>44 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">3</span></td>
+<td class="nom">SCARLANA DE GREZ </td><td class="r" data-l="Cote :">21,0</td><td class="r" data-l="Gagner :">4,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:51%"></i></div><span>39 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">8</span></td>
+<td class="nom">BIGOOD HAS <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">9,1</td><td class="r" data-l="Gagner :">9,4 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:51%"></i></div><span>39 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">2</b> (59 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">2-11</b> (29 %)</li><li>Couplé placé : <b class="mono">2-11</b> (17 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">2-11-1-9-3</b> (16 %)</li></ul></section><section class="course" id="r3c7" data-r="3"><header class="ch"><div><p class="eyebrow">R3C7</p><h2>AUTEUIL</h2></div>
+<dl><div><dt>Départ :</dt><dd>15h22</dd></div><div><dt>Discipline :</dt><dd>Obstacle</dd></div>
+<div><dt>Distance :</dt><dd>3600 m</dd></div><div><dt>Partants :</dt><dd>13</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">11</span></td>
+<td class="nom">MADEE </td><td class="r" data-l="Cote :">5,3</td><td class="r" data-l="Gagner :">17,9 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>69 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">12</span></td>
+<td class="nom">MAGIE DU CHENET <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">4,2</td><td class="r" data-l="Gagner :">20,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:90%"></i></div><span>62 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">4</span></td>
+<td class="nom">MOUSSE DU CHEF </td><td class="r" data-l="Cote :">8,0</td><td class="r" data-l="Gagner :">10,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:77%"></i></div><span>53 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">5</span></td>
+<td class="nom">SAUTERN DE HOUELLE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">7,3</td><td class="r" data-l="Gagner :">11,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:62%"></i></div><span>43 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">3</span></td>
+<td class="nom">MARIE DES OBEAUX </td><td class="r" data-l="Cote :">15,0</td><td class="r" data-l="Gagner :">5,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:57%"></i></div><span>39 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">10</span></td>
+<td class="nom">MARY POPPINS </td><td class="r" data-l="Cote :">14,0</td><td class="r" data-l="Gagner :">5,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:54%"></i></div><span>38 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">11</b> (49 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">11-12</b> (31 %)</li><li>Couplé placé : <b class="mono">11-12</b> (20 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">11-12-4-5-3</b> (17 %)</li></ul></section><section class="course" id="r4c1" data-r="4"><header class="ch"><div><p class="eyebrow">R4C1</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>15h57</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>2500 m</dd></div><div><dt>Partants :</dt><dd>15</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">2</span></td>
+<td class="nom">SIM CARD </td><td class="r" data-l="Cote :">5,7</td><td class="r" data-l="Gagner :">15,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>54 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">7</span></td>
+<td class="nom">TIC TAC </td><td class="r" data-l="Cote :">7,5</td><td class="r" data-l="Gagner :">12,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:94%"></i></div><span>50 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">3</span></td>
+<td class="nom">GOT MAN </td><td class="r" data-l="Cote :">8,9</td><td class="r" data-l="Gagner :">9,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:86%"></i></div><span>46 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">5</span></td>
+<td class="nom">SPRING EVE </td><td class="r" data-l="Cote :">7,9</td><td class="r" data-l="Gagner :">10,4 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:78%"></i></div><span>42 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">6</span></td>
+<td class="nom">SPLENDINO <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">12,0</td><td class="r" data-l="Gagner :">8,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:70%"></i></div><span>37 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">10</span></td>
+<td class="nom">KEEP AWAY </td><td class="r" data-l="Cote :">10,0</td><td class="r" data-l="Gagner :">8,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:67%"></i></div><span>36 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">2</b> (38 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">2-7</b> (18 %)</li><li>Couplé placé : <b class="mono">2-7</b> (10 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">2-7-3-5-6</b> (10 %)</li></ul></section><section class="course" id="r4c2" data-r="4"><header class="ch"><div><p class="eyebrow">R4C2</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>16h32</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>2500 m</dd></div><div><dt>Partants :</dt><dd>14</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">2</span></td>
+<td class="nom">ELOISE </td><td class="r" data-l="Cote :">5,7</td><td class="r" data-l="Gagner :">16,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>55 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">6</span></td>
+<td class="nom">BOKEN <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">14,0</td><td class="r" data-l="Gagner :">6,3 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:92%"></i></div><span>51 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">3</span></td>
+<td class="nom">EASTERN STAR </td><td class="r" data-l="Cote :">7,5</td><td class="r" data-l="Gagner :">12,3 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:91%"></i></div><span>50 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">8</span></td>
+<td class="nom">WINGS OF FIRE </td><td class="r" data-l="Cote :">7,4</td><td class="r" data-l="Gagner :">11,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:87%"></i></div><span>48 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">7</span></td>
+<td class="nom">LA CRACK PRECIEUSE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">5,9</td><td class="r" data-l="Gagner :">13,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:83%"></i></div><span>45 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">5</span></td>
+<td class="nom">PALAZZO </td><td class="r" data-l="Cote :">9,2</td><td class="r" data-l="Gagner :">10,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:83%"></i></div><span>45 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">2</b> (39 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">2-6</b> (16 %)</li><li>Couplé placé : <b class="mono">2-6</b> (8 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">2-6-3-8-7</b> (12 %)</li></ul></section><section class="course" id="r4c3" data-r="4"><header class="ch"><div><p class="eyebrow">R4C3</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>17h07</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>2500 m</dd></div><div><dt>Partants :</dt><dd>10</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">3</span></td>
+<td class="nom">BABOSHKA <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">5,9</td><td class="r" data-l="Gagner :">14,6 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>83 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">6</span></td>
+<td class="nom">NAGANO </td><td class="r" data-l="Cote :">5,1</td><td class="r" data-l="Gagner :">16,3 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:93%"></i></div><span>77 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">5</span></td>
+<td class="nom">DSCHINGIS NECKARA </td><td class="r" data-l="Cote :">4,3</td><td class="r" data-l="Gagner :">20,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:92%"></i></div><span>77 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">1</span></td>
+<td class="nom">CHARLESTON <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">5,6</td><td class="r" data-l="Gagner :">18,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:86%"></i></div><span>71 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">2</span></td>
+<td class="nom">BIG VICTOR <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">8,7</td><td class="r" data-l="Gagner :">10,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:68%"></i></div><span>56 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">8</span></td>
+<td class="nom">INTER GLORY <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">18,0</td><td class="r" data-l="Gagner :">4,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:39%"></i></div><span>32 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">3</b> (56 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">3-6</b> (45 %)</li><li>Couplé placé : <b class="mono">3-6</b> (24 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">3-6-5-1-2</b> (48 %)</li></ul></section><section class="course" id="r4c4" data-r="4"><header class="ch"><div><p class="eyebrow">R4C4</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>17h42</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>1100 m</dd></div><div><dt>Partants :</dt><dd>14</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">3</span></td>
+<td class="nom">PRINCESS ZALTANA </td><td class="r" data-l="Cote :">6,2</td><td class="r" data-l="Gagner :">13,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>53 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">1</span></td>
+<td class="nom">SBIKHA </td><td class="r" data-l="Cote :">9,0</td><td class="r" data-l="Gagner :">10,3 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:89%"></i></div><span>47 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">6</span></td>
+<td class="nom">AVEC DES SI </td><td class="r" data-l="Cote :">8,6</td><td class="r" data-l="Gagner :">10,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:88%"></i></div><span>46 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">13</span></td>
+<td class="nom">NIOUININON <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">7,5</td><td class="r" data-l="Gagner :">11,4 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:80%"></i></div><span>42 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">4</span></td>
+<td class="nom">KENDARO <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">9,7</td><td class="r" data-l="Gagner :">9,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:74%"></i></div><span>39 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">9</span></td>
+<td class="nom">CHARMING CAT </td><td class="r" data-l="Cote :">15,0</td><td class="r" data-l="Gagner :">5,8 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:68%"></i></div><span>36 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">3</b> (37 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">3-1</b> (16 %)</li><li>Couplé placé : <b class="mono">3-1</b> (9 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">3-1-6-13-4</b> (9 %)</li></ul></section><section class="course" id="r4c5" data-r="4"><header class="ch"><div><p class="eyebrow">R4C5</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>18h15</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>1800 m</dd></div><div><dt>Partants :</dt><dd>8</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">2</span></td>
+<td class="nom">GOLDEN FRIEND </td><td class="r" data-l="Cote :">3,2</td><td class="r" data-l="Gagner :">29,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>87 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">1</span></td>
+<td class="nom">ARMSTRONG GLORY </td><td class="r" data-l="Cote :">7,5</td><td class="r" data-l="Gagner :">12,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:83%"></i></div><span>72 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">5</span></td>
+<td class="nom">AL PASO </td><td class="r" data-l="Cote :">7,2</td><td class="r" data-l="Gagner :">11,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:82%"></i></div><span>71 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">7</span></td>
+<td class="nom">IRONWOOD </td><td class="r" data-l="Cote :">8,3</td><td class="r" data-l="Gagner :">10,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:82%"></i></div><span>71 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">3</span></td>
+<td class="nom">ROMANCIER NOCTURNE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">4,6</td><td class="r" data-l="Gagner :">18,1 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:78%"></i></div><span>68 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">9</span></td>
+<td class="nom">BLOOM DANCER <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">8,4</td><td class="r" data-l="Gagner :">9,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:56%"></i></div><span>49 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">2</b> (66 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">2-1</b> (43 %)</li><li>Couplé placé : <b class="mono">2-1</b> (25 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">2-1-5-7-3</b> (43 %)</li></ul></section><section class="course" id="r4c6" data-r="4"><header class="ch"><div><p class="eyebrow">R4C6</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>18h45</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>1800 m</dd></div><div><dt>Partants :</dt><dd>9</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 5</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">1</span></td>
+<td class="nom">LOCH AWE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">1,9</td><td class="r" data-l="Gagner :">45,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:100%"></i></div><span>89 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">6</span></td>
+<td class="nom">JOAO </td><td class="r" data-l="Cote :">6,6</td><td class="r" data-l="Gagner :">12,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:77%"></i></div><span>69 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">3</span></td>
+<td class="nom">READY KING </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">9,2 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:76%"></i></div><span>68 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">5</span></td>
+<td class="nom">TERESA MENDOZA </td><td class="r" data-l="Cote :">8,1</td><td class="r" data-l="Gagner :">8,7 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:71%"></i></div><span>63 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">2</span></td>
+<td class="nom">BLUFF </td><td class="r" data-l="Cote :">12,0</td><td class="r" data-l="Gagner :">7,0 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:69%"></i></div><span>62 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">4</span></td>
+<td class="nom">BENIMARU </td><td class="r" data-l="Cote :">18,0</td><td class="r" data-l="Gagner :">5,5 %</td>
+<td class="barcell" data-l="Dans les 5 :"><div class="bar"><i style="width:53%"></i></div><span>47 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">1</b> (78 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">1-6</b> (46 %)</li><li>Couplé placé : <b class="mono">1-6</b> (30 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">1-6-3-5-2</b> (42 %)</li></ul></section><section class="course" id="r4c7" data-r="4"><header class="ch"><div><p class="eyebrow">R4C7</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>19h15</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>3200 m</dd></div><div><dt>Partants :</dt><dd>5</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 3</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">2</span></td>
+<td class="nom">HANDHY </td><td class="r" data-l="Cote :">2,3</td><td class="r" data-l="Gagner :">42,6 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:100%"></i></div><span>89 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">1</span></td>
+<td class="nom">LA BOBRIDE </td><td class="r" data-l="Cote :">4,6</td><td class="r" data-l="Gagner :">17,5 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:74%"></i></div><span>66 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">3</span></td>
+<td class="nom">GOLDEN VALE <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">3,6</td><td class="r" data-l="Gagner :">21,5 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:61%"></i></div><span>55 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">4</span></td>
+<td class="nom">MOURAT </td><td class="r" data-l="Cote :">7,9</td><td class="r" data-l="Gagner :">10,7 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:60%"></i></div><span>53 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">5</span></td>
+<td class="nom">LARWA </td><td class="r" data-l="Cote :">7,9</td><td class="r" data-l="Gagner :">7,6 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:41%"></i></div><span>37 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">2</b> (89 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">2-1</b> (84 %)</li><li>Couplé placé : <b class="mono">2-1</b> (57 %)</li></ul></section><section class="course" id="r4c8" data-r="4"><header class="ch"><div><p class="eyebrow">R4C8</p><h2>LE CROISE LAROCHE</h2></div>
+<dl><div><dt>Départ :</dt><dd>19h45</dd></div><div><dt>Discipline :</dt><dd>Plat</dd></div>
+<div><dt>Distance :</dt><dd>2500 m</dd></div><div><dt>Partants :</dt><dd>7</dd></div></dl></header><div class="scroll"><table class="tab ch-tab"><thead><tr><th>Rang</th><th>N°</th><th>Cheval</th><th class="r">Cote</th><th class="r">Gagner</th><th>Dans les 3</th></tr></thead><tbody><tr class=""><td class="rk">1</td><td><span class="num">3</span></td>
+<td class="nom">PADOVA </td><td class="r" data-l="Cote :">2,4</td><td class="r" data-l="Gagner :">36,6 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:100%"></i></div><span>75 %</span></td></tr><tr class=""><td class="rk">2</td><td><span class="num">2</span></td>
+<td class="nom">ABRONZAL </td><td class="r" data-l="Cote :">4,8</td><td class="r" data-l="Gagner :">19,2 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:75%"></i></div><span>57 %</span></td></tr><tr class=""><td class="rk">3</td><td><span class="num">4</span></td>
+<td class="nom">ROI DU CIEL </td><td class="r" data-l="Cote :">4,2</td><td class="r" data-l="Gagner :">20,2 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:75%"></i></div><span>56 %</span></td></tr><tr class=""><td class="rk">4</td><td><span class="num">1</span></td>
+<td class="nom">POWDER <span class="tag up">placé très joué</span></td><td class="r" data-l="Cote :">14,0</td><td class="r" data-l="Gagner :">5,7 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:43%"></i></div><span>33 %</span></td></tr><tr class=""><td class="rk">5</td><td><span class="num">5</span></td>
+<td class="nom">MUST BE CRACKERS <span class="tag down">placé délaissé</span></td><td class="r" data-l="Cote :">9,6</td><td class="r" data-l="Gagner :">8,1 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:42%"></i></div><span>31 %</span></td></tr><tr class=""><td class="rk">6</td><td><span class="num">6</span></td>
+<td class="nom">ZARALADY </td><td class="r" data-l="Cote :">11,0</td><td class="r" data-l="Gagner :">5,8 %</td>
+<td class="barcell" data-l="Dans les 3 :"><div class="bar"><i style="width:35%"></i></div><span>26 %</span></td></tr></tbody></table></div><ul class="reperes"><li>Simple placé : <b class="mono">3</b> (75 % d'être dans les 3)</li><li>2 sur 4 : <b class="mono">3-2</b> (60 %)</li><li>Couplé placé : <b class="mono">3-2</b> (39 %)</li><li>Tiercé/trio avec 5 chevaux : <b class="mono">3-2-4-1-5</b> (56 %)</li></ul></section>
+<section class="suivi" id="suivi"><h2>Suivi des résultats</h2><div class="kpis"><div><b>55</b><span>courses suivies</span></div><div><b>29 %</b><span>1er choix gagnant</span></div>
+<div><b>58 %</b><span>1er choix placé</span></div><div><b>31 %</b><span>2 sur 4 avec les 2 premiers</span></div>
+<div><b>22 %</b><span>tiercé couvert avec 5 chevaux</span></div></div>
+<h3>Quintés</h3><div class="scroll"><table class="tab"><thead><tr><th>Date</th><th>Hippodrome</th><th>Arrivée</th><th>Quinté avec 8</th><th>Quinté avec 7</th><th>Tiercé avec 5</th></tr></thead><tbody><tr><td>03/11</td><td>VINCENNES</td><td class="mono">11-13-17-15-16</td>
+<td><span class="chip ok">oui</span></td><td><span class="chip ko">non</span></td>
+<td><span class="chip ko">non</span></td></tr><tr><td>02/11</td><td>FONTAINEBLEAU</td><td class="mono">1-5-3-6-11</td>
+<td><span class="chip ok">oui</span></td><td><span class="chip ok">oui</span></td>
+<td><span class="chip ok">oui</span></td></tr></tbody></table></div></section>
+<footer><p>Repères du backtest 2025-2026 : avec 8 chevaux, le quinté désordre est couvert environ une fois sur 5 ; sur l'ensemble des courses, le 1er choix gagne environ une fois sur 3 et finit placé 6 fois sur 10, comme le favori des cotes. Aucune formule ne garantit une arrivée, et jouer systématiquement a toujours coûté plus qu'il n'a rapporté.</p>
+<p>Jouer comporte des risques : endettement, dépendance. Appelez le 09 74 75 13 13 (appel non surtaxé).</p></footer>
+</main>
+<script>
+const MENU = {"1": {"nom": "NANTES", "courses": [{"id": "r1c1", "label": "C1 · 13h10 · ONIRIS · arrivée 14-4-16-13-2"}, {"id": "r1c2", "label": "C2 · 13h55 · GNT · QUINTÉ+"}, {"id": "r1c3", "label": "C3 · 14h30 · CCMB"}, {"id": "r1c4", "label": "C4 · 15h05 · PMU LE DRIVER"}, {"id": "r1c5", "label": "C5 · 15h40 · AXA F. VEILLON"}, {"id": "r1c6", "label": "C6 · 16h15 · NOZAY SEL. AUTO"}, {"id": "r1c7", "label": "C7 · 16h50 · ZEELAND"}, {"id": "r1c8", "label": "C8 · 17h25 · PAYS DE LOIRE"}]}, "3": {"nom": "AUTEUIL", "courses": [{"id": "r3c1", "label": "C1 · 11h42 · THUYA · arrivée 4-6-2-5-3"}, {"id": "r3c2", "label": "C2 · 12h17 · R. DE LIPOWSKI · arrivée 1-3-7-2-4"}, {"id": "r3c3", "label": "C3 · 12h55 · TRIQUERVILLE · arrivée 4-3-2-6-1"}, {"id": "r3c4", "label": "C4 · 13h27 · GALOP MARIN · arrivée 3-1-4-7-8"}, {"id": "r3c5", "label": "C5 · 14h12 · HARAS REUILLY"}, {"id": "r3c6", "label": "C6 · 14h47 · PRE CATELAN"}, {"id": "r3c7", "label": "C7 · 15h22 · LEOPOLD BARA"}]}, "4": {"nom": "LE CROISE LAROCHE", "courses": [{"id": "r4c1", "label": "C1 · 15h57 · M. & C. CLEMENT"}, {"id": "r4c2", "label": "C2 · 16h32 · V. & L. NOLF"}, {"id": "r4c3", "label": "C3 · 17h07 · LA RIANDERIE"}, {"id": "r4c4", "label": "C4 · 17h42 · FOUQUET LELONG"}, {"id": "r4c5", "label": "C5 · 18h15 · BD. CLEMENCEAU"}, {"id": "r4c6", "label": "C6 · 18h45 · G. LECLERCQ"}, {"id": "r4c7", "label": "C7 · 19h15 · HEM"}, {"id": "r4c8", "label": "C8 · 19h45 · LAZZARO"}]}}, DEFAUT = "r1c2";
+const selR = document.getElementById("sel-reunion"), selC = document.getElementById("sel-course");
+function remplirCourses(r, choix) {
+  selC.innerHTML = "";
+  for (const c of MENU[r].courses) { const o = new Option(c.label, c.id); selC.add(o); }
+  selC.value = choix && MENU[r].courses.some(c => c.id === choix) ? choix : MENU[r].courses[0].id;
+}
+function montrer(id) {
+  document.querySelectorAll("section.course").forEach(s => { s.hidden = s.id !== id; });
+}
+function aller(id) {
+  const s = document.getElementById(id); if (!s) id = DEFAUT;
+  const r = document.getElementById(id).dataset.r;
+  selR.value = r; remplirCourses(r, id); montrer(id);
+}
+for (const [r, v] of Object.entries(MENU)) selR.add(new Option("R" + r + " · " + v.nom, r));
+selR.addEventListener("change", () => { remplirCourses(selR.value); location.hash = selC.value; });
+selC.addEventListener("change", () => { location.hash = selC.value; });
+addEventListener("hashchange", () => aller(location.hash.slice(1)));
+document.getElementById("btn-quinte").addEventListener("click", () => { location.hash = DEFAUT; });
+aller(location.hash.slice(1) || DEFAUT);
+</script>

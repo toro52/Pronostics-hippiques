@@ -1,0 +1,18 @@
+2026-07-01 coef 1re place : {'score': np.float64(0.052), 'log_p_marche': np.float64(1.218), 'mouvement': np.float64(0.054), 'log_sp_part': np.float64(0.187), 'sp_sur_sg': np.float64(0.001), 'dsq_pop': np.float64(-0.051), 'q_pop': np.float64(0.116), 'presse_score': np.float64(-0.017), 'presse_cite': np.float64(-0.102), 'presse_1er': np.float64(-0.021), 'presse_rang_pmu': np.float64(0.112)} | 5e : {'score': np.float64(0.093), 'log_p_marche': np.float64(0.416), 'mouvement': np.float64(-0.003), 'log_sp_part': np.float64(0.103), 'sp_sur_sg': np.float64(0.348), 'dsq_pop': np.float64(-0.028), 'q_pop': np.float64(-0.281), 'presse_score': np.float64(-0.102), 'presse_cite': np.float64(0.057), 'presse_1er': np.float64(0.004), 'presse_rang_pmu': np.float64(-0.008)}
+methode         formule par place  marché (Harville)  marché (par place)  modèle + Stern
+courses                 1376.0000          1376.0000           1376.0000       1376.0000
+ll_ordre_top5             10.3246            10.6876             10.3477         10.3821
+trouves_sur5               2.9884             2.9906              2.9826          2.9971
+desordre_N5                0.0334             0.0327              0.0327          0.0334
+desordre_N6                0.1148             0.1228              0.1199          0.1228
+desordre_N7                0.2347             0.2435              0.2347          0.2333
+desordre_N8                0.3997             0.3990              0.4026          0.4048
+quinte_courses            60.0000            60.0000             60.0000         60.0000
+quinte_N5                  0.0167             0.0167              0.0167          0.0167
+quinte_N6                  0.0833             0.0500              0.0500          0.0500
+quinte_N7                  0.1333             0.1833              0.1500          0.1167
+quinte_N8                  0.2667             0.3000              0.2500          0.2833
+quinte_roi_N5             -0.0917            -0.1167             -0.2133         -0.1567
+quinte_roi_N6             -0.1242            -0.4447             -0.4308         -0.5028
+quinte_roi_N7             -0.2725             3.0677             -0.3285         -0.4756
+quinte_roi_N8              0.9941             1.0001             -0.3362          0.9049
