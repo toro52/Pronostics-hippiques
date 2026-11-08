@@ -86,3 +86,24 @@ h4 { font-family:var(--display); font-size:1.3rem; margin:0; line-height:1.1; }
 .arr li small { font-size:.75rem; color:var(--muted); white-space:nowrap; }
 .arr li.vu { background:var(--tint); border-color:var(--ok); }
 .arr li.vu small { color:var(--ok); font-weight:600; }
+.lis { display:inline-block; margin-left:8px; padding:1px 8px; border-radius:10px; font-size:.7rem; letter-spacing:.04em; text-transform:none; }
+.lis-ok { background:var(--ok); color:var(--paper); } .lis-moy { border:1px solid var(--muted); color:var(--muted); } .lis-ko { border:1px solid var(--ko); color:var(--ko); }
+.lisibles a { color:var(--ink); font-weight:600; }
+.lisibles .chip { margin-left:6px; }
+section.course[hidden] { display:none; }
+.lisibles .chip { white-space:nowrap; }
+.conseil { margin:0; padding:10px 12px; border-radius:6px; background:var(--tint); border-left:4px solid var(--muted); }
+.conseil.lis-ok { border-left-color:var(--ok); } .conseil.lis-ko { border-left-color:var(--ko); }
+.outsider { padding:10px 12px; border-radius:6px; border:1px dashed var(--accent); display:grid; gap:4px; }
+.outsider ul { margin:0; padding-left:18px; } .outsider li { margin:4px 0; }
+.etoile { color: #B9924A; white-space: nowrap; }
+.ticket { border: 1.5px solid #B9924A; border-radius: 4px; padding: .5rem .75rem; margin: .5rem 0; font-size: .9rem; }
+.ticket ul { margin: .3rem 0 0 1rem; padding: 0; }
+table.cmp { border-collapse: collapse; margin: .4rem 0; font-family: monospace; }
+table.cmp td, table.cmp th { padding: .2rem .55rem; text-align: center; border: 1px solid #D8D0BA; }
+table.cmp td.ok { background: #DDEFD9; font-weight: 700; } table.cmp td.ko { background: #F6DDD6; }
+
+.comm { display:inline; font-weight:400; font-size:.72rem; margin-left:4px; }
+.comm summary { display:inline; cursor:pointer; color:var(--muted); border:1px dashed var(--line); padding:0 5px; border-radius:3px; list-style:none; }
+.comm summary::-webkit-details-marker { display:none; }
+.comm[open] { display:block; color:var(--muted); white-space:normal; margin:3px 0 0; }

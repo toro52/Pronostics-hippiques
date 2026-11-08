@@ -1,0 +1,11 @@
+{"date":"2026-11-07","source":"captures PMU de l'utilisateur 11h11","paris":[
+{"course":"R3C1","type":"SP","chevaux":[2],"mise":1,"gain":1.40},
+{"course":"R1C3","type":"BIG5","chevaux":{"R1C3":1,"R1C4":6,"R1C6":1,"R1C7":9,"R1C8":2},"mise":1},
+{"course":"R1C3","type":"TIERCE","chevaux":[1,4,7],"mise":1},
+{"course":"R1C3","type":"TIERCE","chevaux":[1,4,2],"mise":1},
+{"course":"R1C3","type":"QUINTE","chevaux":[1,4,7,2,13],"mise":2},
+{"course":"R1C3","type":"QUINTE","chevaux":[1,4,2,13,14],"mise":2},
+{"course":"R1C1","type":"SP","chevaux":[9],"mise":1},
+{"course":"R3C4","type":"SG","chevaux":[5],"mise":1},
+{"course":"R3C4","type":"SP","chevaux":[7],"mise":1},
+{"course":"R3C2","type":"SP","chevaux":[1],"mise":1}]}

@@ -10,10 +10,12 @@ python3 -c "import lightgbm, pyarrow, sklearn, scipy" 2>/dev/null || pip install
 mkdir -p $RUN/data/predictions $RUN/data/predictions_jour
 cp $SRC/*.py $SRC/page_style.css $RUN/
 cp -u $SRC/data/partants.parquet $SRC/data/rapports.parquet $SRC/data/masses.parquet $RUN/data/
+cp -u $SRC/data/outsider_lgb.txt $SRC/data/outsider_cols.json $RUN/data/ 2>/dev/null || true
 cp -n $SRC/data/predictions/*.json $RUN/data/predictions/ 2>/dev/null || true
 cp -n $SRC/data/predictions_jour/*.json $RUN/data/predictions_jour/ 2>/dev/null || true
 cd $RUN
 python3 mise_a_jour.py --jusqu_a $VEILLE
+timeout 900 python3 collect_commentaires.py --jours 5 >/dev/null 2>&1 || true
 python3 pronostic_jour.py --date $JOUR
 python3 page_jour.py $SRC/page/quinte.html
 cp data/partants.parquet data/rapports.parquet data/masses.parquet $SRC/data/
