@@ -16,6 +16,7 @@ from features import construire
 from model import ModeleHippique
 from positionnel_lib import ajuster_positions, utilites, simuler_arrivees
 import masses as M
+import nouvelles_vars as nv
 
 
 MAUVAIS = {"DISQUALIFIE", "ARRETE", "TOMBE", "DISTANCE", "DEROBE", "RESTE_AU_POTEAU",
@@ -55,11 +56,29 @@ def main():
     auj = auj[auj.pays == "FRA"].assign(place=np.nan)
     if auj.empty: raise SystemExit("Aucune course française ce jour-là.")
     df, feats = construire(pd.concat([hist, auj], ignore_index=True))
+    # Refonte du 09/11/2026 : déferré 4 pieds 1re fois, avis entraîneur, confrontations et marché (cote du matin,
+    # mouvement) DANS la formule. Test 22 353 courses FR 2025-26 : meilleure que l'ancienne en 2025 et en 2026.
+    # Le choix ancienne/refonte est fait chaque semaine par garde_fou.py (data/formule.json).
+    avis_jour = {}
+    for f in (RAW / ds).glob("R*C*_participants.json"):
+        try:
+            for q in json.loads(f.read_text()).get("participants", []):
+                if q.get("avisEntraineur"): avis_jour[(f"{d.isoformat()}_{f.name.split('_')[0]}", int(q["numPmu"]))] = q["avisEntraineur"]
+        except Exception: pass
+    try: nv.enregistrer_avis([(c, n, v) for (c, n), v in avis_jour.items()])
+    except Exception as ex: print("avis non archivés :", ex)
+    df = nv.ajouter(df, avis_jour)
+    feats_anc = list(feats)
+    formule = nv.formule_active()
+    if formule == "refonte": feats = feats + nv.NOUVELLES + nv.MARCHE
+    print("formule :", formule)
     jour_df = df[df.date == pd.Timestamp(d)].copy()
     passe = df[(df.date < pd.Timestamp(d)) & df.cote_ok]
     cal0 = pd.Timestamp(d) - pd.Timedelta(days=150)
     m = ModeleHippique(feats, extra_combi=["mouvement"], stern=True, pertinence="top5").fit(
         passe[passe.date < cal0], passe[passe.date >= cal0])
+    try: nv.comparatif(d, m, feats_anc, passe, cal0, jour_df, formule)
+    except Exception as ex: print("comparatif indisponible :", ex)
     fich = []
     for cid in jour_df.course_id.unique():
         r, c = cid.split("_")[1][1:].split("C")

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Quinté Expert">
+<title>Quinté Expert</title>
+<style>
+:root{
+  --bg:#f3efe6; --card:#fffdf8; --ink:#17231c; --muted:#6b756e; --line:#ddd6c6;
+  --accent:#0e6b4a; --accent-ink:#ffffff; --soft:#e4efe8; --gold:#a8720f; --warn:#b3402a;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1512; --card:#18211c; --ink:#eef0ea; --muted:#96a39b; --line:#2a362f;
+    --accent:#3fbf8a; --accent-ink:#06140d; --soft:#1d2c25; --gold:#e0b04e; --warn:#f08a72;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom)) 0}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+header.top{padding:18px 0 6px}
+header.top h1{font:700 26px/1.1 ui-serif,Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
+section.tab{display:none}
+section.tab.on{display:block}
+h2{font:700 19px/1.2 ui-serif,Georgia,serif;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+input,select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.w2{grid-column:span 2}.w4{grid-column:span 4}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;
+  background:var(--soft);color:var(--ink)}
+button.primary{background:var(--accent);color:var(--accent-ink);width:100%;padding:15px;font-size:17px}
+button.link{background:none;padding:6px 0;color:var(--accent)}
+button.danger{color:var(--warn)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>button{flex:1}
+.muted{color:var(--muted);font-size:14px}
+.num{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;
+  background:var(--accent);color:var(--accent-ink);font-weight:700;font-variant-numeric:tabular-nums}
+details.h{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+details.h summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
+details.h summary::-webkit-details-marker{display:none}
+details.h .hn{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.h .hc{color:var(--muted);font-variant-numeric:tabular-nums}
+details.h.np summary{opacity:.45;text-decoration:line-through}
+details.h .grid{padding:4px 12px 12px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:500}
+.chk input{width:22px;height:22px;margin:0;-webkit-appearance:auto;appearance:auto}
+/* analyse */
+.five{display:flex;gap:10px;justify-content:space-between;margin:12px 0 6px}
+.five .num{flex:1;height:58px;font-size:26px;border-radius:14px}
+.five.sm{margin:8px 0 0}.five.sm .num{height:40px;font-size:18px;border-radius:10px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;color:var(--muted)}
+.hr{display:grid;grid-template-columns:38px 1fr 54px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.hr:first-child{border-top:0}
+.hr .nm{font-weight:600}
+.hr .sub{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hr .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.hr .num.out{background:var(--soft);color:var(--ink)}
+.bar{height:6px;border-radius:3px;background:var(--soft);margin:5px 0 3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:6px;
+  border:1px solid var(--gold);color:var(--gold)}
+.tag.neg{border-color:var(--warn);color:var(--warn)}
+.combo{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.combo:first-child{border-top:0}
+.play dt{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px}
+.play dd{margin:2px 0 0;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+/* réglages */
+.sl{margin:14px 0}
+.sl .hd{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.sl output{font-variant-numeric:tabular-nums;color:var(--accent)}
+input[type=range]{padding:0;border:0;background:none;-webkit-appearance:auto;appearance:auto;accent-color:var(--accent)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+  display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border-radius:10px;padding:10px 2px;font-size:13px;color:var(--muted)}
+nav button.on{color:var(--accent);background:var(--soft)}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .2s;max-width:88vw;text-align:center}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion: reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <h1>Quinté Expert</h1>
+  <p>Probabilités, simulation et calibrage pour trouver les 5 de l'arrivée.</p>
+</header>
+
+<!-- ============ COURSE ============ -->
+<section class="tab on" id="t-course">
+  <div class="card" id="jourBox" hidden>
+    <label>Course du bloc<select id="jourSel"></select></label>
+    <div style="margin-top:10px"><button id="btnJour" style="width:100%">Analyser toute la journée</button></div>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <label class="w4">Course<input data-r="nom" placeholder="Prix d'Amérique"></label>
+      <label class="w2">Hippodrome<input data-r="hippo" placeholder="Vincennes"></label>
+      <label class="w2">Date<input type="date" data-r="date"></label>
+      <label class="w2">Distance (m)<input inputmode="numeric" data-r="distance" placeholder="2100"></label>
+      <label class="w2">Type<input data-r="type" placeholder="handicap" autocapitalize="off"></label>
+      <label class="w2">Terrain<input data-r="terrain" placeholder="souple" autocapitalize="off"></label>
+      <label class="w2">Pénétromètre<input inputmode="decimal" data-r="penetro" placeholder="3,8"></label>
+      <label>Pluie 72 h<input inputmode="decimal" data-r="pluie72" placeholder="mm"></label>
+      <label>Pluie jour<input inputmode="decimal" data-r="pluieJ" placeholder="mm"></label>
+      <label>Vent<input inputmode="numeric" data-r="vent" placeholder="km/h"></label>
+      <label>Temp.<input inputmode="numeric" data-r="temp" placeholder="°C"></label>
+      <label class="w4">Discipline
+        <select data-r="discipline">
+          <option value="attele">Trot attelé</option>
+          <option value="monte">Trot monté</option>
+          <option value="plat">Plat</option>
+          <option value="obstacle">Obstacle</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <details class="card" id="importBox">
+    <summary style="font-weight:600;cursor:pointer">Coller un bloc de partants</summary>
+    <p class="muted">Deux formats reconnus : ton bloc Grille (lignes <code>#R1C1_AAAAMMJJ;…</code>, une ou plusieurs courses), ou le format simple, une ligne par cheval :<br><code>n°;nom;cote;musique;jockey;entraîneur;corde;déferré</code></p>
+    <textarea id="bloc" placeholder="1;Idao de Tillard;3,2;1a 1a 2a (25) 1a;C. Duvaldestin;T. Duvaldestin;;D4" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="btnImport">Importer</button>
+      <button id="btnPrompt">Copier le prompt IA</button>
+    </div>
+    <p class="muted" style="margin-bottom:0">Le prompt sert pour le format simple : donne-le à une IA avec tes captures d'écran.</p>
+  </details>
+
+  <h2>Partants <span class="muted" id="nbPart"></span></h2>
+  <div id="partants"></div>
+  <div class="row" style="margin:12px 0">
+    <button id="btnAdd">+ Ajouter un cheval</button>
+    <button id="btnDemo">Charger un exemple</button>
+  </div>
+  <button class="primary" id="btnGo">Analyser la course</button>
+  <div style="text-align:center;margin-top:8px"><button class="link danger" id="btnNew">Nouvelle course (vider)</button></div>
+</section>
+
+<!-- ============ ANALYSE ============ -->
+<section class="tab" id="t-analyse">
+  <div id="analyse"><div class="card muted">Saisis les partants dans l'onglet Course, puis lance l'analyse.</div></div>
+</section>
+
+<!-- ============ HISTORIQUE ============ -->
+<section class="tab" id="t-hist">
+  <h2>Bilan</h2>
+  <div class="card" id="bilan"></div>
+  <button class="primary" id="btnCalib">Calibrer le modèle sur l'historique</button>
+  <details class="card">
+    <summary style="font-weight:600;cursor:pointer">Coller les arrivées de la journée</summary>
+    <p class="muted">Une ligne par course, par exemple <code>R1C1;7-5-2-3-1</code>. Sans date, la course enregistrée la plus récente portant ce code est utilisée.</p>
+    <textarea id="arrBloc" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="R1C1;7-5-2-3-1&#10;R1C2;10-1-6-4-8"></textarea>
+    <div style="margin-top:10px"><button id="btnArr" style="width:100%">Enregistrer les arrivées</button></div>
+  </details>
+  <h2>Courses enregistrées</h2>
+  <div id="hist"></div>
+  <details class="card">
+    <summary style="font-weight:600;cursor:pointer">Sauvegarde (export / import)</summary>
+    <p class="muted">Copie ce texte pour sauvegarder, ou colle une sauvegarde puis « Restaurer ».</p>
+    <textarea id="backup" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="btnExport">Générer et copier</button>
+      <button id="btnRestore">Restaurer</button>
+    </div>
+  </details>
+</section>
+
+<!-- ============ RÉGLAGES ============ -->
+<section class="tab" id="t-regl">
+  <h2>Poids des critères</h2>
+  <div class="card">
+    <div id="sliders"></div>
+    <label style="margin-top:8px">Nombre de simulations
+      <select id="sims">
+        <option value="5000">5 000 (rapide)</option>
+        <option value="20000">20 000</option>
+        <option value="50000">50 000 (précis)</option>
+      </select>
+    </label>
+    <div style="margin-top:12px"><button id="btnReset">Revenir aux poids par défaut</button></div>
+  </div>
+  <h2>Méthode</h2>
+  <div class="card muted">
+    <p style="margin-top:0"><b>1. Force de chaque cheval.</b> Les cotes donnent la probabilité du marché (marge du PMU retirée). On y ajoute la forme tirée de la musique (résultats récents pondérés, même discipline favorisée), le rang dans les pronostics de la presse, la réussite du jockey et de l'entraîneur apprise dans ton historique, la valeur handicap, les gains, le poids, le recul, la corde, le déferrage, l'âge, le sexe, les œillères et ton avis.</p>
+    <p><b>Distance, terrain et météo.</b> Ils sont identiques pour tous les chevaux d'une course : ils agissent donc en modulant d'autres critères. L'état du sol vient du pénétromètre, ou de la pluie des 72 heures quand il n'est pas mesuré, aggravé par la pluie du jour. Le poids compte davantage sur sol lourd et longue distance, le recul de 25 m davantage sur distance courte et sol lourd, et la valeur handicap est atténuée dans les handicaps. Le vent et la température sont affichés mais n'entrent pas dans le calcul.</p>
+    <p><b>2. Simulation.</b> La course est tirée des milliers de fois, place par place (modèle de Plackett-Luce avec correction de Benter pour les places). On compte combien de fois chaque cheval finit dans les 5.</p>
+    <p><b>3. Calibrage.</b> Avec les arrivées enregistrées, les poids sont réajustés par maximum de vraisemblance pour coller à tes courses.</p>
+    <p style="margin-bottom:0">Ce sont des estimations, jamais des certitudes. Joue seulement ce que tu peux perdre. Joueurs Info Service : 09 74 75 13 13.</p>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button data-tab="course" class="on">Course</button>
+  <button data-tab="analyse">Analyse</button>
+  <button data-tab="hist">Historique</button>
+  <button data-tab="regl">Réglages</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+//<core>
+var W0={marche:1,forme:0.45,presse:0.25,jockey:0.5,entraineur:0.5,valeur:0.25,gains:0.15,poids:0.1,recul:0.2,corde:0.1,def:0.15,age:0.05,sexe:0.05,oeil:0.05,expert:0.3};
+var FEATS=[
+  ['marche','Cotes (marché)'],['forme','Forme (musique)'],['presse','Pronostics presse'],['jockey','Jockey / driver'],
+  ['entraineur','Entraîneur'],['valeur','Valeur handicap'],['gains','Gains'],['poids','Poids (selon terrain et distance)'],
+  ['recul','Recul au trot (selon distance)'],['corde','Corde'],['def','Déferré'],['age','Âge (plus jeune)'],['sexe','Sexe'],['oeil','Œillères'],['expert','Avis perso']
+];
+var FK=FEATS.map(function(f){return f[0]});
+var LAMB=[1,0.88,0.80,0.74,0.70];
+var POS=[0.05,1,0.82,0.68,0.55,0.45,0.32,0.24,0.17,0.12];
+
+function num(v){ if(v===null||v===undefined||v==='') return NaN; return parseFloat(String(v).replace(',','.')); }
+function normName(s){
+  if(!s) return '';
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .split(/[^a-z0-9]+/).filter(Boolean).sort().join(' ');
+}
+function runners(r){ return r.partants.filter(function(p){return !p.np && String(p.num||'').trim()!==''}); }
+
+// Musique -> score de forme entre 0 et 1 (null si aucune course lue)
+function formScore(mus,disc){
+  if(!mus) return null;
+  var re=/\((\d{2})\)|(\d|D|A|T|R(?:et)?)\s*([amphsc])/g, m, i=0, sw=0, sv=0, year=1;
+  var same=disc==='attele'?'a':disc==='monte'?'m':disc==='plat'?'p':'hsc';
+  var trot=(disc==='attele'||disc==='monte');
+  while((m=re.exec(mus)) && i<8){
+    if(m[1]){ year*=0.85; continue; }
+    var r=m[2], d=m[3], v;
+    if(r.charAt(0)==='R') continue;
+    if(r==='D') v=trot?0.15:0.02; else if(r==='A') v=0.03; else if(r==='T') v=0.08; else v=POS[+r];
+    var w=Math.pow(0.8,i)*year*(same.indexOf(d)>=0?1:0.6);
+    sw+=w; sv+=w*v; i++;
+  }
+  if(!i) return null;
+  return (sv+0.3)/(sw+1);
+}
+
+// Pronostics presse : "Canalturf:2|Zeturf:5" -> points selon le rang dans chaque pronostic
+function presseScore(s){
+  if(!s) return 0; var t=0, re=/:\s*(\d+)/g, m;
+  while((m=re.exec(s))) t+=Math.max(0,9-(+m[1]))/8;
+  return t;
+}
+
+// Réussite jockeys / entraîneurs apprise dans l'historique (observé / attendu, lissé)
+function buildStats(hist,excludeId){
+  var J={},E={};
+  function add(o,k,hit,e){ if(!k) return; if(!o[k]) o[k]={h:0,e:0,n:0}; o[k].h+=hit; o[k].e+=e; o[k].n++; }
+  hist.forEach(function(h){
+    if(h.id===excludeId || !h.arrivee || h.arrivee.length<3) return;
+    var R=runners(h); if(!R.length) return;
+    var top=h.arrivee.slice(0,5).map(String), e=top.length/R.length;
+    R.forEach(function(p){
+      var hit=top.indexOf(String(p.num).trim())>=0?1:0;
+      add(J,normName(p.jockey),hit,e); add(E,normName(p.entraineur),hit,e);
+    });
+  });
+  return {J:J,E:E};
+}
+function ratio(o,k){ var s=o[k]; if(!k||!s) return 0; return Math.log((s.h+2)/(s.e+2)); }
+function zs(a){
+  var v=a.filter(function(x){return x!==null}); if(v.length<2) return a.map(function(){return 0});
+  var mu=v.reduce(function(s,x){return s+x},0)/v.length;
+  var sd=Math.sqrt(v.reduce(function(s,x){return s+(x-mu)*(x-mu)},0)/v.length);
+  return a.map(function(x){ return (x===null||sd<1e-9)?0:(x-mu)/sd; });
+}
+
+// Modèle : renvoie pour les partants les critères, la proba marché q et la proba modèle p
+function model(race,stats,w){
+  var R=runners(race), n=R.length;
+  var q=R.map(function(p){ var c=num(p.cote); return c>0?1/Math.max(c,1.05):null; });
+  var known=q.filter(function(x){return x!==null});
+  var fill=known.length?known.reduce(function(s,x){return s+x},0)/known.length:1/n;
+  q=q.map(function(x){return x===null?fill:x});
+  var tq=q.reduce(function(s,x){return s+x},0); q=q.map(function(x){return x/tq});
+  var forme=R.map(function(p){return formScore(p.musique,race.discipline)});
+  var zf=zs(forme);
+  var cd=R.map(function(p){ var c=num(p.corde); return c>0?-c:null; });
+  var zc=cd.filter(function(x){return x!==null}).length>=n/2?zs(cd):cd.map(function(){return 0});
+  var pr=R.map(function(p){return presseScore(p.presse)});
+  var zp=pr.some(function(x){return x>0})?zs(pr):pr.map(function(){return 0});
+  function col(f){ return R.map(function(p){ var v=num(p[f]); return isNaN(v)?null:v; }); }
+  var dist=num(race.distance), pen=num(race.penetro), hc=/handicap/i.test(race.type||'');
+  // Le poids pèse plus quand le terrain est lourd et la distance longue
+  // Sol : pénétromètre s'il est mesuré, sinon pluie des 72 h ; la pluie du jour alourdit encore la piste
+  var p72=num(race.pluie72)||0, pj=num(race.pluieJ)||0;
+  var sol=(pen>0?(pen>3.5?(pen-3.5)*0.4:0):Math.min(0.6,p72/40))+Math.min(0.2,pj/25);
+  var kW=(1+sol)*(dist>0?Math.sqrt(dist/1600):1);
+  var zw=zs(col('poids')).map(function(x){return -x*kW});
+  // En handicap, la valeur est déjà compensée par le poids porté
+  var zv=zs(col('valeur')).map(function(x){return x*(hc?0.3:1)});
+  var zg=zs(col('gains').map(function(v){return v===null?null:Math.log(1+v)}));
+  var za=zs(col('age')).map(function(x){return -x});
+  // Un recul de 25 m coûte plus cher sur une distance courte
+  var rc=col('recul').map(function(v){return v>0?-(v/25)*(dist>0?2700/dist:1)*(1+sol/2):0});
+  var sx=R.map(function(p){ var x=String(p.sexe||'').toUpperCase(); return x==='F'?-1:x==='M'?0.5:0; });
+  var msx=sx.reduce(function(a,b){return a+b},0)/n;
+  var F=R.map(function(p,i){
+    var d=String(p.def||'').toUpperCase();
+    return {
+      marche:Math.log(q[i]), forme:zf[i], presse:zp[i],
+      jockey:ratio(stats.J,normName(p.jockey)), entraineur:ratio(stats.E,normName(p.entraineur)),
+      valeur:zv[i], gains:zg[i], poids:zw[i], recul:rc[i], age:za[i], sexe:sx[i]-msx, oeil:p.oeil?1:0,
+      corde:zc[i], def:d==='D4'?1:(d==='DA'||d==='DP')?0.5:0, expert:(num(p.adj)||0)/2
+    };
+  });
+  var sc=F.map(function(f){ var s=0; FK.forEach(function(k){s+=w[k]*f[k]}); return s; });
+  var mx=Math.max.apply(null,sc), ex=sc.map(function(s){return Math.exp(s-mx)});
+  var te=ex.reduce(function(s,x){return s+x},0);
+  return {R:R,q:q,F:F,forme:forme,p:ex.map(function(x){return x/te})};
+}
+
+function rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+// Simulation place par place (Plackett-Luce + exposants de Benter)
+function simulate(p,n){
+  var m=p.length, K=Math.min(5,m), j, k, s;
+  var pw=LAMB.map(function(l){return p.map(function(x){return Math.pow(x,l)})});
+  var win=new Float64Array(m), t3=new Float64Array(m), t5=new Float64Array(m);
+  var masks=new Uint32Array(n), alive=new Uint8Array(m), rnd=rng(20261110);
+  for(s=0;s<n;s++){
+    alive.fill(1); var mask=0;
+    for(k=0;k<K;k++){
+      var w=pw[k], tot=0; for(j=0;j<m;j++) if(alive[j]) tot+=w[j];
+      var r=rnd()*tot, pick=-1;
+      for(j=0;j<m;j++){ if(!alive[j]) continue; r-=w[j]; pick=j; if(r<=0) break; }
+      alive[pick]=0; if(k===0) win[pick]++; if(k<3) t3[pick]++; t5[pick]++; mask|=(1<<pick);
+    }
+    masks[s]=mask>>>0;
+  }
+  function div(a){ return Array.prototype.map.call(a,function(x){return x/n}); }
+  return {win:div(win),t3:div(t3),t5:div(t5),masks:masks,n:n};
+}
+function popcount(x){ x=x-((x>>>1)&0x55555555); x=(x&0x33333333)+((x>>>2)&0x33333333); return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24; }
+
+function top5idx(arr){ return arr.map(function(v,i){return [v,i]}).sort(function(a,b){return b[0]-a[0]}).slice(0,5).map(function(x){return x[1]}); }
+
+// Bilan : modèle (réglages actuels) contre les 5 favoris du marché
+function backtest(hist,w){
+  var n=0,hm=0,hk=0,ge3=0,q5=0;
+  hist.forEach(function(h){
+    if(!h.arrivee||h.arrivee.length<5) return;
+    var M=model(h,buildStats(hist,h.id),w); if(M.R.length<6) return;
+    var top=h.arrivee.slice(0,5).map(String);
+    function hits(ix){ return ix.filter(function(i){return top.indexOf(String(M.R[i].num).trim())>=0}).length; }
+    var a=hits(top5idx(M.p)), b=hits(top5idx(M.q));
+    n++; hm+=a; hk+=b; if(a>=3) ge3++; if(a===5) q5++;
+  });
+  return {n:n,model:n?hm/n:0,marche:n?hk/n:0,ge3:n?ge3/n:0,q5:q5};
+}
+
+// Calibrage des poids par maximum de vraisemblance (Plackett-Luce sur les 5 premiers)
+function calibrate(hist,w){
+  var data=[];
+  hist.forEach(function(h){
+    if(!h.arrivee||h.arrivee.length<3) return;
+    var M=model(h,buildStats(hist,h.id),w); if(M.R.length<6) return;
+    var nums=M.R.map(function(p){return String(p.num).trim()});
+    var arr=h.arrivee.slice(0,5).map(function(a){return nums.indexOf(String(a))}).filter(function(i){return i>=0});
+    if(arr.length>=3) data.push({F:M.F,arr:arr});
+  });
+  var N=data.length; if(N<12) return {n:N};
+  var v=FK.map(function(k){return w[k]}), v0=FK.map(function(k){return W0[k]}), tau=10/N, d=FK.length;
+  function ll(v){
+    var L=0, g=new Float64Array(d);
+    data.forEach(function(r){
+      var m=r.F.length, sc=new Float64Array(m), alive=new Uint8Array(m), i, k;
+      for(i=0;i<m;i++){ var s=0; for(k=0;k<d;k++) s+=v[k]*r.F[i][FK[k]]; sc[i]=s; alive[i]=1; }
+      r.arr.forEach(function(a){
+        var mx=-1e9; for(i=0;i<m;i++) if(alive[i]&&sc[i]>mx) mx=sc[i];
+        var den=0; for(i=0;i<m;i++) if(alive[i]) den+=Math.exp(sc[i]-mx);
+        L+=sc[a]-mx-Math.log(den);
+        for(k=0;k<d;k++){
+          var e=0; for(i=0;i<m;i++) if(alive[i]) e+=Math.exp(sc[i]-mx)/den*r.F[i][FK[k]];
+          g[k]+=r.F[a][FK[k]]-e;
+        }
+        alive[a]=0;
+      });
+    });
+    return {L:L/N,g:g};
+  }
+  var before=ll(v).L, it, k;
+  for(it=0;it<600;it++){
+    var r=ll(v);
+    for(k=0;k<d;k++){ v[k]+=0.04*(r.g[k]/N-tau*(v[k]-v0[k])); v[k]=Math.max(-0.5,Math.min(2.5,v[k])); }
+  }
+  var out={}; FK.forEach(function(k,i){out[k]=Math.round(v[i]*100)/100});
+  return {n:N,w:out,before:before,after:ll(v).L};
+}
+
+// Bloc Grille : "#R1C1_AAAAMMJJ;nom;hippodrome;distance;type;..." puis une ligne par cheval
+function isGrille(txt){ return /^#R\d+C\d+_\d{8};/m.test(String(txt||'')); }
+function parseGrille(txt){
+  var races=[], cur=null;
+  String(txt).split(/\r?\n/).forEach(function(line){
+    line=line.trim(); if(!line) return;
+    var c=line.split(';').map(function(x){return x.trim()});
+    var m=c[0].match(/^#(R\d+C\d+)_(\d{4})(\d{2})(\d{2})$/);
+    if(m){ var d=normName(c[4]||'');
+      cur={id:m[1]+'_'+m[2]+m[3]+m[4],code:m[1],nom:m[1]+' · '+(c[1]||''),hippo:c[2]||'',date:m[2]+'-'+m[3]+'-'+m[4],
+        discipline:d.indexOf('monte')>=0?'monte':d.indexOf('trot')>=0?'attele':/haie|steeple|cross|obstacle/.test(d)?'obstacle':'plat',
+        distance:c[3]||'',type:c[4]||'',terrain:c[9]||'',penetro:c[10]||'',pluie72:c[5]||'',pluieJ:c[6]||'',vent:c[7]||'',temp:c[8]||'',partants:[]};
+      races.push(cur); return; }
+    if(!cur||!/^\d+$/.test(c[0])) return;
+    cur.partants.push({num:c[0],nom:c[1]||'',jockey:c[2]||'',cote:c[3]||'',musique:c[4]||'',presse:c[5]||'',entraineur:c[8]||'',
+      corde:c[10]||'',valeur:c[15]||'',def:(c[16]||'').toUpperCase(),poids:c[18]||'',oeil:(c[20]||'').toUpperCase()==='O',
+      age:c[21]||'',sexe:(c[22]||'').toUpperCase(),gains:c[23]||'',recul:c[24]||'',adj:'0',np:(c[19]||'').toUpperCase()==='NP'});
+  });
+  return races;
+}
+
+function parseBloc(txt){
+  txt=String(txt||'').trim(); var race={partants:[]};
+  if(!txt) return race;
+  if(txt.charAt(0)==='{'||txt.charAt(0)==='['){
+    var o=JSON.parse(txt), L=Array.isArray(o)?o:(o.partants||[]);
+    if(!Array.isArray(o)){ race.nom=o.course||o.nom; race.hippo=o.hippodrome||o.hippo; race.date=o.date; race.discipline=o.discipline; }
+    race.partants=L.map(function(p){return {num:String(p.num==null?'':p.num),nom:p.nom||'',cote:String(p.cote==null?'':p.cote),
+      musique:p.musique||'',jockey:p.jockey||p.driver||'',entraineur:p.entraineur||'',corde:String(p.corde==null?'':p.corde),
+      def:p.deferre||p.def||'',adj:'0',np:false}});
+    return race;
+  }
+  txt.split(/\r?\n/).forEach(function(line){
+    line=line.trim(); if(!line) return;
+    var m=line.match(/^#\s*(\w+)\s*:\s*(.+)$/);
+    if(m){ var k=normName(m[1]), val=m[2].trim();
+      if(k==='course') race.nom=val; else if(k==='hippodrome') race.hippo=val; else if(k==='date') race.date=val;
+      else if(k==='discipline'){ var dn=normName(val);
+        race.discipline=dn.indexOf('monte')>=0?'monte':dn.indexOf('plat')>=0?'plat':(dn.indexOf('obstacle')>=0||dn.indexOf('haies')>=0||dn.indexOf('steeple')>=0)?'obstacle':'attele'; }
+      return; }
+    var c=line.split(/\s*[;|\t]\s*/); if(c.length<2||!/^\d+$/.test(c[0])) return;
+    race.partants.push({num:c[0],nom:c[1]||'',cote:c[2]||'',musique:c[3]||'',jockey:c[4]||'',entraineur:c[5]||'',
+      corde:c[6]||'',def:(c[7]||'').toUpperCase(),adj:'0',np:false});
+  });
+  return race;
+}
+//</core>
+
+/* ================== Interface ================== */
+var KEY='quinte-expert-v1';
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function blankRace(){return {id:uid(),date:today(),nom:'',hippo:'',discipline:'attele',partants:[]}}
+function pct(x,d){return (x*100).toFixed(d||0).replace('.',',')+' %'}
+function fr(x,d){return x.toFixed(d).replace('.',',')}
+
+var S={race:blankRace(),hist:[],w:JSON.parse(JSON.stringify(W0)),sims:20000,jour:[],ji:-1};
+var LAST=null, JOUR=null;
+(function load(){
+  try{ var o=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(o){ S.race=o.race||S.race; S.hist=o.hist||[]; S.sims=o.sims||20000; S.jour=o.jour||[]; S.ji=typeof o.ji==='number'?o.ji:-1; FK.forEach(function(k){ if(o.w&&typeof o.w[k]==='number') S.w[k]=o.w[k]; }); }
+  }catch(e){}
+})();
+function save(){ if(S.ji>=0&&S.jour[S.ji]) S.jour[S.ji]=S.race; try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
+var toastT;
+function toast(t){ var el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){el.classList.remove('on')},2600); }
+function copy(t){
+  function fb(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){} ta.remove(); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(fb); else fb();
+}
+
+/* ---- onglets ---- */
+function show(tab){
+  document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+tab)});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
+  if(tab==='hist') renderHist();
+  window.scrollTo(0,0);
+}
+$('nav').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) show(b.dataset.tab); });
+
+/* ---- course ---- */
+function opt(v,l,cur){return '<option value="'+v+'"'+(String(cur||'')===v?' selected':'')+'>'+l+'</option>'}
+function horseCard(p,i,open){
+  return '<details class="h'+(p.np?' np':'')+'" data-i="'+i+'"'+(open?' open':'')+'>'+
+  '<summary><span class="num">'+(esc(p.num)||'?')+'</span><span class="hn">'+(esc(p.nom)||'Cheval')+'</span><span class="hc">'+(esc(p.cote)||'—')+'</span></summary>'+
+  '<div class="grid">'+
+  '<label>N°<input inputmode="numeric" data-f="num" value="'+esc(p.num)+'"></label>'+
+  '<label class="w2">Nom<input data-f="nom" value="'+esc(p.nom)+'"></label>'+
+  '<label>Cote<input inputmode="decimal" data-f="cote" value="'+esc(p.cote)+'"></label>'+
+  '<label class="w4">Musique<input data-f="musique" value="'+esc(p.musique)+'" placeholder="1a 3a Da (25) 2a" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'+
+  '<label class="w4">Pronostics presse<input data-f="presse" value="'+esc(p.presse)+'" placeholder="Canalturf:1|Zeturf:3" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'+
+  '<label class="w2">Jockey / driver<input data-f="jockey" value="'+esc(p.jockey)+'"></label>'+
+  '<label class="w2">Entraîneur<input data-f="entraineur" value="'+esc(p.entraineur)+'"></label>'+
+  '<label>Corde<input inputmode="numeric" data-f="corde" value="'+esc(p.corde)+'"></label>'+
+  '<label>Déferré<select data-f="def">'+opt('','Non',p.def)+opt('DA','Ant.',p.def)+opt('DP','Post.',p.def)+opt('D4','4 pieds',p.def)+'</select></label>'+
+  '<label class="w2">Avis perso<select data-f="adj">'+opt('-2','−2 : contre',p.adj)+opt('-1','−1',p.adj)+opt('0','Neutre',p.adj||'0')+opt('1','+1',p.adj)+opt('2','+2 : coup de cœur',p.adj)+'</select></label>'+
+  '<label>Poids<input inputmode="decimal" data-f="poids" value="'+esc(p.poids)+'"></label>'+
+  '<label>Valeur<input inputmode="decimal" data-f="valeur" value="'+esc(p.valeur)+'"></label>'+
+  '<label>Âge<input inputmode="numeric" data-f="age" value="'+esc(p.age)+'"></label>'+
+  '<label>Sexe<select data-f="sexe">'+opt('','—',p.sexe)+opt('M','Mâle',p.sexe)+opt('H','Hongre',p.sexe)+opt('F','Femelle',p.sexe)+'</select></label>'+
+  '<label class="w2">Gains (€)<input inputmode="numeric" data-f="gains" value="'+esc(p.gains)+'"></label>'+
+  '<label class="w2">Recul (m)<input inputmode="numeric" data-f="recul" value="'+esc(p.recul)+'"></label>'+
+  '<label class="chk w2"><input type="checkbox" data-f="oeil"'+(p.oeil?' checked':'')+'> Œillères</label>'+
+  '<label class="chk w2"><input type="checkbox" data-f="np"'+(p.np?' checked':'')+'> Non-partant</label>'+
+  '<div class="w4" style="text-align:right"><button class="link danger" data-act="del">Supprimer</button></div>'+
+  '</div></details>';
+}
+function renderRace(openIdx){
+  document.querySelectorAll('[data-r]').forEach(function(el){el.value=S.race[el.dataset.r]||''});
+  $('#partants').innerHTML=S.race.partants.map(function(p,i){return horseCard(p,i,i===openIdx)}).join('')||
+    '<div class="card muted">Aucun partant. Colle un bloc, ajoute les chevaux un par un, ou charge l\'exemple pour voir.</div>';
+  var n=runners(S.race).length; $('#nbPart').textContent=n?'· '+n:'';
+  $('#jourBox').hidden=!S.jour.length;
+  $('#jourSel').innerHTML=(S.ji<0?'<option value="-1">Choisir une course…</option>':'')+S.jour.map(function(r,j){
+    return '<option value="'+j+'"'+(j===S.ji?' selected':'')+'>'+esc(r.nom)+' ('+runners(r).length+')</option>'; }).join('');
+}
+$('#jourSel').onchange=function(){
+  var j=+this.value; if(j<0) return; save(); S.ji=j; S.race=S.jour[j]; LAST=null; save(); renderRace();
+};
+$('#t-course').addEventListener('input',function(e){
+  var t=e.target; if(t.id==='jourSel'||t.id==='bloc') return;
+  if(t.dataset.r){ S.race[t.dataset.r]=t.value; save(); return; }
+  var d=t.closest('details.h'); if(!d||!t.dataset.f) return;
+  var p=S.race.partants[+d.dataset.i], f=t.dataset.f;
+  p[f]=t.type==='checkbox'?t.checked:t.value.trim();
+  d.querySelector('.num').textContent=p.num||'?'; d.querySelector('.hn').textContent=p.nom||'Cheval';
+  d.querySelector('.hc').textContent=p.cote||'—'; d.classList.toggle('np',!!p.np);
+  var n=runners(S.race).length; $('#nbPart').textContent=n?'· '+n:'';
+  save();
+});
+$('#partants').addEventListener('click',function(e){
+  if(e.target.dataset.act!=='del') return;
+  var d=e.target.closest('details.h'); S.race.partants.splice(+d.dataset.i,1); save(); renderRace();
+});
+$('#btnAdd').onclick=function(){
+  var mx=0; S.race.partants.forEach(function(p){var n=parseInt(p.num,10); if(n>mx) mx=n;});
+  S.race.partants.push({num:String(mx+1),nom:'',cote:'',musique:'',presse:'',jockey:'',entraineur:'',corde:'',def:'',adj:'0',np:false});
+  save(); renderRace(S.race.partants.length-1);
+};
+$('#btnNew').onclick=function(){
+  if((S.race.partants.length||S.jour.length)&&!confirm(S.jour.length?'Vider la course et le bloc de la journée ?':'Vider la course en cours ?')) return;
+  S.jour=[]; S.ji=-1; S.race=blankRace(); LAST=null; JOUR=null; save(); renderRace();
+};
+$('#btnImport').onclick=function(){
+  var txt=$('#bloc').value;
+  if(isGrille(txt)){
+    var L=parseGrille(txt).filter(function(x){return x.partants.length});
+    if(!L.length){ toast('Aucune course reconnue dans le bloc'); return; }
+    S.ji=-1; S.jour=L; S.ji=0; S.race=L[0]; LAST=null; JOUR=null;
+    save(); renderRace(); $('#importBox').open=false; $('#bloc').value='';
+    toast(L.length+' course'+(L.length>1?'s':'')+' importée'+(L.length>1?'s':'')); return;
+  }
+  var r; try{ r=parseBloc(txt); }catch(e){ toast('Bloc illisible : '+e.message); return; }
+  if(!r.partants.length){ toast('Aucun cheval reconnu dans le bloc'); return; }
+  S.race.partants=r.partants; ['nom','hippo','date','discipline'].forEach(function(k){ if(r[k]) S.race[k]=r[k]; });
+  save(); renderRace(); $('#importBox').open=false; $('#bloc').value=''; toast(r.partants.length+' partants importés');
+};
+var PROMPT="À partir des captures d'écran de cette course hippique, renvoie UNIQUEMENT un bloc texte, sans commentaire, à ce format exact :\n\n"+
+"#course: nom de la course\n#hippodrome: nom\n#date: AAAA-MM-JJ\n#discipline: attelé | monté | plat | obstacle\n"+
+"n°;nom;cote;musique;jockey ou driver;entraîneur;corde;déferré\n\n"+
+"Règles : une ligne par cheval, séparateur point-virgule. Cote = cote probable la plus récente, en décimal. "+
+"Musique recopiée telle quelle (ex. 1a 3a Da (25) 2a). Corde = numéro de corde en plat, vide sinon. "+
+"Déferré = D4, DA, DP ou vide. Laisse vide toute donnée absente, sans rien inventer. N'inclus pas les non-partants.";
+$('#btnPrompt').onclick=function(){ copy(PROMPT); toast('Prompt copié'); };
+$('#btnDemo').onclick=function(){
+  if(S.race.partants.length&&!confirm('Remplacer la course en cours par l\'exemple ?')) return;
+  var r=parseBloc("#course: Prix d'Exemple (fictif)\n#hippodrome: Vincennes\n#discipline: attelé\n"+
+  "1;Alpha du Bocage;14;4a 6a 2a Da (25) 5a 3a;A. Martin;P. Leroy;;DA\n2;Brise de Mai;3,4;1a 2a 1a 3a (25) 1a 4a;J. Durand;J. Durand;;D4\n"+
+  "3;Comte Royal;22;8a 0a 5a 7a (25) Da 6a;L. Petit;M. Roux;;\n4;Diva Jet;6,5;3a 1a 4a 2a (25) 6a 1a;C. Moreau;S. Garnier;;D4\n"+
+  "5;Eclair Bleu;9;2a Da 3a 1a (25) Da 2a;T. Simon;T. Simon;;DP\n6;Fakir d'Or;35;0a 9a 7a Da (25) 8a 0a;N. Faure;H. Blanc;;\n"+
+  "7;Gitane Star;5,2;2a 3a 2a 5a (25) 1a 2a;E. Lambert;P. Leroy;;D4\n8;Harold Love;18;5a 4a 7a 3a (25) 9a 5a;R. Girard;M. Roux;;\n"+
+  "9;Iris Verte;11;6a 2a Da 4a (25) 3a 7a;F. Bonnet;S. Garnier;;DA\n10;Jazz Major;48;Da 0a 9a 8a (25) 0a Da;G. Henry;H. Blanc;;\n"+
+  "11;Kali Wind;7,8;1a 5a 3a 2a (25) 4a 3a;V. Colin;A. Perrin;;D4\n12;Lord Atout;27;7a 5a 0a 4a (25) 6a 8a;B. Noel;A. Perrin;;\n"+
+  "13;Mistral Fou;16;3a 7a 4a 6a (25) 2a Da;D. Mercier;J. Durand;;DP\n14;Nuit Claire;60;0a Da 0a 9a (25) 7a 0a;O. Renard;M. Roux;;");
+  S.jour=[]; S.ji=-1; S.race=blankRace(); S.race.partants=r.partants; S.race.nom=r.nom; S.race.hippo=r.hippo; S.race.discipline=r.discipline;
+  save(); renderRace(); toast('Exemple chargé');
+};
+
+/* ---- analyse ---- */
+function analyseRace(race,loud,sims){
+  var R=runners(race);
+  if(R.length<6){ if(loud) toast('Il faut au moins 6 partants avec un numéro'); return null; }
+  if(R.length>30){ if(loud) toast('30 partants maximum'); return null; }
+  var M=model(race,buildStats(S.hist,race.id),S.w), sim=simulate(M.p,sims||S.sims);
+  var order=sim.t5.map(function(v,i){return i}).sort(function(a,b){return sim.t5[b]-sim.t5[a]||M.p[b]-M.p[a]});
+  var sel=order.slice(0,5), selMask=0; sel.forEach(function(i){selMask|=(1<<i)}); selMask>>>=0;
+  var dist=[0,0,0,0,0,0], combos=new Map(), s;
+  for(s=0;s<sim.n;s++){ var mk=sim.masks[s]; dist[popcount(mk&selMask)]++; combos.set(mk,(combos.get(mk)||0)+1); }
+  var top=Array.from(combos.entries()).sort(function(a,b){return b[1]-a[1]}).slice(0,5);
+  return {M:M,sim:sim,order:order,sel:sel,dist:dist.map(function(x){return x/sim.n}),combos:top};
+}
+function renderAnalyse(A,race,back){
+  var M=A.M, sim=A.sim, R=M.R, N=function(i){return esc(R[i].num)};
+  var exp=A.sel.reduce(function(s,i){return s+sim.t5[i]},0);
+  var ge3=A.dist[3]+A.dist[4]+A.dist[5], ge4=A.dist[4]+A.dist[5];
+  var lis=exp>=3.3?'Course lisible':exp>=2.8?'Course ouverte':'Course très ouverte';
+  var mOrder=top5idx(M.q);
+  var h=(back?'<button class="link" id="btnBack">‹ Toute la journée</button>':'')+'<h2'+(back?' style="margin-top:6px"':'')+'>Les 5 retenus</h2><div class="card">'+
+    '<div class="muted">'+esc(race.nom||'Course')+(race.hippo?' · '+esc(race.hippo):'')+' · '+R.length+' partants</div>'+
+    '<div class="five">'+A.sel.map(function(i){return '<span class="num">'+N(i)+'</span>'}).join('')+'</div>'+
+    '<div class="muted">'+lis+' : en moyenne <b style="color:var(--ink)">'+fr(exp,1)+' de ces 5 chevaux</b> à l\'arrivée.</div>'+
+    '<div class="kpi"><div><b>'+pct(ge3)+'</b><span>au moins 3 sur 5</span></div><div><b>'+pct(ge4)+'</b><span>au moins 4 sur 5</span></div><div><b>'+pct(A.dist[5],1)+'</b><span>les 5 (désordre)</span></div></div></div>';
+
+  var byWin=A.sel.slice().sort(function(a,b){return M.p[b]-M.p[a]});
+  h+='<h2>Comment jouer</h2><div class="card"><dl class="play" style="margin:0">'+
+    '<dt style="margin-top:0">Bases (les plus sûrs dans les 5)</dt><dd>'+A.order.slice(0,2).map(N).join(' – ')+'</dd>'+
+    '<dt>Chances régulières</dt><dd>'+A.order.slice(2,5).map(N).join(' – ')+'</dd>'+
+    '<dt>Compléments pour élargir</dt><dd>'+(A.order.slice(5,8).map(N).join(' – ')||'—')+'</dd>'+
+    '<dt>Ordre suggéré</dt><dd>'+byWin.map(N).join(' – ')+'</dd></dl></div>';
+
+  h+='<h2>Tous les partants</h2><div class="card">'+A.order.map(function(i,rk){
+    var p=R[i], r=M.p[i]/M.q[i], tag='';
+    if(r>=1.25&&sim.t5[i]>=0.15) tag='<span class="tag">sous-estimé</span>';
+    else if(r<=0.75&&mOrder.indexOf(i)>=0) tag='<span class="tag neg">surcoté</span>';
+    var f=M.forme[i];
+    return '<div class="hr"><span class="num'+(rk<5?'':' out')+'">'+N(i)+'</span><div><div class="nm">'+(esc(p.nom)||'Cheval')+tag+'</div>'+
+      '<div class="bar"><i style="width:'+Math.round(sim.t5[i]*100)+'%"></i></div>'+
+      '<div class="sub">Gagnant '+pct(M.p[i])+' · marché '+pct(M.q[i])+' · forme '+(f===null?'—':Math.round(f*100))+'</div></div>'+
+      '<div class="pc">'+pct(sim.t5[i])+'</div></div>';
+  }).join('')+'<div class="muted" style="margin-top:6px">Pourcentage à droite : chance de finir dans les 5.</div></div>';
+
+  h+='<h2>Combinaisons les plus probables</h2><div class="card">'+A.combos.map(function(c){
+    var ix=[]; for(var i=0;i<R.length;i++) if(c[0]&(1<<i)) ix.push(i);
+    ix.sort(function(a,b){return sim.t5[b]-sim.t5[a]});
+    return '<div class="combo"><b>'+ix.map(N).join(' – ')+'</b><span>'+pct(c[1]/sim.n,1)+'</span></div>';
+  }).join('')+'</div>';
+
+  h+='<button class="primary" id="btnSave">Enregistrer dans l\'historique</button>'+
+     '<p class="muted" style="text-align:center">Tu saisiras l\'arrivée plus tard dans l\'onglet Historique.</p>';
+  $('#analyse').innerHTML=h;
+}
+function renderJour(){
+  var ok=JOUR.filter(function(o){return o.A}).length;
+  $('#analyse').innerHTML='<h2>Journée · '+JOUR.length+' courses</h2>'+JOUR.map(function(o,k){
+    var r=o.race, n=runners(r).length, top='<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>'+esc(r.nom||'Course')+'</b>';
+    if(!o.A) return '<div class="card">'+top+'</div><div class="muted">'+esc(r.hippo||'')+' · '+n+' partants : pas assez pour une sélection de 5.</div></div>';
+    var exp=o.A.sel.reduce(function(s,i){return s+o.A.sim.t5[i]},0);
+    return '<div class="card">'+top+'<button class="link" data-j="'+k+'" style="padding:0;white-space:nowrap">Détail ›</button></div>'+
+      '<div class="muted">'+esc(r.hippo||'')+' · '+n+' partants · '+fr(exp,1)+' sur 5 attendus</div>'+
+      '<div class="five sm">'+o.A.sel.map(function(i){return '<span class="num">'+esc(o.A.M.R[i].num)+'</span>'}).join('')+'</div></div>';
+  }).join('')+(ok?'<button class="primary" id="btnSaveAll">Tout enregistrer dans l\'historique</button>':'');
+}
+function saveRec(race,A){
+  var rec=JSON.parse(JSON.stringify(race));
+  rec.selection=A.sel.map(function(i){return String(A.M.R[i].num).trim()});
+  var ix=-1; S.hist.forEach(function(h,i){if(h.id===rec.id) ix=i});
+  if(ix>=0){ rec.arrivee=S.hist[ix].arrivee; S.hist[ix]=rec; return null; }
+  return rec;
+}
+$('#btnGo').onclick=function(){ var A=analyseRace(S.race,true); if(!A) return; LAST={A:A,race:S.race}; renderAnalyse(A,S.race,false); show('analyse'); };
+$('#btnJour').onclick=function(){
+  save(); var sims=Math.min(S.sims,20000);
+  JOUR=S.jour.map(function(r,j){return {race:r,j:j,A:analyseRace(r,false,sims)}});
+  LAST=null; renderJour(); show('analyse');
+};
+$('#analyse').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='btnBack'&&JOUR){ LAST=null; renderJour(); window.scrollTo(0,0); return; }
+  if(t.dataset.j!==undefined&&JOUR){
+    var o=JOUR[+t.dataset.j]; save(); S.ji=o.j; S.race=S.jour[o.j]; save(); renderRace();
+    LAST={A:o.A,race:o.race}; renderAnalyse(o.A,o.race,true); window.scrollTo(0,0); return;
+  }
+  if(t.id==='btnSaveAll'&&JOUR){
+    var add=[]; JOUR.forEach(function(o){ if(!o.A) return; var r=saveRec(o.race,o.A); if(r) add.push(r); });
+    S.hist=add.concat(S.hist); save(); toast('Journée enregistrée dans l\'historique'); return;
+  }
+  if(t.id==='btnSave'&&LAST){
+    var r=saveRec(LAST.race,LAST.A); if(r) S.hist.unshift(r);
+    save(); toast('Course enregistrée');
+  }
+});
+
+/* ---- historique ---- */
+function renderHist(){
+  var B=backtest(S.hist,S.w), nb=S.hist.length;
+  $('#bilan').innerHTML=!B.n?'<div class="muted">'+(nb?nb+' course(s) enregistrée(s). ':'')+'Saisis des arrivées (5 numéros) pour voir le bilan et pouvoir calibrer.</div>':
+    '<div class="kpi" style="margin-top:0"><div><b>'+fr(B.model,2)+'</b><span>bons sur 5, modèle</span></div><div><b>'+fr(B.marche,2)+'</b><span>bons sur 5, favoris</span></div><div><b>'+pct(B.ge3)+'</b><span>au moins 3 sur 5</span></div></div>'+
+    '<div class="muted" style="margin-top:10px">'+B.n+' course(s) avec arrivée · '+B.q5+' quinté(s) dans le désordre. Calculé avec les réglages actuels, comparé aux 5 favoris des cotes.</div>';
+  $('#hist').innerHTML=S.hist.map(function(h,i){
+    var sel=h.selection||[], arr=(h.arrivee||[]).map(String), top=arr.slice(0,5);
+    var ok=sel.filter(function(n){return top.indexOf(n)>=0}).length;
+    return '<div class="card" data-i="'+i+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+(esc(h.nom)||'Course')+'</b>'+
+      (top.length>=5?'<b style="color:var(--accent)">'+ok+'/5</b>':'')+'</div>'+
+      '<div class="muted">'+esc(h.date||'')+(h.hippo?' · '+esc(h.hippo):'')+' · sélection '+esc(sel.join(' – '))+'</div>'+
+      '<label style="margin-top:8px">Arrivée (5 premiers)<input inputmode="numbers-and-punctuation" data-arr value="'+esc(arr.join('-'))+'" placeholder="4-7-1-12-9"></label>'+
+      '<div class="row" style="margin-top:6px"><button class="link" data-act="open">Rouvrir</button><button class="link danger" data-act="rm" style="text-align:right">Supprimer</button></div></div>';
+  }).join('')||'<div class="card muted">Aucune course enregistrée pour l\'instant.</div>';
+}
+$('#hist').addEventListener('change',function(e){
+  if(!e.target.hasAttribute('data-arr')) return;
+  var h=S.hist[+e.target.closest('.card').dataset.i];
+  h.arrivee=(e.target.value.match(/\d+/g)||[]).map(String); save(); setTimeout(renderHist,0);
+});
+$('#hist').addEventListener('click',function(e){
+  var a=e.target.dataset.act; if(!a) return; var i=+e.target.closest('.card').dataset.i;
+  if(a==='rm'){ if(!confirm('Supprimer cette course de l\'historique ?')) return; S.hist.splice(i,1); save(); renderHist(); }
+  if(a==='open'){ var c=JSON.parse(JSON.stringify(S.hist[i])); delete c.arrivee; delete c.selection; save(); S.ji=-1; S.race=c; LAST=null; save(); renderRace(); show('course'); }
+});
+$('#btnArr').onclick=function(){
+  var n=0;
+  $('#arrBloc').value.split(/\r?\n/).forEach(function(line){
+    var m=line.trim().match(/^#?\s*(R\d+C\d+)(?:_(\d{8}))?\s*[;:=\s]\s*(.+)$/i); if(!m) return;
+    var nums=m[3].match(/\d+/g)||[]; if(nums.length<3) return;
+    var code=m[1].toUpperCase(), h=null;
+    S.hist.some(function(x){ if(x.code===code&&(!m[2]||x.id===code+'_'+m[2])){ h=x; return true; } return false; });
+    if(h){ h.arrivee=nums.map(String); n++; }
+  });
+  if(!n){ toast('Aucune arrivée rattachée à une course enregistrée'); return; }
+  save(); $('#arrBloc').value=''; renderHist(); toast(n+' arrivée'+(n>1?'s':'')+' enregistrée'+(n>1?'s':''));
+};
+$('#btnCalib').onclick=function(){
+  var r=calibrate(S.hist,S.w);
+  if(!r.w){ toast('Il faut au moins 12 courses avec arrivée ('+r.n+' pour l\'instant)'); return; }
+  S.w=r.w; save(); renderSliders(); renderHist();
+  toast('Poids recalibrés sur '+r.n+' courses'+(r.n<60?' (peu de données : à refaire régulièrement)':''));
+};
+$('#btnExport').onclick=function(){ var t=JSON.stringify({hist:S.hist,w:S.w,sims:S.sims}); $('#backup').value=t; copy(t); toast('Sauvegarde copiée'); };
+$('#btnRestore').onclick=function(){
+  var o; try{o=JSON.parse($('#backup').value)}catch(e){ toast('Sauvegarde illisible'); return; }
+  if(!o||!Array.isArray(o.hist)){ toast('Sauvegarde illisible'); return; }
+  if(!confirm('Remplacer l\'historique actuel par cette sauvegarde ('+o.hist.length+' courses) ?')) return;
+  S.hist=o.hist; FK.forEach(function(k){ if(o.w&&typeof o.w[k]==='number') S.w[k]=o.w[k]; }); if(o.sims) S.sims=o.sims;
+  save(); renderHist(); renderSliders(); toast('Historique restauré');
+};
+
+/* ---- réglages ---- */
+function renderSliders(){
+  $('#sliders').innerHTML=FEATS.map(function(f){
+    return '<div class="sl"><div class="hd"><span>'+f[1]+'</span><output>'+fr(S.w[f[0]],2)+'</output></div>'+
+      '<input type="range" min="-0.5" max="2.5" step="0.05" value="'+S.w[f[0]]+'" data-w="'+f[0]+'" aria-label="'+f[1]+'"></div>';
+  }).join('');
+  $('#sims').value=String(S.sims);
+}
+$('#sliders').addEventListener('input',function(e){
+  var k=e.target.dataset.w; if(!k) return; S.w[k]=parseFloat(e.target.value);
+  e.target.previousElementSibling.querySelector('output').textContent=fr(S.w[k],2); save();
+});
+$('#sims').onchange=function(){ S.sims=+this.value; save(); };
+$('#btnReset').onclick=function(){ S.w=JSON.parse(JSON.stringify(W0)); save(); renderSliders(); toast('Poids par défaut rétablis'); };
+
+renderRace(); renderSliders();
+</script>
+</body>
+</html>

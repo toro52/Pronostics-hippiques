@@ -20,6 +20,8 @@ def get(u):
             return None
         except Exception: time.sleep(2)
 
+AVIS = []  # avis de l'entraîneur relevés au passage (historique pour la formule, cf. nouvelles_vars.py)
+
 def jour(d):
     ds = d.strftime('%d%m%Y'); out = []
     p = get(f'{B}/{ds}')
@@ -30,6 +32,7 @@ def jour(d):
             x = get(f'{B}/{ds}/{rc[:rc.index("C")]}/{rc[rc.index("C"):]}/participants')
             time.sleep(0.15)
             for q in (x or {}).get('participants', []):
+                if q.get('avisEntraineur'): AVIS.append((f'{d.isoformat()}_{rc}', int(q.get('numPmu')), q['avisEntraineur']))
                 t = (q.get('commentaireApresCourse') or {}).get('texte')
                 if t: out.append((d.isoformat(), f'{d.isoformat()}_{rc}', q.get('numPmu'), q.get('nom'), q.get('ordreArrivee'), t))
     return out
@@ -46,3 +49,6 @@ if __name__ == '__main__':
     new = pd.DataFrame(rows, columns=['date','course_id','num','nom','place','txt'])
     tout = pd.concat([old, new]).drop_duplicates(['course_id','num'])
     tout.to_parquet(SRC); print('total', len(tout))
+    try:
+        from nouvelles_vars import enregistrer_avis; enregistrer_avis(AVIS); print('avis', len(AVIS))
+    except Exception as e: print('avis non enregistrés', e)
