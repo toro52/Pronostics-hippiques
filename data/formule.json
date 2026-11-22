@@ -1,1 +1,17 @@
-{"formule": "refonte", "date": "2026-11-09", "periode": "2025-01-01 → 2026-10-31 (test initial, 22 353 courses FR)", "note": "log-vraisemblance +0,0039 IC95 [+0,0024 ; +0,0053] vs ancienne ; prochain contrôle automatique lundi 16/11"}
+{
+ "formule": "refonte",
+ "date": "2026-11-16",
+ "periode": "2026-10-19 → 2026-11-15",
+ "ancienne": {
+  "ll": -1.830026783301059,
+  "courses": 1074,
+  "g1": 0.33426443202979517,
+  "p1": 0.6731843575418994
+ },
+ "refonte": {
+  "ll": -1.8252004050589425,
+  "courses": 1074,
+  "g1": 0.3333333333333333,
+  "p1": 0.6703910614525139
+ }
+}
