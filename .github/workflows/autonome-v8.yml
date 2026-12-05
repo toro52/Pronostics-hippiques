@@ -1,4 +1,5 @@
 name: "Sans Claude : IA v8 du matin"
+# Essai 05/12 : un push de ce fichier sur la branche de travail lance un essai (sans publication).
 # Copie de la tâche Claude 9h13 (etudes/ia_v7/publier.sh). Heure de Paris vérifiée au début (été/hiver).
 # Publie pour l'appli SEULEMENT si Claude ne l'a pas fait (autonome/publier_secours.sh).
 on:
