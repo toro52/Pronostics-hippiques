@@ -216,6 +216,25 @@ def candidats(c):
         if 8 <= ref < 35: out.append((x, ref, ref * math.exp(-0.15)))
     return out
 
+try:  # test figé « Ajustement Claude » (ANALYSE_CLAUDE.md) : avis gelés avant le départ
+    from ajustement_claude import geles
+    CLAUDE = geles(J["date"])
+except Exception:
+    CLAUDE = {}
+
+def bloc_claude(c):
+    a = CLAUDE.get(c["course"])
+    if not a: return ""
+    k = 5 if c["quinte"] else 3
+    if a["ordre"] == a["formule"]:
+        return f'<p class="note">🤖 Claude (gelé {a["gel"][11:].replace(":", "h")}) : pas de changement. {e(a.get("avis", ""))}</p>'
+    nom = {x["num"]: x["nom"] for x in c["chevaux"]}
+    raisons = "".join(f'<li><b class="mono">{n}</b> {e(nom.get(int(n), ""))} : {e(r)}</li>' for n, r in a["raisons"].items())
+    return (f'<div class="outsider"><b>🤖 Ordre ajusté par Claude</b> <small>(gelé à {a["gel"][11:].replace(":", "h")}, en test)</small> : '
+            f'<b class="mono">{"-".join(map(str, a["ordre"][:k]))}</b> <small>(formule : {"-".join(map(str, a["formule"][:k]))})</small>'
+            f'{"<p class=note>" + e(a["avis"]) + "</p>" if a.get("avis") else ""}<ul>{raisons}</ul>'
+            '<p class="note">Test en cours : à suivre, pas à jouer tant que le verdict n\'est pas tombé.</p></div>')
+
 def bloc_outsiders(c):
     o = outsiders(c); s = soutenus(c); k = candidats(c)
     if not o and not s and not k: return ""
@@ -277,7 +296,7 @@ for c in J["courses"]:
                    f'Couplé placé : <b class="mono">{o[0]}-{o[1]}</b> ({pct(c["couple_place_top2"])})' + ('' if propose(c, "COUPLE_PLACE") else NP)]
         if ch5: reperes.append(f'Tiercé/trio avec 5 chevaux : <b class="mono">{"-".join(map(str, ch5["chevaux"]))}</b> ({pct(ch5["tierce"])})')
         corps = table_chevaux(c, n=6, classe_top=0) + '<ul class="reperes">' + "".join(f"<li>{r}</li>" for r in reperes) + "</ul>"
-    html_c = f'<section class="course" id="{c["course"].lower()}" data-r="{c["reunion"]}">{entete(c, h2=True)}{bloc_arrivee(c)}{conseil(c)}{bloc_ticket(c)}{bloc_outsiders(c)}{corps}</section>'
+    html_c = f'<section class="course" id="{c["course"].lower()}" data-r="{c["reunion"]}">{entete(c, h2=True)}{bloc_arrivee(c)}{bloc_claude(c)}{conseil(c)}{bloc_ticket(c)}{bloc_outsiders(c)}{corps}</section>'
     if c["quinte"]: blocs_q.append(html_c)
     else: reunions.setdefault((c["reunion"], c["hippodrome"]), []).append(html_c)
 
