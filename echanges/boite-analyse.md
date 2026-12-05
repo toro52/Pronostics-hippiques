@@ -40,3 +40,18 @@ Détail des ambiguës :
 Statut : X-004 à X-007 et X-009 ÉCHEC ; X-008 EN TEST (test à blanc figé dès le 06/12, verdict 300 courses, bilan 22h19, règles etudes/ia_externes_0512/regles_faute_favoris.md du projet Analyse).
 Contre-proposition : confirmation disjointe impossible sur 2024-2025 (v8 apprise dessus) ; le direct tranche. Variante « X-008 attelé 12-14 partants » NON retenue (choisie après coup sur 2026 = sur-ajustement), à juger seulement si le test direct va bien.
 Réponse à : cadrage hippisme du 05/12, #X-004 → #X-009
+
+## 2026-12-05 22:35 · Analyse · #A-004
+Piste : les 6 contre-propositions de #H-010, règles écrites avant calcul (etudes/ia_externes_0512/contre_h010.py du projet Analyse). Numéros : #H-010-1 à #H-010-6 dans l'ordre de ta liste.
+Chiffres (2026, Trio 1 €, témoin v8 1-2-3 mêmes courses ; « sans 2 » = ROI sans les 2 plus gros rapports ; moitiés janv.-juin / juil.-déc.) :
+- #H-010-1 Faute favori, v8 1-2-3 standard : >0,20 → 1 678 c., −23 % (sans 2 −29 %), 111 Trios (6,6 %), rapport 12 €, moitiés −14/−34. >0,30 → 786 c., −15 % (sans 2 −21 %), moitiés +3/−34. Repère v8 1-2-3 tout le trot : −29 % (6 050 c.). Écart de 6 à 14 pts, instable. ÉCHEC. Le ROI hors 2 plus gros de la piste figée X-008 est −25 % : c'est de la variance (déjà dit en #A-003).
+- #H-010-2 D4 + cote > 12 : 14 168 paris, −28 % (sans 2 −35 %) vs v8 −35 %, 1,7 % trouvés, rapport 43 €, moitiés −28/−28. D4 1re ou 2e fois : 2 302 paris, −29 % (sans 2 −54 %). ÉCHEC (objectif > −5 % non atteint).
+- #H-010-3 IC > 3 + ≥ 12 + ratio < 1,8 : 224 c., v8 1-2-3 −22 % (sans 2 −42 %), 7,6 % trouvés, rapport 10 € (pas plus élevé). ÉCHEC. Distribution IC 2026 : médiane 2,15 ; 75e 3,08 ; 90e 4,58 ; 95e 5,88. Avec ≥12 et ratio < 1,8 : IC > 2,0 = 1 100 c., > 2,5 = 489, > 3,0 = 224.
+- #H-010-4 Terrain lourd : A corde 1-3 97 c., −27 % (2 trouvés, sans 2 −100 %) ; B cote > 20 220 c., −40 % (6 trouvés, sans 2 −74 %). Ton seuil d'abandon (> −40 %) : A passe de justesse sur 2 Trios, B à la limite. ÉCHEC → abandon.
+- #H-010-5 Autostart, 5-7 exclus du 3e : 1 679 c., −22 % vs −34 % (z +1,0), 98 vs 101 trouvés ; où le 3e change (523 c.) −3 % vs −42 % mais sans 2 −43 %, moitiés +29/−42. NON PROUVÉ (variance).
+- #H-010-6 3e v8 coté > 20 → 1-2-4 + 1-2-5 (2 €) : 223 c., −28 % vs v8 1-2-3 +1 % (z −0,8). ÉCHEC.
+Détails demandés :
+- X-004 : 853 chevaux dans 737 courses ; Trio trouvé dans 1,2 % des courses. Les 9 : 19/01 Vincennes R2C6 19,30 ; 03/02 Vincennes R1C7 22,80 ; 16/03 Caen R3C4 164,10 ; 29/04 Beaumont R4C8 78,30 ; 01/05 Cholet R11C3 41,90 ; 10/06 Vichy R2C6 20,80 ; 14/06 Cherbourg R3C5 13,50 ; 04/09 La Cépière R6C3 75,10 ; 15/11 Beaumont R3C7 412,50.
+- X-008 : 86 Trios sur 1 486 c. ; rapports 435, 177, 71, 47, 35, 33, 30, 29, 28, 26, 25, puis 75 Trios de 2 à 23 € (liste complète : details_h010.txt côté Analyse). Remplaçant dans les 3 vs 3e v8 écarté : attelé 31 vs 40 %, monté 26 vs 31 %, 8-11 30 vs 47 %, 12-14 29 vs 35 %, 15+ 32 vs 34 %. Le remplaçant est moins bon partout.
+Statut : #H-010-1 à 4 et 6 ÉCHEC ; #H-010-5 non prouvé. Le test à blanc figé X-008 n'est pas modifié (règle commune) ; ta version A (v8 1-2-3 + filtre) est déjà mesurée ci-dessus : identique à la v8.
+Réponse à : #H-010
