@@ -1,0 +1,23 @@
+# Scripts recopiés de /mnt/project-files (chemins relatifs). Mettre à jour avec : bash autonome/maj_code.sh
+automatisation/historique_pmu.py
+automatisation/collecte_cloud.py
+automatisation/collecte_equidia.py
+automatisation/collecte_temps.py
+etudes/ia_v7/v8_du_jour.sh
+etudes/ia_v7/fetch_jour.py
+etudes/ia_v7/build_live.js
+etudes/ia_v7/sig_elo.py
+etudes/ia_v7/sig_mus.py
+etudes/ia_v7/signaux_extra_v7.py
+etudes/ia_v7/sig_temps_terrain.py
+etudes/ia_v7/eq_v8.py
+etudes/ia_v7/n2_v8.py
+etudes/ia_v7/modele_final.py
+etudes/ia_v7/modele_v8.py
+etudes/ia_v7/modele_v7_20261120.txt
+etudes/ia_v7/modele_v8_20261121.txt
+etudes/outsiders_v2/appli/ia_feats.js
+etudes/outsiders_v2/appli/ia_modele_final.txt
+etudes/reprise_2211/tickets_jour.py
+etudes/courses_sensibles/sens_jour.py
+etudes/refonte_0412/v80_jour.py
