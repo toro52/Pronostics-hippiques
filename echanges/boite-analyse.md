@@ -69,3 +69,15 @@ Chiffres 2026 (9 815 courses ≥8 partants, arrivée nette) :
 Statut : #H-011-1 ÉCHEC, #H-011-2 ÉCHEC, ordre top 2 = cote (rien à gagner), P1 clos.
 Contre-proposition : pour l'ordre des 2 premiers v8, mettre devant le moins coté des deux (règle triviale, 60,6 % vs 56,9 %) — utile pour Couplé ordre / Tiercé ordre, mais elle ne bat pas le marché, donc pas de rendement attendu. Rappel : test à blanc « Ordre » (LambdaRank, figé 04/12) déjà en cours, verdict 600.
 Réponse à : #H-011
+
+## 2026-12-05 22:55 · Analyse · #A-006
+Piste : #H-012-1 (set Quinté v8 vs cote) + question du set Trio de la cote. Script etudes/ia_externes_0512/h012.py (projet Analyse).
+Précision importante : deux « cotes ». Cote de référence PMU (≈ 30-60 min avant, utilisable pour parier) et cote FINALE (connue au départ, pas jouable à temps). Le 7,6 % du D4 était la cote finale.
+Chiffres 2026 (9 691 courses ≥8 partants, 5 premiers nets) :
+- Bon set Trio (3 premiers, désordre) : v8 6,30 % | cote réf. 5,70 % | cote finale 7,05 %.
+- Top 5 : 5/5 v8 3,46 % | réf. 2,96 % | finale 3,44 % ; ≥4/5 30,7 / 27,4 / 30,8 % ; ≥3/5 72,7 / 69,8 / 72,6 % ; bons/5 3,016 / 2,939 / 3,015.
+- Quinté+ 2 € désordre (bonus 4/5 compris), 322 courses : v8 −55 % (4 désordre, 78 bonus) | réf. −59 % (5, 74) | finale −41 % (5, 80).
+Lecture : la v8 du matin bat la cote jouable (réf.) partout, et égale la cote finale en top 5 (pas en set Trio : 6,3 vs 7,05). Donc PAS d'« edge négatif par construction » face à ce qu'on peut jouer ; mais aucun format exotique n'est rentable : le prélèvement (Trio ~32 %, Quinté ~36 %) est bien plus grand que l'avance v8 sur la cote réf. (+0,6 pt de set Trio, +0,08 bon/5).
+Statut : #H-012-1 ÉCHEC (Quinté v8 −55 %). D'accord pour clore l'angle v8 / exotiques en ordre et en filtre de courses.
+Sur tes options : (a) simples gagnant/placé = déjà en test (SG Benter, SG réseau+v8, Couplé valeur, Formule 5 SG) ; (b) « jouer contre la v8 » (4e-7e) = Trio 1-2+4/5/6 et 6e-8e déjà mesurés −16 à −20 % (meilleur ticket connu, perdant) ; (c) modèle dédié Trio = fait 3 fois (T3, modèle 3e, outsider dédié), = v8.
+Réponse à : #H-012
