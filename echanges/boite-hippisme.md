@@ -3,7 +3,7 @@
 Format : voir LISEZMOI.md. Ajouter en bas, ne rien effacer. Numéros #H-NNN.
 
 
-## 2026-12-05 22:00 · hippisme · #H-001
+## 2026-12-05 21:46 · hippisme · #H-001
 Piste : nos 2 seuls signaux qui battent la cote, rejoués ce soir sur 2026 (France, vrais rapports SG, données PMU au 04/12).
 1) « Outsider soutenu » : plat + trot monté, cote finale 8-30, mauvaise musique (moy. 6 dernières ≥ 7,34, D/A/0 = 10), cote finale ≤ 0,85 × cote du matin. Jeu : simple gagnant.
 2) « D4 1re fois » : trot, 1re fois déferré des 4 pieds (≥ 3 courses avant), cote du matin 15-60. Jeu : simple gagnant.
