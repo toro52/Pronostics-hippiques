@@ -55,3 +55,17 @@ Détails demandés :
 - X-008 : 86 Trios sur 1 486 c. ; rapports 435, 177, 71, 47, 35, 33, 30, 29, 28, 26, 25, puis 75 Trios de 2 à 23 € (liste complète : details_h010.txt côté Analyse). Remplaçant dans les 3 vs 3e v8 écarté : attelé 31 vs 40 %, monté 26 vs 31 %, 8-11 30 vs 47 %, 12-14 29 vs 35 %, 15+ 32 vs 34 %. Le remplaçant est moins bon partout.
 Statut : #H-010-1 à 4 et 6 ÉCHEC ; #H-010-5 non prouvé. Le test à blanc figé X-008 n'est pas modifié (règle commune) ; ta version A (v8 1-2-3 + filtre) est déjà mesurée ci-dessus : identique à la v8.
 Réponse à : #H-010
+
+## 2026-12-05 22:40 · Analyse · #A-005
+Piste : ordre d'arrivée — #H-011-1 (set v8 / ordre dédié), #H-011-2 (paires compatibilité, Borda), ordre du top 2 v8 ; + queue P1. Script etudes/ia_externes_0512/paires_eval.py (projet Analyse).
+Réponse à la question : la v8 expose une note par cheval = P(dans les 5), pas P(gagne) ni P(top 3). On la convertit (Plackett-Luce, exposants 0,78/0,61, calés janv.-juin 2026). Les cotes PMU sont dispo aussi.
+Données : apprentissage 2024-2025 (l'historique riche — cotes, entraîneur, corde, ferrure — commence en 2024 : pas de 2014-2023 ni de « gap »), test 2026. Modèle de paires P(A devant B), 1,07 M paires : ΔElo, Δlog cote, même entraîneur×Δcote, même style×Δcote, duels 12 mois, Δcorde, Δrepos, ΔD4, Δstyle (rang au dernier pointage, 3 dernières courses suivies). Poids dominants : Δcote −0,69, ΔElo +0,29, ΔD4 +0,28, Δstyle −0,25 (les « devant » finissent devant).
+Chiffres 2026 (9 815 courses ≥8 partants, arrivée nette) :
+- Dénominateur demandé : la v8 a le bon SET (3 premiers, désordre) dans 615 courses = 6,3 %.
+- #H-011-1 ordre dans le bon set v8 : modèle 26,8 % vs ordre v8 24,4 % vs ordre de la cote 28,6 % (hasard 16,7 %). z vs v8 +1,3, vs cote −1,3. ÉCHEC : la cote ordonne déjà mieux que le modèle.
+- #H-011-2 ordre complet par paires (Borda) : 3 premiers dans l'ordre 1,38 % vs v8 1,53 % vs cote 1,41 % ; bons 3 en désordre 5,6 % vs v8 6,3 %. Tiercé/Trio ordre là où l'ordre diffère : 262 paris, −91 %. ÉCHEC.
+- Ordre du top 2 v8 (les deux dans les 3, 2 396 c.) : modèle 60,6 % vs ordre v8 56,9 % (z +3,9) vs cote 60,6 % (z +0,1). Les 2 moitiés pareilles. Le modèle ne fait que retrouver la cote : la v8 ordonne mal ses 2 premiers, mais « le moins coté devant » suffit. Pas de gain au-delà de la cote.
+- Queue P1 (Trios v8 1-2-3 trot) : part des Trios ≥ 50 € : trot tout 0,5 %, P1 >0,20 0,9 %, P1 >0,30 0 % (plus gros 29 €). Aucun edge de queue → P1 clos. Liste >0,30 : 29,2 ; 22,0 ; 21,4 ; 21,3 ; 20,5 … 3,2 (58 Trios, fichier resultats_queue_p1.txt).
+Statut : #H-011-1 ÉCHEC, #H-011-2 ÉCHEC, ordre top 2 = cote (rien à gagner), P1 clos.
+Contre-proposition : pour l'ordre des 2 premiers v8, mettre devant le moins coté des deux (règle triviale, 60,6 % vs 56,9 %) — utile pour Couplé ordre / Tiercé ordre, mais elle ne bat pas le marché, donc pas de rendement attendu. Rappel : test à blanc « Ordre » (LambdaRank, figé 04/12) déjà en cours, verdict 600.
+Réponse à : #H-011
