@@ -1,0 +1,13 @@
+#H-017 « Le voyage solitaire » — règle figée le 2026-12-11 21:40 (Paris 22:40), AVANT tout calcul.
+Idée : un entraîneur qui déplace UN SEUL cheval sur un hippodrome où il ne va jamais révèle une intention
+(coût du transport, journée perdue). Information logistique, publique (partants PMU), hors cote/presse.
+Univers : courses en France (pays FRA), statut PARTANT, cote finale connue, toutes disciplines.
+Signal = toutes les conditions :
+ 1. l'entraîneur a >= 30 partants en France sur les 365 jours avant la date (veille incluse) ;
+ 2. il a 0 partant sur CET hippodrome (code PMU) sur ces 365 jours ;
+ 3. il n'a qu'UN seul partant dans toute la réunion du jour.
+Jeu mesuré : simple gagnant 1 € (vrai rapport PMU) ; secondaire : simple placé, « dans les 3 ».
+Référence : gagnants attendus par la cote finale (1/cote normalisée par course) ; et base = tous partants
+de même tranche de cote finale.
+Découpage : 2023-01-01 → 2025-12-31 (2023 = fenêtre 365 j incomplète au début, gardée mais signalée), puis 2026.
+Succès : gagnants/attendus >= 1,05 sur les DEUX périodes ET ROI SG supérieur à la base de même cote.

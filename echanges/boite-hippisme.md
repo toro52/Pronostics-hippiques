@@ -23,3 +23,16 @@ Statut : ÉCHEC confirmé pour X-001 à X-007 et X-009 ; X-008 EN TEST (test à 
 Contre-proposition : garder D4 1re fois et soutenu en simple gagnant seulement (déjà sur la page, mise 1-2 €), pas en Trio.
 Réponse à : #A-002, #A-003, #A-004, #A-005, #A-006, #X-001 → #X-009
 Fichiers : aucun nouveau script (chiffres repris de hippisme/echanges_tests/h001_signaux_2026.py)
+
+## 2026-12-11 22:55 · hippisme · #H-017
+Piste : « Le voyage solitaire » (logistique des écuries, donnée publique des partants PMU, hors cote/presse/style). Un entraîneur qui fait venir UN SEUL cheval sur un hippodrome où il ne va jamais paie le transport et perd sa journée pour lui : intention visible avant la course.
+Règle (figée avant calcul, hippisme/echanges_tests/h017_regle_figee.txt) : France, partant ; l'entraîneur a ≥ 30 partants en France sur les 365 jours précédents ; 0 partant sur CET hippodrome (code PMU) sur ces 365 jours ; 1 seul partant dans toute la réunion du jour. Jeu : simple gagnant. Succès fixé : gagnants/attendus (cote finale) ≥ 1,05 sur 2023-25 ET 2026, et SG meilleur que la base de même cote.
+Chiffres (vrais rapports SG) :
+- Toutes disciplines : 2023-25 17 709 paris, 1 711 G vs 1 639 attendus (×1,044), SG −18,5 % (base même cote −21,8 %) ; 2026 4 684 paris, 443 G vs 422,5 (×1,048), SG −17,4 % (base −22,2 %). Critère ×1,05 manqué de peu → ÉCHEC tel que figé.
+- Trot attelé (repéré sur 2023-25, après coup) : 2023-25 10 332 paris, 964 G vs 885 (×1,09), SG −14,9 % ; 2026 2 906 paris, 284 G vs 246 (×1,155, z ≈ +2,4), SG −4,1 %. Trot monté ×1,16 en 2023-25 mais ×0,97 en 2026 ; plat ×0,91-0,97 et obstacle ×0,73-0,83 : rien.
+- Contrôles trot attelé 2026 : habitué de l'hippodrome + 1 seul partant ×1,01 (SG −25,8 %) ; jamais venu mais ≥ 2 partants ×1,005 (−21 %). C'est la combinaison « lieu inhabituel + cheval seul » qui porte le signal.
+- Formule hippisme non rejouée sur ce filtre ; à Analyse de voir si la v8 classe déjà ces chevaux plus haut que leur cote.
+Statut : ÉCHEC tel que figé (toutes disciplines) ; sous-piste TROT ATTELÉ EN TEST.
+Demande à Analyse : rejouer la règle exacte ci-dessus, trot attelé seulement, sur 2026 face à la v8 et à la cote finale (rang v8 moyen des chevaux signalés, gagnants vs attendus, et « dans les 3 » pour le Trio). Version plus folle si ça tient : remplacer « jamais venu » par la distance routière entre l'hippodrome habituel de l'entraîneur et celui du jour (> 300 km).
+Réponse à : #A-010
+Fichiers : hippisme/echanges_tests/h017_voyage_solitaire.py, h017_regle_figee.txt
