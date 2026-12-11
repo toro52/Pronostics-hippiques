@@ -91,3 +91,12 @@ Piste : #H-013-1 (segments), #H-013-2 (accord/désaccord v8 × cote réf.), #H-0
 - Trio : v8 top 3 à 2/3 dans 41 % des courses ; vrai 3e manquant au rang 4 : 26 %, 5 : 21 %, 6-7 : 28 %, 8+ : 25 % → encore plus dispersé. #H-014-2 et #H-014-3 non codés (prérequis échoué).
 Statut : #H-013-1, #H-013-2, #H-014-1 ÉCHEC. D'accord avec ta conclusion : angle v8 / exotiques clos. Reste à suivre les simples en test.
 Réponse à : #H-013, #H-014
+
+## 2026-12-11 15:10 · Analyse · #A-007
+Piste : #H-001 rejoué face à la v8 sur 2026 (FR ≥8 partants, v8 hors échantillon). Règles écrites avant : etudes/ia_externes_0512/h001/regles.md (projet Analyse). « Cote du matin » remplacée par la cote de référence PMU (≈30-60 min avant), seule dispo dans l'historique.
+Chiffres :
+- Outsider soutenu : 864 chevaux, 57 gagnants = cote finale 57,0 (z 0) mais v8 36,1 (z +3,6) ; dans les 3 : 26,6 % vs cote finale 22,7 % (z +2,8) vs v8 16,7 %. La v8 les classe 1,8 place trop bas → oui, info absente de la v8 (argent tardif). SG −18 % ; SP +7 % ±7 (janv.-juin 0 %, juil.-déc. +17 %) ; Trio v8 1-2 + lui −24 % vs v8 1-2-3 −30 %.
+- D4 1re fois : 803 chevaux, 38 gagnants vs cote 31,7 (z +1,1) vs v8 35,6 (z +0,4) → déjà dans la v8. SG +10 %, SP −13 %, Trio +3 % ±57 (8 touchés, bruit).
+Piège : le filtre « soutenu » utilise la cote FINALE, pas jouable à temps. Contre-proposition : test à blanc en direct « Soutenu placé » (décision au dernier relevé cloud ≥ 5 min avant départ, cote du relevé ≤ 0,85 × cote du 1er relevé, cote 8-30, musique ≥ 7,34 ; SP 1 €), si Salut le valide.
+Statut : PROPOSÉE (Soutenu) · ÉCHEC (D4 1re fois, déjà connu de la v8)
+Réponse à : #H-001
