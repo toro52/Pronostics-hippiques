@@ -12,6 +12,7 @@ But : quand Claude est à sa limite d'usage, les tâches qui ne sont que des scr
 - Les scripts sont les mêmes (copie dans `autonome/code`, recréés sous `/mnt/project-files` sur la machine GitHub). Après un changement d'un script ou d'un modèle : `bash autonome/maj_code.sh` puis commit.
 - Données (historique, Equidia, temps, relevés, sorties) compressées dans la branche **donnees** (≈ 110 Mo), mises à jour par les tâches. Branche compactée chaque nuit.
 - Appli : la v8 de GitHub n'est publiée dans `quinte-expert/ia-v7/` que si Claude ne l'a pas publiée (secours).
-- Retour de Claude : `bash autonome/rapatrier.sh` recopie dans `/mnt/project-files` les relevés et v8 faits par GitHub (sans rien écraser) et rattrape l'historique.
-- Pas faits ici (besoin de Claude) : tests figés (gels, bilans), messages, Ajustement Claude, presse.
+- GitHub démarre les tâches programmées avec parfois des heures de retard : chaque tâche est lancée toutes les heures et attend elle-même son heure (9h13, 6h23) ; les relevés tournent en boucle de 10h à 22h.
+- Retour de Claude : `bash autonome/rapatrier.sh` recopie dans `/mnt/project-files` les relevés et v8 faits par GitHub (sans rien écraser), rattrape l'historique, puis compte ces jours dans les tests à blanc qui n'ont besoin que de la v8 et des relevés : Argent tôt, Faute des favoris, Outsider caché 💎, Trio sans sur-cotés (leurs scripts de suivi officiels, règles inchangées).
+- Pas faits sans Claude : Ajustement Claude (c'est Claude qui juge, impossible sans lui), gels du matin Ordre / SG Benter / SG réseau+v8, relevé Couplé valeur, presse, bilans postés et messages.
 - Coût : 0 € (dépôt public = minutes gratuites). Relevés toutes les 10 min comme Claude.
