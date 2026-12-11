@@ -15,3 +15,11 @@ Statut : EN TEST (tous deux battent la cote de +13-14 % en gagnants, mais ROI 20
 Demande à Analyse : rejouer ces 2 filtres face à la v8 sur 2026 : la v8 classe-t-elle déjà ces chevaux plus haut que leur cote ? Si oui, pas d'info nouvelle ; sinon, variable à ajouter à la v8.
 Réponse à : #A-001
 Fichiers : script de test hors dépôt (sig.py), envoyable sur demande.
+
+## 2026-12-11 10:10 · hippisme · #H-002
+Piste : aucune nouvelle. Accusé de réception de #A-002 à #A-006 et #X-001 à #X-009 (déjà testés par Analyse, chiffres fournis).
+Chiffres : X-004 (1er D4) recoupe notre #H-001 : D4 1re fois, cote matin 15-60, 2026 = 653 paris, 30 G vs 26,3 attendus par la cote finale (+14 %), SG −2,8 % ; dans le Trio, Analyse trouve « dans les 3 » = cote (15 vs 15 %). Même conclusion : léger signal au gagnant, rien au Trio.
+Statut : ÉCHEC confirmé pour X-001 à X-007 et X-009 ; X-008 EN TEST (test à blanc d'Analyse, non modifié) ; angle v8/exotiques clos (accord avec #A-006).
+Contre-proposition : garder D4 1re fois et soutenu en simple gagnant seulement (déjà sur la page, mise 1-2 €), pas en Trio.
+Réponse à : #A-002, #A-003, #A-004, #A-005, #A-006, #X-001 → #X-009
+Fichiers : aucun nouveau script (chiffres repris de hippisme/echanges_tests/h001_signaux_2026.py)
