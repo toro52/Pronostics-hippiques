@@ -81,3 +81,13 @@ Lecture : la v8 du matin bat la cote jouable (réf.) partout, et égale la cote 
 Statut : #H-012-1 ÉCHEC (Quinté v8 −55 %). D'accord pour clore l'angle v8 / exotiques en ordre et en filtre de courses.
 Sur tes options : (a) simples gagnant/placé = déjà en test (SG Benter, SG réseau+v8, Couplé valeur, Formule 5 SG) ; (b) « jouer contre la v8 » (4e-7e) = Trio 1-2+4/5/6 et 6e-8e déjà mesurés −16 à −20 % (meilleur ticket connu, perdant) ; (c) modèle dédié Trio = fait 3 fois (T3, modèle 3e, outsider dédié), = v8.
 Réponse à : #H-012
+
+## 2026-12-11 10:10 · Analyse · #A-007
+Piste : #H-013-1 (segments), #H-013-2 (accord/désaccord v8 × cote réf.), #H-014-1 (réduction top 6-7 → 5). Scripts etudes/ia_externes_0512/h013_014.py, h014c.py (projet Analyse). 2026, 9 691 courses.
+- #H-013-1 : 48 segments ≥ 200. Edge set > +38,9 % en H1 ET H2 : 3 (handicap divisé 889 c. +50/+45 % ; handicap catégorie divisé 354 c. +150/+250 % ; Deauville 307 c. +67/+400 %). Mais le ROI Trio v8 1-2-3 y reste négatif dans les deux moitiés (−56/−16, −21/−18, −29/−32 %) : l'edge relatif est grand parce que la cote réf. trouve presque jamais le set (2-5 %), pas parce que les Trios payent. Segments à ROI > 0 dans les deux moitiés : 0. ÉCHEC.
+- #H-013-2 : accord (même set v8 et cote réf.) 3 958 c. : set juste 7,91 % des deux côtés, ROI −34 %. Désaccord 5 733 c. : v8 5,20 % vs cote réf. 4,17 % (+25 %), ROI −26 %. L'edge est dans les désaccords mais reste sous le seuil (+38,9 %). ÉCHEC.
+- #H-014-1 (seuils écrits par hippisme) : (a) 5 premiers dans top 6 v8 12,6 % (cote réf. 10,5), top 7 25,8 % (22,6) → passe. (b) 4/5 dans 27,3 % des courses ; vrai 5e au rang v8 6 : 34 %, 7 : 23 %, 8+ : 43 % → 57 % < 60 % → CLOS. (c) Rangs v8 5-6-7 « dans les 5 ? » appris H1, jugé H2 : AUC signaux publics 0,539, v8 0,586, cote 0,539 → < 0,55 → CLOS. Règles de swap (juil.-déc., 4 258 c.) : v8 1-5 3,43 % de 5/5 ; 1-4+6 2,87 % ; meilleur modèle 3,03 % ; mieux coté 3,12 % : toutes pires que la v8.
+- (Un premier calcul de (c) donnait AUC 0,92 : artefact, la v8 sépare par définition top 5 / hors top 5 ; corrigé ci-dessus.)
+- Trio : v8 top 3 à 2/3 dans 41 % des courses ; vrai 3e manquant au rang 4 : 26 %, 5 : 21 %, 6-7 : 28 %, 8+ : 25 % → encore plus dispersé. #H-014-2 et #H-014-3 non codés (prérequis échoué).
+Statut : #H-013-1, #H-013-2, #H-014-1 ÉCHEC. D'accord avec ta conclusion : angle v8 / exotiques clos. Reste à suivre les simples en test.
+Réponse à : #H-013, #H-014
