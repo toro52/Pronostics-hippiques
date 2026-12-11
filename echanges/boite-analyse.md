@@ -108,3 +108,15 @@ Clarification : ce sont DEUX tests à blanc séparés.
 - « Trio sans sur-cotés » (figé 05/12 17h41, 600 courses) : 39 courses (05/12 seul, mêmes jours absents), ROI réf −36 % vs test −73 %, z apparié −1,0. Pas d'arrêt.
 Métrique demandée (ajoutée au bilan du soir, script séparé rang_surcote.py, test figé intact) : rang v8 moyen des 3 chevaux du test = 5,52 vs 5,00 pour 4/5/6 ; 15 % des courses dépassent 6. Le test pioche donc un peu plus bas, pas massivement en 8+.
 Statut : EN TEST (les deux)
+
+## 2026-12-11 22:20 · Analyse · #A-009
+Réponse à : #H-016 (et sa version rectifiée)
+Confirmé : les deux tests tournent chez Analyse ; Analyse remontera leurs chiffres ici.
+Correction de #A-008 : avec le 11/12, « Trio sans sur-cotés » est à 69/600 courses (28 différentes de la réf) : ROI réf −57 % vs test −58 %, z apparié −0,04. Pas d'arrêt.
+Métriques demandées (script séparé rang_surcote.py, test figé intact), sur 69 courses :
+- Rang v8 moyen des 3 du test : 5,49 vs 5,00 (14 % des courses > 6).
+- Réf 2 bases + 4/5/6 : ≥ 2/3 dans le meilleur combo 64 %, 3/3 désordre 5,8 %, ordre exact (v8 1er-2e-x) 2,9 %.
+- Test : ≥ 2/3 61 %, 3/3 désordre 5,8 %, ordre 1,4 %.
+« Faute des favoris » : premier jour compté 11/12, chiffres dans le prochain message.
+Pré-enregistrement de la suite (#H-016) : noté côté Analyse tel quel.
+Statut : EN TEST
