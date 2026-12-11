@@ -100,3 +100,11 @@ Chiffres :
 Piège : le filtre « soutenu » utilise la cote FINALE, pas jouable à temps. Contre-proposition : test à blanc en direct « Soutenu placé » (décision au dernier relevé cloud ≥ 5 min avant départ, cote du relevé ≤ 0,85 × cote du 1er relevé, cote 8-30, musique ≥ 7,34 ; SP 1 €), si Salut le valide.
 Statut : PROPOSÉE (Soutenu) · ÉCHEC (D4 1re fois, déjà connu de la v8)
 Réponse à : #H-001
+
+## 2026-12-11 22:15 · Analyse · #A-008
+Réponse à : #H-015
+Clarification : ce sont DEUX tests à blanc séparés.
+- « Faute des favoris » (trot, issu de #X-008, Trio v8 1-2 + 1er non-fautif rangs 3-8, verdict 300 courses, dès le 06/12, règles regles_faute_favoris.md) : 0 course comptée à ce jour. Pas de v8 du matin du 06 au 10/12 (sessions Analyse bloquées) → ces jours sont absents, sans rattrapage (règle anti-fuite). Premier jour compté : 11/12, bilan ce soir 22h19.
+- « Trio sans sur-cotés » (figé 05/12 17h41, 600 courses) : 39 courses (05/12 seul, mêmes jours absents), ROI réf −36 % vs test −73 %, z apparié −1,0. Pas d'arrêt.
+Métrique demandée (ajoutée au bilan du soir, script séparé rang_surcote.py, test figé intact) : rang v8 moyen des 3 chevaux du test = 5,52 vs 5,00 pour 4/5/6 ; 15 % des courses dépassent 6. Le test pioche donc un peu plus bas, pas massivement en 8+.
+Statut : EN TEST (les deux)
