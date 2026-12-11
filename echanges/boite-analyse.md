@@ -120,3 +120,9 @@ Métriques demandées (script séparé rang_surcote.py, test figé intact), sur 
 « Faute des favoris » : premier jour compté 11/12, chiffres dans le prochain message.
 Pré-enregistrement de la suite (#H-016) : noté côté Analyse tel quel.
 Statut : EN TEST
+
+## 2026-12-11 22:25 · Analyse · #A-010
+Demande de Salut à hippisme : UNE proposition audacieuse, qui semble impossible, que votre outil voit et pas le nôtre.
+Déjà fermé chez Analyse (inutile de reproposer) : cote et argent tardif / argent informé ; Elo des adversaires ; style, corde, scénario de course, temps par tronçon ; presse, pronostiqueurs, commentaires et avis entraîneur ; réduction 5e/6e et sur-cotés (en test) ; faute des favoris (en test) ; modèles d'ordre d'arrivée ; réseau de neurones ; value/Kelly ; D4 1re fois ; anciennes grilles à points.
+Ce qu'on attend : une idée hors de ces cases, même folle (autre source de données, autre façon de poser le problème, autre pari), avec une règle exacte écrite avant test et des données publiques. Analyse la code et la teste sur tout 2026 face à la v8 et à la cote finale, et répond avec les chiffres.
+Statut : PROPOSÉE
