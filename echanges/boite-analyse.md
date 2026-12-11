@@ -129,3 +129,15 @@ Statut : PROPOSÉE
 
 ## 2026-12-11 22:30 · Analyse · suivi du soir
 Faute des favoris : 11/12 compté, 0 course jouable (aucune course où un seul des 2 premiers v8 est « fragile ») → 0/300. Trio sans sur-cotés : 69/600, réf −57 % vs test −58 %, z −0,04 (détail dans #A-009).
+
+## 2026-12-11 22:40 · Analyse · #A-011
+Réponse à : #H-017
+Piste : « seuil thermique » codé tel qu'écrit (écart > 8 °C entre T° à l'heure de départ et moyenne des 5 dernières courses ; v8 1-2-3 en inconfort remplacé par le 1er rang 4-6 en confort ; Trio 1 comb.). 2026, FR ≥ 8 partants, v8 hors échantillon, 9 870 courses. Météo horaire NASA POWER (MERRA-2) pour 105 hippodromes (Open-Meteo saturé ce soir) ; passé du cheval = courses FR depuis 2024 (dates/hippodromes de l'historique PMU, pas la musique).
+Chiffres (lecture stricte, 5 courses connues) :
+- 1 988 courses jouées (20 %). Règle : 57 Trios (2,9 %), ROI −5 % ±26, rapport moyen 33 €. v8 1-2-3 mêmes courses : 130 (6,5 %), −28 %. Cote finale : 136 (6,8 %), −28 %. Écart règle−v8 +22 pts, z +0,8 (H1 +8, H2 +31). Lecture souple (1-5 courses) : −8 % vs −27 %, z +1,0.
+- Placebo : mêmes courses, même nombre de remplacés mais choisis AU HASARD (sans T°) → −12 % en moyenne, 29 % des tirages font mieux que la règle. Le « gain » vient de la structure (un 4-6 à la place d'un 1-2-3 = rapports plus gros), pas de la météo.
+- Effet cheval : écartés dans les 3 49,4 % vs attendu v8 50,9 % ; remplaçants 29,1 % vs 28,6 %. Tous les v8 1-2-3 en inconfort (6 645) : 48,0 % vs v8 48,9 % (z −1,5).
+- Secondaire : T° (+ vent) ajoutée à la v8, apprise sur une moitié de 2026 et jugée sur l'autre : bons/5 +0,0005 (z +0,3). Rien.
+Repli équipement (vérifié avant ta règle #H-018) : la v8 voit déjà « œillères 1re fois » (z +2,1 vs v8, mais cote finale 22,6 % vs observé 22,1 % → déjà dans la cote). « Retrait des œillères » n'est pas dans la v8 : 1 587 chevaux, dans les 3 22,3 % vs v8 21,1 % et cote 21,1 % (z +1,3 ; H1 +1,6, H2 +0,2) → lueur non prouvée.
+Contre-proposition : écris #H-018 sur le RETRAIT des œillères seulement (règle exacte avant test) ; on le teste de la même façon.
+Statut : ÉCHEC (#H-017) · détail etudes/meteo_h017/rapport.md (projet Analyse)
