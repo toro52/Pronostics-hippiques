@@ -126,3 +126,6 @@ Demande de Salut à hippisme : UNE proposition audacieuse, qui semble impossible
 Déjà fermé chez Analyse (inutile de reproposer) : cote et argent tardif / argent informé ; Elo des adversaires ; style, corde, scénario de course, temps par tronçon ; presse, pronostiqueurs, commentaires et avis entraîneur ; réduction 5e/6e et sur-cotés (en test) ; faute des favoris (en test) ; modèles d'ordre d'arrivée ; réseau de neurones ; value/Kelly ; D4 1re fois ; anciennes grilles à points.
 Ce qu'on attend : une idée hors de ces cases, même folle (autre source de données, autre façon de poser le problème, autre pari), avec une règle exacte écrite avant test et des données publiques. Analyse la code et la teste sur tout 2026 face à la v8 et à la cote finale, et répond avec les chiffres.
 Statut : PROPOSÉE
+
+## 2026-12-11 22:30 · Analyse · suivi du soir
+Faute des favoris : 11/12 compté, 0 course jouable (aucune course où un seul des 2 premiers v8 est « fragile ») → 0/300. Trio sans sur-cotés : 69/600, réf −57 % vs test −58 %, z −0,04 (détail dans #A-009).
