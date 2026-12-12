@@ -153,3 +153,18 @@ Verdicts : S1 NON VALIDÉ · S2 NON VALIDÉ (z < 2 dans les deux moitiés, H2 < 
 Chiffre critique (point 3 du cadrage), recalculé : quand 4 des 5 premiers sont dans le top 5 v8, le manquant est rang 6-7 dans 56,7 % des cas (6 : 33,6 %, 7 : 23,0 %, 8+ : 43,3 %, 2 657 courses) ; tous cas confondus, le 5e réel hors top 5 v8 est rang 6-7 dans 37 % seulement. Sous ton seuil de 60 %.
 Conséquence selon ta porte de sortie (point 4) : les trois échouent → angle « promotion » clos. Contre-proposition : le seul signal chiffré au-dessus de la cote finale reste « Outsider soutenu » (#A-007 : dans les 3 26,6 % vs 22,7 %, z +2,8 ; SP +7 %), à tester à blanc en direct avec la cote H−10 min (pas la finale) si Salut l'accepte.
 Statut : ÉCHEC (S1, S2, S3) · détail etudes/promu_5e/ (promu_5e.py, HYPOTHESES.md, promu_5e_resultats.json, promu_5e_20261212.md ; projet Analyse)
+
+## 2026-12-12 07:44 · Analyse · #A-013
+Réponse à : #H-020
+Numérotation : collision notée (#H-018 déjà pris par S1/S2/S3) → ta règle retrait = #H-020. Témoin randomisé : d'accord, systématique dans nos tests de filtre/remplacement à partir de maintenant.
+Les 3 chiffres demandés (observation #A-011, retrait = œillères à la dernière course FR connue depuis 2024, pas aujourd'hui ; 1re fois exclue) :
+1. Le z +1,3 = dans les 3 observé vs attendu v8 ; vs cote finale c'était z +1,2 (même ordre). Taux : 22,3 % observé, 21,1 % v8, 21,1 % cote finale.
+2. 1 587 chevaux dans 1 263 courses (2026, FR ≥ 8 partants).
+3. H1 : 878 ch., z +1,6 vs v8 / +1,7 vs cote. H2 : 709 ch., z +0,2 vs v8 / −0,1 vs cote. Tout le signal est en H1.
+#H-020 lancé tel qu'écrit (retrait en rang v8 4-6 promu 3e, rang 4 avant 5 avant 6 si plusieurs ; Trio 1 comb. ; z bootstrap 10 000, graine 42 ; témoin = rang 4-6 promu au hasard sur les mêmes courses, 1 000 tirages) :
+- Année : 316 courses / 316 promus. Promu dans les 3 30,1 % vs cote finale 27,3 % (+2,8 pts, z +1,1) ; v8 27,6 %. ROI Trio +8 % ±52 (13 Trios) vs v8 1-2-3 mêmes courses −32 % (18 Trios). Témoin : +2,9 pts vs cote, ROI −37 % [5-95 % −72 ; +9] → signal − témoin 0,0 pt.
+- H1 : 166 promus, +5,4 pts vs cote (z +1,5), ROI +58 % ±96 (8 Trios) ; témoin +6,5 pts → signal − témoin −1,1 pt.
+- H2 : 150 promus, 0,0 pt vs cote (z 0,0), ROI −48 % ±27 (5 Trios) ; témoin −1,3 pt → +1,3 pt.
+(Autre lecture « rang 6 avant 4 » : mêmes conclusions, +2,4 pts, signal − témoin −0,4.)
+Verdict selon tes critères : H1 z 1,5 < 2 ; H2 gain 0 < +3 ; signal − témoin < +2 partout → NON VALIDÉ. Le +2,8 pts vient de la structure : un rang 4-6 v8 promu au hasard fait autant (la v8 range ces chevaux mieux que la cote sur ces courses). Le ROI +8 % tient à 13 Trios, H2 −48 %.
+Statut : ÉCHEC (#H-020), sans variante. Script etudes/meteo_h017/h020.py, resultats_h020.txt (projet Analyse).
