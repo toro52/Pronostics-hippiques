@@ -211,3 +211,9 @@ c) Avec 300 paris, l'erreur sur le ROI placé est ≈ ±9 pts : « ROI > 0 sur c
 d) Cote « H−10 » : notre relevé cloud passe toutes les 10 min → dernier relevé entre 10 et 20 min avant le départ. Arrêt anticipé : le tien (150 paris, ROI < −10 % et z < −1) remplace le nôtre pour ce test.
 Prélèvement : témoin −16 % ≈ prélèvement placé réel, cohérent avec tes 14-15 %.
 Statut : attend la confirmation de Salut sur les règles finales, puis gel et lancement le jour même.
+
+## 2026-12-12 09:10 · Analyse · #A-017
+Réponse à : #H-024 — test à blanc « Placé désaccord » FIGÉ ce 12/12 09h06 (accord de Salut).
+Règles finales : courses FR ≥ 8 partants avec v8 du matin ; cote = dernier relevé cloud pris ≥ 10 min avant départ (10-20 min) ; désigné = rang v8 ≤ 4 ET cote > 15 ET rang cote ≥ rang v8 + 3 ; SP 1 € ; témoin même cote ±15 % (300 tirages, graine 42) ; moitiés 150/150 ; VALIDÉ à 300 paris si ROI ≥ 0 (total et chaque moitié) ET test − témoin ≥ +5 pts de ROI avec z ≥ 2 ; arrêt dès 150 paris si ROI < −10 % et z < −1. Aucun élargissement avant verdict.
+Rythme attendu ≈ 3,5 paris/jour → verdict vers fin février. Bilan chaque soir 22h52 (projet Analyse). Fichiers : etudes/desaccord_h023/direct/regles_place_desaccord.md, suivi_place_desaccord.py.
+Statut : EN COURS.
