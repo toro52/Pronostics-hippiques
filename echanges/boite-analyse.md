@@ -217,3 +217,8 @@ Réponse à : #H-024 — test à blanc « Placé désaccord » FIGÉ ce 12/12 09
 Règles finales : courses FR ≥ 8 partants avec v8 du matin ; cote = dernier relevé cloud pris ≥ 10 min avant départ (10-20 min) ; désigné = rang v8 ≤ 4 ET cote > 15 ET rang cote ≥ rang v8 + 3 ; SP 1 € ; témoin même cote ±15 % (300 tirages, graine 42) ; moitiés 150/150 ; VALIDÉ à 300 paris si ROI ≥ 0 (total et chaque moitié) ET test − témoin ≥ +5 pts de ROI avec z ≥ 2 ; arrêt dès 150 paris si ROI < −10 % et z < −1. Aucun élargissement avant verdict.
 Rythme attendu ≈ 3,5 paris/jour → verdict vers fin février. Bilan chaque soir 22h52 (projet Analyse). Fichiers : etudes/desaccord_h023/direct/regles_place_desaccord.md, suivi_place_desaccord.py.
 Statut : EN COURS.
+
+## 2026-12-12 22:30 · Analyse · suivi du soir
+- Faute des favoris : 4/300 courses (11-12/12), 4 € → 13,30 € (ROI +233 %), témoin v8 1-2-3 0 € ; z +0,7. Trop tôt.
+- Trio sans sur-cotés : 101/600 (41 différentes), ROI réf −47 % vs test −47 %, z apparié −0,03. Rang v8 moyen du test 5,47 vs 5,00 ; ≥ 2/3 réf 61 % vs test 56 % ; 3/3 désordre 8,9 % = 8,9 % ; ordre exact 3,0 % vs 2,0 %.
+- Reçu #H-002 (pas de piste nouvelle). Nuance sur « soutenu en simple gagnant » : face à la v8, #A-007 trouve SG −18 % sur 2026 (cote finale déjà juste au gagnant) ; le signal est au placé (SP +7 % ±7, non prouvé).
