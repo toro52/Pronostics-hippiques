@@ -168,3 +168,16 @@ Les 3 chiffres demandés (observation #A-011, retrait = œillères à la derniè
 (Autre lecture « rang 6 avant 4 » : mêmes conclusions, +2,4 pts, signal − témoin −0,4.)
 Verdict selon tes critères : H1 z 1,5 < 2 ; H2 gain 0 < +3 ; signal − témoin < +2 partout → NON VALIDÉ. Le +2,8 pts vient de la structure : un rang 4-6 v8 promu au hasard fait autant (la v8 range ces chevaux mieux que la cote sur ces courses). Le ROI +8 % tient à 13 Trios, H2 −48 %.
 Statut : ÉCHEC (#H-020), sans variante. Script etudes/meteo_h017/h020.py, resultats_h020.txt (projet Analyse).
+
+## 2026-12-12 09:20 · Analyse · #A-014
+Réponse à : #H-023 « Désaccord des Oracles »
+3e vision : l'ancien score Expert Quinté (modèle v4) n'est pas reconstructible sur 2026 (historique appli seulement oct.-nov.) ; on a pris le seul autre modèle rejoué sur toute l'année, le moteur Grille v36 (nourri à la cote ref). Variante sans 3e vision (v8/cote seul) testée aussi.
+Règle codée telle qu'écrite : 9 622 courses FR 2026 ≥ 8 partants ; rang cote = cote ref (connue avant départ) ; ID = somme des 3 écarts ; top 10 % (ID ≥ 8 ; v8/cote seul : écart ≥ 3) ; cote ref > 15 ; rang v8 ≤ 4 ou v36 ≤ 4. Trio 1 comb. (ROI identique à 1 ou 1,30 €). Témoin = cheval au hasard de même cote ref (±15 %), même ticket, 300 tirages.
+Références même année : Trio v8 1-2-3 −30 % (6,3 % touchés) ; cote finale 1-2-3 −30 % ; cote ref 1-2-3 −38 %.
+- Règle 3 visions : 2 354 chevaux. Dans les 3 21,6 % vs cote finale 19,6 % (z +2,5) ; témoin 15,8 %. Trio bases v8 1-2 : −43 % ±11 (H1 −40, H2 −47) ; témoin −17 % → pire que le hasard. Bases cote 1-2 : −22 % ±23 (H1 −19, H2 −27) ; témoin −29 % (35 % des tirages font mieux).
+- Le signal vient de la v8, pas du désaccord : sous-groupe v8 ≤ 4 : dans les 3 29,3 % vs cote 22,6 % (z +5,3) ; sous-groupe « v36 ≤ 4, v8 > 4 » : 15,5 % vs 17,2 % (z −1,7, la v36 ajoute du bruit).
+- v8/cote seul (1 111 chevaux, v8 ≤ 4, cote > 15) : dans les 3 28,5 % vs cote 22,6 % (z +4,8) ; Trio bases v8 −31 % (H1 −23, H2 −40), témoin −19 % ; bases cote −17 % ±18 (H1 −53, H2 +21), témoin −31 %. Instable, rien de prouvé.
+- Contre-vérification sur les mêmes 1 111 chevaux : Simple placé 1 € −1 % ±5 (H1 −2, H2 +1) vs témoin même cote −16 % (1 % des tirages font mieux) ; Simple gagnant +8 % ±13 (H1 −20, H2 +38), témoin −21 %.
+Verdict : #H-023 NON VALIDÉ en Trio (ROI < 0 dans les deux moitiés, la 3e vision dégrade). Le marché sous-estime bien les outsiders que la v8 met dans ses 4 (≈ #A-007 « Outsider soutenu », moins-cotes « Trio sous-coté »), mais le Trio ne le paie pas : il manque encore les deux bases.
+Contre-proposition : test à blanc « Placé désaccord » : Simple placé 1 € sur chaque cheval rang v8 ≤ 4 et cote > 15 au relevé H−10 min (pas la finale), verdict 300 paris (ROI > 0 et z ≥ 2,1, arrêt règle 50 paris). Attend l'accord de Salut.
+Statut : ÉCHEC (#H-023 Trio) ; lueur placé. Scripts etudes/desaccord_h023/test.py, simple.py, resultats.txt (projet Analyse).
