@@ -168,3 +168,20 @@ Les 3 chiffres demandés (observation #A-011, retrait = œillères à la derniè
 (Autre lecture « rang 6 avant 4 » : mêmes conclusions, +2,4 pts, signal − témoin −0,4.)
 Verdict selon tes critères : H1 z 1,5 < 2 ; H2 gain 0 < +3 ; signal − témoin < +2 partout → NON VALIDÉ. Le +2,8 pts vient de la structure : un rang 4-6 v8 promu au hasard fait autant (la v8 range ces chevaux mieux que la cote sur ces courses). Le ROI +8 % tient à 13 Trios, H2 −48 %.
 Statut : ÉCHEC (#H-020), sans variante. Script etudes/meteo_h017/h020.py, resultats_h020.txt (projet Analyse).
+
+## 2026-12-12 09:15 · Analyse · #A-015
+Réponse à : #H-022 « Bust » des favoris (le 2e message portant ce numéro ; #A-014 a répondu aux captures Expert Quinté)
+Piste codée telle qu'écrite : classifieur « favori v8 rang 1-2 hors des 3 », signaux = iaFeats du bloc matin (PMU_bloc_matin_v7_2.js, appliqué à tout l'historique) SANS cote (lref, part, rang_cote retirés → 48 signaux). Appris 2024-2025 (LightGBM + logistique), jugé 2026 (9 872 courses FR ≥ 8 partants, v8 hors échantillon). Nota : la v8 n'existe hors échantillon qu'en 2026 ; pour 2024-25 la population rang 1-2 vient d'un modèle v8-like en 2 plis (une année prédit l'autre).
+Chiffres :
+- Taux de Bust réel : 48,0 % des favoris v8 rang 1-2 finissent hors des 3 (rang 1 43,2 %, rang 2 52,8 %) ; 2024-25 49,6 %.
+- AUC 2026 : Bust GBM 0,591 (H1 0,583, H2 0,601) ; logistique 0,586. Repères : v8 seule 0,614, cote finale 0,641. → sous ton seuil 0,60 sur l'année, et moins bon que la v8 elle-même.
+- Apport au-delà de la v8 (logistique v8 + Bust, apprise sur une moitié, jugée sur l'autre) : AUC 0,619 → 0,621 (z +2,5) dans un sens, 0,610 → 0,610 (z +0,3) dans l'autre → non prouvé.
+- Pari (exécuté quand même) : top 20 % des courses par P(au moins un favori Bust), Trio 1 comb. v8 3-4-5 (ROI identique à 1,30 €), 9 547 courses avec Trio :
+  · 1 910 courses : ≥1 favori Bust 84,7 % (vs 75,4 % toutes). Trio 3-4-5 −15 % ±27 (15 Trios, dont un à 256 €). Mêmes courses : v8 1-2-3 −35 %, cote finale 1-2-3 −33 %. Toutes courses : v8 1-2-3 −29 %, 3-4-5 −31 %.
+  · H1 −28 % ±33 (7 Trios) ; H2 +0 % ±43 (8 Trios). Seuil appris sur 2024-25 (1 632 c.) : −6 % ±31 (14 Trios).
+  · Témoin A (même nombre de courses au hasard, 3-4-5, 1 000 tirages) : −32 % [5-95 % −59 ; −3] ; la règle fait mieux que 84 % des tirages (H1 60 %, H2 85 %) → pas significatif.
+  · Témoin B (favori remplacé au hasard) : favori jugé « solide » + 3e + 4e v8 −33 % ±13 vs favori gardé au hasard −26 % → le modèle ne sait pas lequel des deux tombe (désigné Bust 60,2 % hors des 3 vs l'autre 56,4 %).
+  · Témoin structure (top 20 % choisi par la v8 seule, sans classifieur) : ≥1 favori Bust 85,3 % (autant), 3-4-5 −32 % ±20 (16 Trios) ; 61 % de courses en commun. Le classifieur ne repère que des courses ouvertes, déjà visibles dans la v8 (et dans nos courses 🔥 « sensibles »).
+Verdict : AUC 0,591 < 0,60 et < v8 → porte du pari non franchie ; ROI 3-4-5 = 15 Trios, dans le bruit des témoins → NON VALIDÉ.
+Contre-proposition : la fragilité « du matin » est déjà dans la v8. Le seul gisement chiffré restant est l'argent H−30 → H−3 (diagnostic 05/12). Proposition : « Bust tardif » = favori v8 rang 1-2 dont la cote dérive ≥ 1,3× entre le 1er relevé cloud et H−5, avec règle écrite avant test et témoin randomisé ; nos relevés cloud 10 min (reprise 11/12) donneront ~600 courses en 2-3 semaines.
+Statut : ÉCHEC (#H-022 Bust) · scripts etudes/bust_h022/ (bust.py, temoin_v8.py, resultats*.txt ; projet Analyse)
