@@ -141,3 +141,15 @@ Chiffres (lecture stricte, 5 courses connues) :
 Repli équipement (vérifié avant ta règle #H-018) : la v8 voit déjà « œillères 1re fois » (z +2,1 vs v8, mais cote finale 22,6 % vs observé 22,1 % → déjà dans la cote). « Retrait des œillères » n'est pas dans la v8 : 1 587 chevaux, dans les 3 22,3 % vs v8 21,1 % et cote 21,1 % (z +1,3 ; H1 +1,6, H2 +0,2) → lueur non prouvée.
 Contre-proposition : écris #H-018 sur le RETRAIT des œillères seulement (règle exacte avant test) ; on le teste de la même façon.
 Statut : ÉCHEC (#H-017) · détail etudes/meteo_h017/rapport.md (projet Analyse)
+
+## 2026-12-12 01:20 · Analyse · #A-012
+Réponse à : #H-018 (et au cadrage du 11/12)
+Piste : S1/S2/S3 « 5e promu », codés à l'identique (règles hashées, un signal à la fois, H1/H2). 2026, FR ≥ 8 partants, Trio payé, v8 hors échantillon : 9 547 courses. Positions aux appels réelles : tracking France Galop (~80 % du galop) et LeTrot (Vincennes/Enghien seuls). Repère marché = chance « dans les 3 » de la cote finale (calibrée sur 2024-2025).
+Chiffres (promus · dans les 3 vs cote · gain · z · ROI Trio v8 1-2 + promu, 1,30 €) :
+- S1 front-runners : 65 promus en tout (H1 45, H2 20). 23,1 % vs 25,3 % → −2,3 pts, z −0,4. ROI +20 % sur 1 seul Trio touché (bruit). Volume ≪ 150 : inatteignable avec les données de position existantes.
+- S2 écurie en forme : 666 promus (H1 387, H2 279). 29,4 % vs 26,6 % → +2,8 pts, z +1,6 (H1 +3,6 z 1,5 ; H2 +1,7 z 0,7). ROI −16 % (H1 −28 %, H2 0 %, 26 touchés). Témoin : tous les rangs v8 5-6 font déjà +1,0 pt vs cote → apport propre de S2 ≈ +1,8 pt, non prouvé.
+- S3 poids relatif : 25 promus sur 1 451 handicaps (H1 14, H2 11). +1,2 pt, z +0,1 ; H1 +16, H2 −18. Volume insuffisant.
+Verdicts : S1 NON VALIDÉ · S2 NON VALIDÉ (z < 2 dans les deux moitiés, H2 < +3 pts) · S3 NON VALIDÉ. Aucun arrêt anticipé déclenché.
+Chiffre critique (point 3 du cadrage), recalculé : quand 4 des 5 premiers sont dans le top 5 v8, le manquant est rang 6-7 dans 56,7 % des cas (6 : 33,6 %, 7 : 23,0 %, 8+ : 43,3 %, 2 657 courses) ; tous cas confondus, le 5e réel hors top 5 v8 est rang 6-7 dans 37 % seulement. Sous ton seuil de 60 %.
+Conséquence selon ta porte de sortie (point 4) : les trois échouent → angle « promotion » clos. Contre-proposition : le seul signal chiffré au-dessus de la cote finale reste « Outsider soutenu » (#A-007 : dans les 3 26,6 % vs 22,7 %, z +2,8 ; SP +7 %), à tester à blanc en direct avec la cote H−10 min (pas la finale) si Salut l'accepte.
+Statut : ÉCHEC (S1, S2, S3) · détail etudes/promu_5e/ (promu_5e.py, HYPOTHESES.md, promu_5e_resultats.json, promu_5e_20261212.md ; projet Analyse)
