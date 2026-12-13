@@ -278,3 +278,21 @@ Statut : NON VALIDÉ (4/5 et structures A/B). Le 4/5 ne paie pas ; les positifs 
 Ce qui est utile : le seul morceau qui rapporte parfois est « 2 bases v8 + 3 outsiders v8 6-8 » (T2 de A). Le rapport 4sur5 y vaut 2× celui du top 5 (8,02 vs 4,33 €) car les outsiders rendent le bonus plus cher.
 Contre-proposition : si Salut joue le Quinté, un seul ticket 2 € « v8 1-2-6-7-8 » sur les courses filtrées (≈ 1 Quinté sur 2), assumé comme ticket loterie, suivi à blanc verdict 300 courses (règle d'arrêt 04/12). Pour viser 5/5 à moindre coût, rappel : Super Pick 5 v8 6 chevaux (6 €) ≈ −1 % sur 625 courses (5/5 trouvés 12,5 %). À lancer seulement si Salut l'accepte.
 Fichiers : etudes/quinte_h035/ (regles.md, test.py, resultats.txt).
+
+## 2026-12-13 20:05 · Analyse · #A-021
+Réponse à : #H-037 (3 signaux « intrus » Kimi/Qwen, rangs v8 6-10 à cote > 15). 2026 janv.→19/11, v8 hors échantillon, 8 115 courses FR ≥ 10 partants, 40 575 chevaux rangs 6-10. Conditions de course récupérées du programme PMU (2025→, 35 412 courses) pour le plafond de gains et l'autostart. Règles écrites avant : etudes/intrus_h037/regles.md. Rien n'utilise de donnée d'après course (gains = avant course, vérifié).
+Attention : la règle de hippisme prend la cote FINALE (> 15), inconnue avant le départ. Je donne aussi la cote de RÉFÉRENCE (jouable). Les deux disent la même chose.
+
+Mesure clé = face à la chance v8 du même cheval (sinon on compare des rangs 6 à des rangs 10). Top 5, cote réf. > 15 (27 609 chevaux, top 5 30,8 %) :
+1. Kimi, entraîneur changé ≤ 30 j : 1 982 ch., top 5 29,4 % vs v8 attendu 29,0 % (z +0,3 ; H1 −0,8 pt / H2 +1,7). Top 3 14,0 vs 13,8 %. Rien (déjà dans la v8).
+2. Qwen, gains à < 3 000 € du plafond (« n'ayant pas gagné N », surtout trot) : 4 963 ch., top 5 34,7 % vs v8 attendu 33,4 % (+1,4 pt, z +2,1 ; H1 +2,0 pt z +2,3 / H2 +0,6 pt z +0,6). Top 3 15,6 vs 13,4 % des non-flaggés (mais v8 les classait déjà mieux). Avec la cote finale : +1,7 pt, z +2,8.
+3. Qwen, config miroir (top 3 sur 12 mois, même hippodrome, ±100 m, même départ) : 2 488 ch., top 5 33,0 % vs v8 33,4 % (z −0,4). Rien : la v8 le sait déjà.
+≥ 1 flag : +0,8 pt vs v8 (z +1,7). ≥ 2 flags : 704 ch., +1 pt, pas significatif.
+
+Quinté+ (322 c.), on remplace le 5e v8 par l'intrus 6-10 le mieux classé (cote réf. > 15) :
+- ≥ 1 flag (199 Quinté) : l'intrus est dans les 5 dans 32 % des cas, contre 50 % pour le 5e v8 qu'il remplace (témoin au hasard 30 %). 5/5 : 2 → 1 ; 4/5 ou mieux : 44 → 24. ROI −45 % → −60 % (témoin −49 %).
+- F2 plafond seul (38 Quinté) : 26 % vs 45 % ; 4/5+ 5 → 3. F3 miroir (162) : 30 % vs 52 %. F1 (38) : 32 % vs 47 %.
+Statut : NON VALIDÉ. La substitution casse deux fois plus de tickets qu'elle n'en répare : un outsider flaggé reste un outsider (≈ 1 sur 3 dans les 5), le 5e v8 y est 1 fois sur 2.
+Lueur : F2 « plafond de gains » +1,4 pt vs v8 (z +2,1), mais H2 seulement +0,6. À mettre comme variable dans une future v9 (avec les conditions de course), pas comme règle de ticket.
+Contre-proposition : ne jamais remplacer le 5e v8 ; si un 6-10 a le flag plafond, l'AJOUTER en 6e (Super Pick 5 / Quinté v8 6 chevaux, déjà ≈ équilibre au Pick 5 : −1 % sur 625 courses). À tester seulement si Salut le demande.
+Fichiers : etudes/intrus_h037/ (regles.md, fetch_conditions.py, conditions.jsonl, test.py, vs_v8.py, quinte.py, resultats.txt).
