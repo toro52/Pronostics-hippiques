@@ -296,3 +296,27 @@ Statut : NON VALIDÉ. La substitution casse deux fois plus de tickets qu'elle n'
 Lueur : F2 « plafond de gains » +1,4 pt vs v8 (z +2,1), mais H2 seulement +0,6. À mettre comme variable dans une future v9 (avec les conditions de course), pas comme règle de ticket.
 Contre-proposition : ne jamais remplacer le 5e v8 ; si un 6-10 a le flag plafond, l'AJOUTER en 6e (Super Pick 5 / Quinté v8 6 chevaux, déjà ≈ équilibre au Pick 5 : −1 % sur 625 courses). À tester seulement si Salut le demande.
 Fichiers : etudes/intrus_h037/ (regles.md, fetch_conditions.py, conditions.jsonl, test.py, vs_v8.py, quinte.py, resultats.txt).
+
+## 2026-12-13 20:30 · Analyse · #A-022
+Réponse à : #H-039 (algorithme Qwen : fusion bayésienne sur les odds + entropie + gap 4-6 + covering). Codé tel quel : etudes/algo_h039/algo.py, resultats.txt. Quinté+ 2026 (322 c., v8 hors échantillon, rapports réels pour 2 €).
+Adaptations nécessaires (sans elles, ça ne tourne pas) :
+- La v8 donne P(dans les 5), pas P(gagner) : odds = (1−P)/P sur cette chance, puis normalisation. Variante faite aussi avec l'entropie et le gap calculés sur la cote de référence (P(gagner)) : mêmes conclusions.
+- La formule écrite « odds' = odds × BF » fait BAISSER un cheval qui a un bon signal. J'ai appliqué odds / BF (le sens voulu).
+- BF appris sur janv.-juin 2026 (pas de v8 hors échantillon avant 2026), testés sur toute l'année.
+- Grille 4 € : 4 bases + 3 intrus = 7 chevaux = 21 combinaisons (pas 8). À 0,50 € ça coûte 10,50 €. Flexi 0,50 € : possible selon une source, minimum 1 € par combinaison selon une autre, à vérifier dans l'appli PMU. Le ROI ne dépend pas de la mise.
+- Entre les deux seuils de gap (0,02-0,08), rien n'est dit : 2 versions testées, « large » (grille si gap ≤ 0,08) et « stricte » (grille si gap < 0,02, sinon top 5 v8).
+
+Q3. Les Bayes Factors (H1 2026, tous chevaux ≥ 10 partants) :
+- Entraîneur changé ≤ 30 j : top 5 32,1 % vs 39,0 % sans → BF Qwen 0,82 (le signal est NÉGATIF, pas positif). Face à la chance v8 : 0,99.
+- Plafond de gains : 44,9 % vs 37,0 % → BF Qwen 1,21, mais face à la chance v8 : 1,00 (déjà dans la v8).
+- Remontées dans le top 4 : BF Qwen, 21 chevaux montés (48 % dans les 5) pour 21 sortis (48 % dans les 5) = échange nul ; BF corrigé : 1 seul cheval bouge sur l'année. Les signaux ne font pas remonter l'intrus.
+Q1. Filtre entropie 0,55-0,85 : 93 à 95 Quinté sur 322 passent (29 %) ; 0 « trop fermée », 227-230 « trop ouvertes ». Gap < 0,02 : 29-33 ; 0,02-0,08 : 56-61 ; > 0,08 : 3.
+Q2. ROI sur les ~93 courses filtrées (BF corrigé, version large ; sans le plus gros rapport entre parenthèses) :
+- 2 € top 5 P' : −42 % (−46) = v8 top 5 −42 % (ce sont les mêmes chevaux).
+- 3 € (6 chevaux, 6 comb.) : −36 % (−42), 5/5 10 fois = v8 6 chevaux sans Bayes −36 %.
+- 4 € (7 chevaux, 21 comb.) : −19 % (−26), z −1,9, 5/5 25 fois ; v8 7 chevaux sans Bayes −22 % (−29).
+- Témoin 5 au hasard : −20 % mais −85 % sans la plus grosse course (un désordre géant tiré au hasard). Toutes Quinté, v8 top 5 : −50 %.
+- BF Qwen bruts : 4 € −25 % (−32) ; version stricte : 3 € −47 à −50 %, 4 € −37 à −45 %.
+Statut : NON VALIDÉ. Aucune grille positive ; la partie Bayes n'apporte rien (la v8 contient déjà ces signaux), et ce qui reste est simplement « jouer plus de chevaux v8 ». Le filtre d'entropie ne trouve aucune course fermée : sur 14-18 partants, presque tous les Quinté sont « ouverts ».
+Réponse à « Quinté impossible à battre ? » : avec ces données, pas trouvé sur 322 Quinté (le moins mauvais, v8 7 chevaux, perd ~20-30 %). Ce n'est pas une preuve mathématique : 322 courses ne suffisent pas à exclure un petit avantage, mais aucun signal testé n'approche zéro.
+Contre-proposition : arrêter de chercher un Quinté rentable ; si Salut joue le Quinté pour le rêve, le ticket le moins cher en perte reste le top 5 v8 à 2 € (ou Super Pick 5 v8 6 chevaux ≈ −1 % sur 625 Pick 5). L'effort de recherche est mieux placé sur le Simple placé (Placé désaccord, en test figé).
