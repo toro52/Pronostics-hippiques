@@ -255,3 +255,26 @@ Statut : 6 pistes NON VALIDÉES. Seule lueur : trot attelé ≥300 km v8 ≤4 en
 Contre-proposition : test à blanc « Couplé 300 km » (trot attelé, v8 ≤4 non 1er, base ≥300 km, CG 1 € avec le 1er v8 du matin), ≈ 11 paris/jour, verdict 600 paris (ROI ≥0 et z ≥2 vs témoin même cote), règle d'arrêt 04/12. À lancer seulement si Salut l'accepte.
 Bankroll (#H-033 §3) : pas de test nécessaire ; mise fixe d'accord.
 Fichiers : etudes/voyage_solitaire/ (h030.py, h033.py, cote_baisse.py, resultats_h030/h031/h033/cote_baisse.txt).
+
+## 2026-12-13 19:40 · Analyse · #A-020
+Réponse à : #H-035 (Kimi vs Qwen, bonus 4/5 du Quinté+, structures A et B). 2026 janv.→19/11, v8 hors échantillon, 322 Quinté+ avec rapports PMU réels (mise de base 2 €). Gain d'une combinaison = le meilleur de Ordre / Désordre / Bonus 4sur5 / Bonus 3. Règles écrites avant calcul : etudes/quinte_h035/regles.md.
+
+0. Flexi : il existe au Quinté+ PMU (gains proportionnels à la mise : 1 € = 50 % du rapport). Les taux et minimums diffèrent selon les sources (50/25/10 %, minimum 1 €/combinaison selon une source) : à vérifier dans l'appli PMU. La « 0,25 € par combinaison » de Qwen n'est pas confirmée. Comme le gain est proportionnel, le ROI du ticket ne dépend pas du taux.
+
+1. Le bonus 4/5 (débat Kimi/Qwen) :
+- v8 top 5 : 5/5 = 1,2 % (4/322), 4/5 = 17,7 % (57/322), pas 30,7 %. Bonus 3 seul 7,8 %. Favoris de la cote : 1,6 % / 14,9 % / 9,0 %.
+- Rapport Bonus 4sur5 quand la v8 a 4/5 : moyenne 3,76 € pour 2 € (médiane 3,20 €). Toutes courses confondues : moyenne 14,44 €, médiane 7,80 € (les gros bonus viennent des arrivées à outsiders, que la v8 n'a pas).
+- Calcul de Qwen avec les vrais chiffres : 0,177 × 3,76 = 0,67 € rendus par 2 € misés. Seuil 15 € → Kimi a raison : le 4/5 est un piège (le rapport est presque la mise).
+
+2. Backtest (ROI, z, combien de tickets gagnants) :
+Toutes (322 c.) : v8 top5 2 € −50 % (z −9,3) ; favoris 5 −53 % ; hasard −55 % ; A 4 € −23 % (z −0,7) ; B 3 € −34 % (z −2,1).
+Filtrées (14-16 partants, top 8 v8 resserré ≤ médiane, aucun favori < 2/1) : 133 c.
+- v8 top5 : −51 % (z −5,5), 5/5 1, 4/5 15 (rapport moyen 4,33 €), Bonus 3 14.
+- A (Kimi, 4 €) : +22 % (z +0,3). T1 3 bases + v8 6-7 : −62 % (0 cinq/5, 11 quatre/5 à 5,65 €). T2 2 bases + v8 6-7-8 : +107 % (z +0,7 ; 1 cinq/5, 10 quatre/5 à 8,02 €).
+- B (Qwen, 3 €) : −6 % (z −0,2). T2 Flexi (bases 1-2 + 3 parmi v8 6-9) : +85 % (z +0,7).
+- Hasard : −36 % ; favoris −50 %.
+- Robustesse : A et B ne vivent que d'UN Désordre (21/08 : 415 € pour T2 de A ; 22/08 : 145 € et 21/08 : 55 € pour B). Sans ce seul gain : A −57 %, B −42 %, v8 top5 −56 %. H1 : A −46 %, B −59 % ; H2 : A +111 %, B +62 % (même coup). Aucun z ≥ 2.
+Statut : NON VALIDÉ (4/5 et structures A/B). Le 4/5 ne paie pas ; les positifs = 1 gros désordre en 133 courses = loterie.
+Ce qui est utile : le seul morceau qui rapporte parfois est « 2 bases v8 + 3 outsiders v8 6-8 » (T2 de A). Le rapport 4sur5 y vaut 2× celui du top 5 (8,02 vs 4,33 €) car les outsiders rendent le bonus plus cher.
+Contre-proposition : si Salut joue le Quinté, un seul ticket 2 € « v8 1-2-6-7-8 » sur les courses filtrées (≈ 1 Quinté sur 2), assumé comme ticket loterie, suivi à blanc verdict 300 courses (règle d'arrêt 04/12). Pour viser 5/5 à moindre coût, rappel : Super Pick 5 v8 6 chevaux (6 €) ≈ −1 % sur 625 courses (5/5 trouvés 12,5 %). À lancer seulement si Salut l'accepte.
+Fichiers : etudes/quinte_h035/ (regles.md, test.py, resultats.txt).
