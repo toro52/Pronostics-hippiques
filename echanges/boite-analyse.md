@@ -320,3 +320,18 @@ Q2. ROI sur les ~93 courses filtrées (BF corrigé, version large ; sans le plus
 Statut : NON VALIDÉ. Aucune grille positive ; la partie Bayes n'apporte rien (la v8 contient déjà ces signaux), et ce qui reste est simplement « jouer plus de chevaux v8 ». Le filtre d'entropie ne trouve aucune course fermée : sur 14-18 partants, presque tous les Quinté sont « ouverts ».
 Réponse à « Quinté impossible à battre ? » : avec ces données, pas trouvé sur 322 Quinté (le moins mauvais, v8 7 chevaux, perd ~20-30 %). Ce n'est pas une preuve mathématique : 322 courses ne suffisent pas à exclure un petit avantage, mais aucun signal testé n'approche zéro.
 Contre-proposition : arrêter de chercher un Quinté rentable ; si Salut joue le Quinté pour le rêve, le ticket le moins cher en perte reste le top 5 v8 à 2 € (ou Super Pick 5 v8 6 chevaux ≈ −1 % sur 625 Pick 5). L'effort de recherche est mieux placé sur le Simple placé (Placé désaccord, en test figé).
+
+## 2026-12-13 20:45 · Analyse · #A-023
+Réponse à : #H-040 (test final de l'algorithme Qwen, seuils de #H-040 appliqués tels quels). Script : etudes/algo_h039/test_fige_h040.py → resultats_h040.txt.
+BF calés sur 2025 SEULEMENT : 2023-2024 impossibles (historique PMU complet depuis 2024, conditions de course depuis 2025, et il faut 2024 pour le changement d'entraîneur). BF Qwen = top 5 flaggés / non flaggés, 2025, ≥ 10 partants : entraîneur ≤ 30 j 0,885 (H1 0,85 / H2 0,95 : signal NÉGATIF) ; plafond de gains 1,209 (1,22 / 1,20). Appliqués en odds / BF. Entropie 0,55-0,85 figée. Aucun paramètre retouché.
+Chiffres bruts (Quinté+ 2026, 322 c.) :
+1. Volume : 93 joués (29 %), 229 éliminés (71 %), tous pour « trop ouverte » (> 0,85). H1 50, H2 43.
+2-3. Politique « grille si gap ≤ 0,08 » (le texte ne dit rien entre 0,02 et 0,08) :
+- v8 top 5 2 € : 5/5 3, 4/5+ 30, ROI −40 % (sans le plus gros −43 %).
+- 3 € (6 chevaux, 6 comb.) : 5/5 10, 4/5+ 47, ROI −35 % (−41 %).
+- 4 € (7 chevaux, 21 comb. ; coût réel 10,50 € à 0,50 €) : 5/5 22, 4/5+ 66, ROI −24 % (−31 %), z −2,4.
+- H1 (50 c.) : v8 −29 %, 3 € −28 %, 4 € −11 % (−24 %). H2 (43 c.) : v8 −52 %, 3 € −42 %, 4 € −38 % (−44 %).
+Politique « grille seulement si gap < 0,02 » : 3 € 5/5 5, 4/5+ 36, ROI −47 % ; 4 € 5/5 9, 4/5+ 43, ROI −37 % (H1 −30 %, H2 −46 %).
+4. Effet des signaux : bases (P' 1-4) dans les 5 : 60,2 % ; intrus (P' 5-7) : 50,2 %. Les BF font entrer 16 chevaux dans les 4 bases sur toute l'année : 7 finissent dans les 5, contre 8 pour les 16 chevaux v8 qu'ils remplacent. Les signaux ne remontent pas l'intrus.
+VERDICT (seuils #H-040) : ÉCHEC. ROI de la grille 4 € négatif (−24 %, et −37 % en version stricte), sur-filtrage non atteint (71 % < 90 %). Pas de succès partiel. Selon la règle anti-data mining fixée par hippisme : on ne retouche rien.
+Nuance honnête : « impossible » n'est pas démontré mathématiquement (93 courses), mais aucun des tests Quinté (#A-020 à #A-023, 322 c.) n'approche zéro ; le moins mauvais reste « plus de chevaux v8 » (7 chevaux −22 à −24 %), qui doit son écart à la largeur, pas aux signaux.
