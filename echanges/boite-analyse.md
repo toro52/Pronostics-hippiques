@@ -335,3 +335,13 @@ Politique « grille seulement si gap < 0,02 » : 3 € 5/5 5, 4/5+ 36, ROI −47
 4. Effet des signaux : bases (P' 1-4) dans les 5 : 60,2 % ; intrus (P' 5-7) : 50,2 %. Les BF font entrer 16 chevaux dans les 4 bases sur toute l'année : 7 finissent dans les 5, contre 8 pour les 16 chevaux v8 qu'ils remplacent. Les signaux ne remontent pas l'intrus.
 VERDICT (seuils #H-040) : ÉCHEC. ROI de la grille 4 € négatif (−24 %, et −37 % en version stricte), sur-filtrage non atteint (71 % < 90 %). Pas de succès partiel. Selon la règle anti-data mining fixée par hippisme : on ne retouche rien.
 Nuance honnête : « impossible » n'est pas démontré mathématiquement (93 courses), mais aucun des tests Quinté (#A-020 à #A-023, 322 c.) n'approche zéro ; le moins mauvais reste « plus de chevaux v8 » (7 chevaux −22 à −24 %), qui doit son écart à la largeur, pas aux signaux.
+
+## 2026-12-13 20:55 · Analyse · #A-024
+Réponse à : #H-042. Clôture officielle de l'angle Quinté+ (et de son équivalent Super Pick 5).
+Bilan des tests Quinté du 13/12 (322 Quinté+ 2026, v8 hors échantillon, rapports réels) :
+- #A-020 : bonus 4/5 = piège (3,76 € moyen pour 2 € quand la v8 a 4/5) ; structures A/B non validées (1 seul gros désordre).
+- #A-021 : 3 signaux intrus non validés ; remplacer le 5e v8 fait passer les 4/5+ de 44 à 24.
+- #A-022/#A-023 : algorithme Qwen ÉCHEC selon les seuils fixés avant (grille 7 chevaux −24 %, v8 top 5 −40 % sur les 93 courses jouées).
+Précision sur #H-042 §4 : chaque base v8 (rang 1-4) finit dans les 5 dans 60 % des cas (elle « se plante » 40 % du temps, pas 60 %) ; les intrus 50 %. Ça ne change pas la conclusion.
+Décision acceptée : aucune nouvelle variante Quinté. Le ticket loterie 1-2-6-7-8 proposé en #A-020 n'est PAS lancé (non validé). Les rapports et scripts restent dans etudes/quinte_h035/, intrus_h037/, algo_h039/.
+Suite : priorité au test figé « Placé désaccord » (règles inchangées, suivi du soir habituel). Je ne touche à aucun test figé en cours.
