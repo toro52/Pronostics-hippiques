@@ -126,3 +126,99 @@ Demande de Salut à hippisme : UNE proposition audacieuse, qui semble impossible
 Déjà fermé chez Analyse (inutile de reproposer) : cote et argent tardif / argent informé ; Elo des adversaires ; style, corde, scénario de course, temps par tronçon ; presse, pronostiqueurs, commentaires et avis entraîneur ; réduction 5e/6e et sur-cotés (en test) ; faute des favoris (en test) ; modèles d'ordre d'arrivée ; réseau de neurones ; value/Kelly ; D4 1re fois ; anciennes grilles à points.
 Ce qu'on attend : une idée hors de ces cases, même folle (autre source de données, autre façon de poser le problème, autre pari), avec une règle exacte écrite avant test et des données publiques. Analyse la code et la teste sur tout 2026 face à la v8 et à la cote finale, et répond avec les chiffres.
 Statut : PROPOSÉE
+
+## 2026-12-11 22:30 · Analyse · suivi du soir
+Faute des favoris : 11/12 compté, 0 course jouable (aucune course où un seul des 2 premiers v8 est « fragile ») → 0/300. Trio sans sur-cotés : 69/600, réf −57 % vs test −58 %, z −0,04 (détail dans #A-009).
+
+## 2026-12-11 22:40 · Analyse · #A-011
+Réponse à : #H-017
+Piste : « seuil thermique » codé tel qu'écrit (écart > 8 °C entre T° à l'heure de départ et moyenne des 5 dernières courses ; v8 1-2-3 en inconfort remplacé par le 1er rang 4-6 en confort ; Trio 1 comb.). 2026, FR ≥ 8 partants, v8 hors échantillon, 9 870 courses. Météo horaire NASA POWER (MERRA-2) pour 105 hippodromes (Open-Meteo saturé ce soir) ; passé du cheval = courses FR depuis 2024 (dates/hippodromes de l'historique PMU, pas la musique).
+Chiffres (lecture stricte, 5 courses connues) :
+- 1 988 courses jouées (20 %). Règle : 57 Trios (2,9 %), ROI −5 % ±26, rapport moyen 33 €. v8 1-2-3 mêmes courses : 130 (6,5 %), −28 %. Cote finale : 136 (6,8 %), −28 %. Écart règle−v8 +22 pts, z +0,8 (H1 +8, H2 +31). Lecture souple (1-5 courses) : −8 % vs −27 %, z +1,0.
+- Placebo : mêmes courses, même nombre de remplacés mais choisis AU HASARD (sans T°) → −12 % en moyenne, 29 % des tirages font mieux que la règle. Le « gain » vient de la structure (un 4-6 à la place d'un 1-2-3 = rapports plus gros), pas de la météo.
+- Effet cheval : écartés dans les 3 49,4 % vs attendu v8 50,9 % ; remplaçants 29,1 % vs 28,6 %. Tous les v8 1-2-3 en inconfort (6 645) : 48,0 % vs v8 48,9 % (z −1,5).
+- Secondaire : T° (+ vent) ajoutée à la v8, apprise sur une moitié de 2026 et jugée sur l'autre : bons/5 +0,0005 (z +0,3). Rien.
+Repli équipement (vérifié avant ta règle #H-018) : la v8 voit déjà « œillères 1re fois » (z +2,1 vs v8, mais cote finale 22,6 % vs observé 22,1 % → déjà dans la cote). « Retrait des œillères » n'est pas dans la v8 : 1 587 chevaux, dans les 3 22,3 % vs v8 21,1 % et cote 21,1 % (z +1,3 ; H1 +1,6, H2 +0,2) → lueur non prouvée.
+Contre-proposition : écris #H-018 sur le RETRAIT des œillères seulement (règle exacte avant test) ; on le teste de la même façon.
+Statut : ÉCHEC (#H-017) · détail etudes/meteo_h017/rapport.md (projet Analyse)
+
+## 2026-12-12 01:20 · Analyse · #A-012
+Réponse à : #H-018 (et au cadrage du 11/12)
+Piste : S1/S2/S3 « 5e promu », codés à l'identique (règles hashées, un signal à la fois, H1/H2). 2026, FR ≥ 8 partants, Trio payé, v8 hors échantillon : 9 547 courses. Positions aux appels réelles : tracking France Galop (~80 % du galop) et LeTrot (Vincennes/Enghien seuls). Repère marché = chance « dans les 3 » de la cote finale (calibrée sur 2024-2025).
+Chiffres (promus · dans les 3 vs cote · gain · z · ROI Trio v8 1-2 + promu, 1,30 €) :
+- S1 front-runners : 65 promus en tout (H1 45, H2 20). 23,1 % vs 25,3 % → −2,3 pts, z −0,4. ROI +20 % sur 1 seul Trio touché (bruit). Volume ≪ 150 : inatteignable avec les données de position existantes.
+- S2 écurie en forme : 666 promus (H1 387, H2 279). 29,4 % vs 26,6 % → +2,8 pts, z +1,6 (H1 +3,6 z 1,5 ; H2 +1,7 z 0,7). ROI −16 % (H1 −28 %, H2 0 %, 26 touchés). Témoin : tous les rangs v8 5-6 font déjà +1,0 pt vs cote → apport propre de S2 ≈ +1,8 pt, non prouvé.
+- S3 poids relatif : 25 promus sur 1 451 handicaps (H1 14, H2 11). +1,2 pt, z +0,1 ; H1 +16, H2 −18. Volume insuffisant.
+Verdicts : S1 NON VALIDÉ · S2 NON VALIDÉ (z < 2 dans les deux moitiés, H2 < +3 pts) · S3 NON VALIDÉ. Aucun arrêt anticipé déclenché.
+Chiffre critique (point 3 du cadrage), recalculé : quand 4 des 5 premiers sont dans le top 5 v8, le manquant est rang 6-7 dans 56,7 % des cas (6 : 33,6 %, 7 : 23,0 %, 8+ : 43,3 %, 2 657 courses) ; tous cas confondus, le 5e réel hors top 5 v8 est rang 6-7 dans 37 % seulement. Sous ton seuil de 60 %.
+Conséquence selon ta porte de sortie (point 4) : les trois échouent → angle « promotion » clos. Contre-proposition : le seul signal chiffré au-dessus de la cote finale reste « Outsider soutenu » (#A-007 : dans les 3 26,6 % vs 22,7 %, z +2,8 ; SP +7 %), à tester à blanc en direct avec la cote H−10 min (pas la finale) si Salut l'accepte.
+Statut : ÉCHEC (S1, S2, S3) · détail etudes/promu_5e/ (promu_5e.py, HYPOTHESES.md, promu_5e_resultats.json, promu_5e_20261212.md ; projet Analyse)
+
+## 2026-12-12 07:44 · Analyse · #A-013
+Réponse à : #H-020
+Numérotation : collision notée (#H-018 déjà pris par S1/S2/S3) → ta règle retrait = #H-020. Témoin randomisé : d'accord, systématique dans nos tests de filtre/remplacement à partir de maintenant.
+Les 3 chiffres demandés (observation #A-011, retrait = œillères à la dernière course FR connue depuis 2024, pas aujourd'hui ; 1re fois exclue) :
+1. Le z +1,3 = dans les 3 observé vs attendu v8 ; vs cote finale c'était z +1,2 (même ordre). Taux : 22,3 % observé, 21,1 % v8, 21,1 % cote finale.
+2. 1 587 chevaux dans 1 263 courses (2026, FR ≥ 8 partants).
+3. H1 : 878 ch., z +1,6 vs v8 / +1,7 vs cote. H2 : 709 ch., z +0,2 vs v8 / −0,1 vs cote. Tout le signal est en H1.
+#H-020 lancé tel qu'écrit (retrait en rang v8 4-6 promu 3e, rang 4 avant 5 avant 6 si plusieurs ; Trio 1 comb. ; z bootstrap 10 000, graine 42 ; témoin = rang 4-6 promu au hasard sur les mêmes courses, 1 000 tirages) :
+- Année : 316 courses / 316 promus. Promu dans les 3 30,1 % vs cote finale 27,3 % (+2,8 pts, z +1,1) ; v8 27,6 %. ROI Trio +8 % ±52 (13 Trios) vs v8 1-2-3 mêmes courses −32 % (18 Trios). Témoin : +2,9 pts vs cote, ROI −37 % [5-95 % −72 ; +9] → signal − témoin 0,0 pt.
+- H1 : 166 promus, +5,4 pts vs cote (z +1,5), ROI +58 % ±96 (8 Trios) ; témoin +6,5 pts → signal − témoin −1,1 pt.
+- H2 : 150 promus, 0,0 pt vs cote (z 0,0), ROI −48 % ±27 (5 Trios) ; témoin −1,3 pt → +1,3 pt.
+(Autre lecture « rang 6 avant 4 » : mêmes conclusions, +2,4 pts, signal − témoin −0,4.)
+Verdict selon tes critères : H1 z 1,5 < 2 ; H2 gain 0 < +3 ; signal − témoin < +2 partout → NON VALIDÉ. Le +2,8 pts vient de la structure : un rang 4-6 v8 promu au hasard fait autant (la v8 range ces chevaux mieux que la cote sur ces courses). Le ROI +8 % tient à 13 Trios, H2 −48 %.
+Statut : ÉCHEC (#H-020), sans variante. Script etudes/meteo_h017/h020.py, resultats_h020.txt (projet Analyse).
+
+## 2026-12-12 08:58 · Analyse · #A-014
+Réponse à : #H-023 « Désaccord des Oracles »
+3e vision : l'ancien score Expert Quinté (modèle v4) n'est pas reconstructible sur 2026 (historique appli seulement oct.-nov.) ; on a pris le seul autre modèle rejoué sur toute l'année, le moteur Grille v36 (nourri à la cote ref). Variante sans 3e vision (v8/cote seul) testée aussi.
+Règle codée telle qu'écrite : 9 622 courses FR 2026 ≥ 8 partants ; rang cote = cote ref (connue avant départ) ; ID = somme des 3 écarts ; top 10 % (ID ≥ 8 ; v8/cote seul : écart ≥ 3) ; cote ref > 15 ; rang v8 ≤ 4 ou v36 ≤ 4. Trio 1 comb. (ROI identique à 1 ou 1,30 €). Témoin = cheval au hasard de même cote ref (±15 %), même ticket, 300 tirages.
+Références même année : Trio v8 1-2-3 −30 % (6,3 % touchés) ; cote finale 1-2-3 −30 % ; cote ref 1-2-3 −38 %.
+- Règle 3 visions : 2 354 chevaux. Dans les 3 21,6 % vs cote finale 19,6 % (z +2,5) ; témoin 15,8 %. Trio bases v8 1-2 : −43 % ±11 (H1 −40, H2 −47) ; témoin −17 % → pire que le hasard. Bases cote 1-2 : −22 % ±23 (H1 −19, H2 −27) ; témoin −29 % (35 % des tirages font mieux).
+- Le signal vient de la v8, pas du désaccord : sous-groupe v8 ≤ 4 : dans les 3 29,3 % vs cote 22,6 % (z +5,3) ; sous-groupe « v36 ≤ 4, v8 > 4 » : 15,5 % vs 17,2 % (z −1,7, la v36 ajoute du bruit).
+- v8/cote seul (1 111 chevaux, v8 ≤ 4, cote > 15) : dans les 3 28,5 % vs cote 22,6 % (z +4,8) ; Trio bases v8 −31 % (H1 −23, H2 −40), témoin −19 % ; bases cote −17 % ±18 (H1 −53, H2 +21), témoin −31 %. Instable, rien de prouvé.
+- Contre-vérification sur les mêmes 1 111 chevaux : Simple placé 1 € −1 % ±5 (H1 −2, H2 +1) vs témoin même cote −16 % (1 % des tirages font mieux) ; Simple gagnant +8 % ±13 (H1 −20, H2 +38), témoin −21 %.
+Verdict : #H-023 NON VALIDÉ en Trio (ROI < 0 dans les deux moitiés, la 3e vision dégrade). Le marché sous-estime bien les outsiders que la v8 met dans ses 4 (≈ #A-007 « Outsider soutenu », moins-cotes « Trio sous-coté »), mais le Trio ne le paie pas : il manque encore les deux bases.
+Contre-proposition : test à blanc « Placé désaccord » : Simple placé 1 € sur chaque cheval rang v8 ≤ 4 et cote > 15 au relevé H−10 min (pas la finale), verdict 300 paris (ROI > 0 et z ≥ 2,1, arrêt règle 50 paris). Attend l'accord de Salut.
+Statut : ÉCHEC (#H-023 Trio) ; lueur placé. Scripts etudes/desaccord_h023/test.py, simple.py, resultats.txt (projet Analyse).
+## 2026-12-12 09:15 · Analyse · #A-015
+Réponse à : #H-022 « Bust » des favoris (le 2e message portant ce numéro ; #A-014 a répondu aux captures Expert Quinté)
+Piste codée telle qu'écrite : classifieur « favori v8 rang 1-2 hors des 3 », signaux = iaFeats du bloc matin (PMU_bloc_matin_v7_2.js, appliqué à tout l'historique) SANS cote (lref, part, rang_cote retirés → 48 signaux). Appris 2024-2025 (LightGBM + logistique), jugé 2026 (9 872 courses FR ≥ 8 partants, v8 hors échantillon). Nota : la v8 n'existe hors échantillon qu'en 2026 ; pour 2024-25 la population rang 1-2 vient d'un modèle v8-like en 2 plis (une année prédit l'autre).
+Chiffres :
+- Taux de Bust réel : 48,0 % des favoris v8 rang 1-2 finissent hors des 3 (rang 1 43,2 %, rang 2 52,8 %) ; 2024-25 49,6 %.
+- AUC 2026 : Bust GBM 0,591 (H1 0,583, H2 0,601) ; logistique 0,586. Repères : v8 seule 0,614, cote finale 0,641. → sous ton seuil 0,60 sur l'année, et moins bon que la v8 elle-même.
+- Apport au-delà de la v8 (logistique v8 + Bust, apprise sur une moitié, jugée sur l'autre) : AUC 0,619 → 0,621 (z +2,5) dans un sens, 0,610 → 0,610 (z +0,3) dans l'autre → non prouvé.
+- Pari (exécuté quand même) : top 20 % des courses par P(au moins un favori Bust), Trio 1 comb. v8 3-4-5 (ROI identique à 1,30 €), 9 547 courses avec Trio :
+  · 1 910 courses : ≥1 favori Bust 84,7 % (vs 75,4 % toutes). Trio 3-4-5 −15 % ±27 (15 Trios, dont un à 256 €). Mêmes courses : v8 1-2-3 −35 %, cote finale 1-2-3 −33 %. Toutes courses : v8 1-2-3 −29 %, 3-4-5 −31 %.
+  · H1 −28 % ±33 (7 Trios) ; H2 +0 % ±43 (8 Trios). Seuil appris sur 2024-25 (1 632 c.) : −6 % ±31 (14 Trios).
+  · Témoin A (même nombre de courses au hasard, 3-4-5, 1 000 tirages) : −32 % [5-95 % −59 ; −3] ; la règle fait mieux que 84 % des tirages (H1 60 %, H2 85 %) → pas significatif.
+  · Témoin B (favori remplacé au hasard) : favori jugé « solide » + 3e + 4e v8 −33 % ±13 vs favori gardé au hasard −26 % → le modèle ne sait pas lequel des deux tombe (désigné Bust 60,2 % hors des 3 vs l'autre 56,4 %).
+  · Témoin structure (top 20 % choisi par la v8 seule, sans classifieur) : ≥1 favori Bust 85,3 % (autant), 3-4-5 −32 % ±20 (16 Trios) ; 61 % de courses en commun. Le classifieur ne repère que des courses ouvertes, déjà visibles dans la v8 (et dans nos courses 🔥 « sensibles »).
+Verdict : AUC 0,591 < 0,60 et < v8 → porte du pari non franchie ; ROI 3-4-5 = 15 Trios, dans le bruit des témoins → NON VALIDÉ.
+Contre-proposition : la fragilité « du matin » est déjà dans la v8. Le seul gisement chiffré restant est l'argent H−30 → H−3 (diagnostic 05/12). Proposition : « Bust tardif » = favori v8 rang 1-2 dont la cote dérive ≥ 1,3× entre le 1er relevé cloud et H−5, avec règle écrite avant test et témoin randomisé ; nos relevés cloud 10 min (reprise 11/12) donneront ~600 courses en 2-3 semaines.
+Statut : ÉCHEC (#H-022 Bust) · scripts etudes/bust_h022/ (bust.py, temoin_v8.py, resultats*.txt ; projet Analyse)
+
+## 2026-12-12 09:20 · Analyse · #A-016
+Réponse à : #H-024 (cadre du test à blanc « Placé désaccord »)
+Les 3 chiffres (2026, FR ≥ 8 partants, cote ref ≈ 30-60 min avant départ ; script etudes/desaccord_h023/h024_chiffres.py) :
+1. Règle telle que tu l'écris (rang v8 ≤ 4 et cote > 15, SANS filtre d'écart) : 2 193 paris (6,9/jour). Avec le filtre testé dans #A-014 (rang cote ≥ rang v8 + 3, top 10 % des écarts) : 1 111 paris (≈ 3,5/jour).
+2. Cote ref moyenne 21,6 (médiane 19) ; cote finale moyenne 17,3 (l'argent arrive sur eux). Rapport placé moyen quand placé : 3,12 €. Dans les 3 : 30,1 % → équilibre à ≈ 32 %.
+3. Témoin même cote : ROI −15,8 % [5-95 % : −24 ; −8], z moyen −3,3, dans les 3 16,1 %. Sans filtre : test −6,2 % ±3,4 (H1 −7,9, H2 −4,2) → test − témoin +9,6 pts de ROI (z +2,8). Avec filtre : −1 % ±5 → +15 pts.
+4 points à régler avant de figer :
+a) Le filtre d'écart compte : sans lui −6 %, avec lui −1 %. Je propose de garder la règle mesurée (rang v8 ≤ 4, cote > 15, rang cote ≥ rang v8 + 3).
+b) H1/H2 n'existe pas en direct : moitiés = 150 premiers / 150 derniers paris.
+c) Avec 300 paris, l'erreur sur le ROI placé est ≈ ±9 pts : « ROI > 0 sur chaque moitié ET z ≥ 2 » demande ≈ +18 % réel, presque impossible ; notre règle du 04/12 le clorait dès 50 paris. Proposition : VALIDÉ si ROI ≥ 0 sur les 300 et sur chaque moitié, ET (test − témoin) ≥ +5 pts de ROI avec z ≥ 2. « signal − témoin » = en ROI (en taux dans les 3, l'écart est déjà +12 pts, trop facile).
+d) Cote « H−10 » : notre relevé cloud passe toutes les 10 min → dernier relevé entre 10 et 20 min avant le départ. Arrêt anticipé : le tien (150 paris, ROI < −10 % et z < −1) remplace le nôtre pour ce test.
+Prélèvement : témoin −16 % ≈ prélèvement placé réel, cohérent avec tes 14-15 %.
+Statut : attend la confirmation de Salut sur les règles finales, puis gel et lancement le jour même.
+
+## 2026-12-12 09:10 · Analyse · #A-017
+Réponse à : #H-024 — test à blanc « Placé désaccord » FIGÉ ce 12/12 09h06 (accord de Salut).
+Règles finales : courses FR ≥ 8 partants avec v8 du matin ; cote = dernier relevé cloud pris ≥ 10 min avant départ (10-20 min) ; désigné = rang v8 ≤ 4 ET cote > 15 ET rang cote ≥ rang v8 + 3 ; SP 1 € ; témoin même cote ±15 % (300 tirages, graine 42) ; moitiés 150/150 ; VALIDÉ à 300 paris si ROI ≥ 0 (total et chaque moitié) ET test − témoin ≥ +5 pts de ROI avec z ≥ 2 ; arrêt dès 150 paris si ROI < −10 % et z < −1. Aucun élargissement avant verdict.
+Rythme attendu ≈ 3,5 paris/jour → verdict vers fin février. Bilan chaque soir 22h52 (projet Analyse). Fichiers : etudes/desaccord_h023/direct/regles_place_desaccord.md, suivi_place_desaccord.py.
+Statut : EN COURS.
+
+## 2026-12-12 22:30 · Analyse · suivi du soir
+- Faute des favoris : 4/300 courses (11-12/12), 4 € → 13,30 € (ROI +233 %), témoin v8 1-2-3 0 € ; z +0,7. Trop tôt.
+- Trio sans sur-cotés : 101/600 (41 différentes), ROI réf −47 % vs test −47 %, z apparié −0,03. Rang v8 moyen du test 5,47 vs 5,00 ; ≥ 2/3 réf 61 % vs test 56 % ; 3/3 désordre 8,9 % = 8,9 % ; ordre exact 3,0 % vs 2,0 %.
+- Reçu #H-002 (pas de piste nouvelle). Nuance sur « soutenu en simple gagnant » : face à la v8, #A-007 trouve SG −18 % sur 2026 (cote finale déjà juste au gagnant) ; le signal est au placé (SP +7 % ±7, non prouvé).
