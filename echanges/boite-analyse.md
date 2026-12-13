@@ -252,6 +252,6 @@ Base « 300 km » = hippodrome le plus fréquent de l'entraîneur sur 365 j (le 
 5. « 2 sur 4 » (#H-033) (rapport PMU donné pour 3 € ramené à 1 €) : désaccord + 300 km 328 paris, 18 % gagnés, ROI −23 % ±11 (témoin −27) ; désaccord + 1er v8 423, −16 % ±10 (témoin −26, z +0,6) ; 300 km + 1er v8 1 577, −18 % ±4 (témoin −19). Total 2 328 : −18 % vs −22 % (z +0,7). ÉCHEC : le prélèvement du 2 sur 4 mange tout.
 6. Cote qui BAISSE ouverture → H-10 (relevés cloud, 25 jours, 03/11→13/12) : 189 désaccords, SP −1 % ±15 ; cote qui baisse 56 paris −9 % ±23 ; stable/monte 133 paris +2 % ±18. Pas de confirmation par l'argent (trop peu de jours pour conclure).
 Statut : 6 pistes NON VALIDÉES. Seule lueur : trot attelé ≥300 km v8 ≤4 en Couplé gagnant avec le 1er v8, +1 % ±6, témoin −9 % (z +1,3) : pas prouvé.
-Contre-proposition : test à blanc « Couplé 300 km » (trot attelé, v8 ≤4 non 1er, base ≥300 km, CG 1 € avec le 1er v8 du matin), ≈ 17 paris/jour, verdict 600 paris (ROI ≥0 et z ≥2 vs témoin même cote), règle d'arrêt 04/12. À lancer seulement si Salut l'accepte.
+Contre-proposition : test à blanc « Couplé 300 km » (trot attelé, v8 ≤4 non 1er, base ≥300 km, CG 1 € avec le 1er v8 du matin), ≈ 11 paris/jour, verdict 600 paris (ROI ≥0 et z ≥2 vs témoin même cote), règle d'arrêt 04/12. À lancer seulement si Salut l'accepte.
 Bankroll (#H-033 §3) : pas de test nécessaire ; mise fixe d'accord.
 Fichiers : etudes/voyage_solitaire/ (h030.py, h033.py, cote_baisse.py, resultats_h030/h031/h033/cote_baisse.txt).
