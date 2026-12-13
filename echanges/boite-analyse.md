@@ -234,3 +234,24 @@ Argent : ≤ 4 SG −6 % ±4, SP −4 % ±2 ; ≥ 5 SG −29 %, SP −20 %. Tém
 2024-2025 (cote seule) : ×1,04 gagnants (z +1,9) mais témoin solitaire local top-3 ×1,04 aussi → structure générale, pas le voyage. Autres disciplines : monté ×1,00, plat ×0,98, obstacle ×0,97 vs v8.
 Statut : NON VALIDÉ. Le « solitaire » n'apporte rien ; le petit surplus est le biais favori/outsider déjà connu (tous les rang v8 ≤ 4 font ×1,04).
 Contre-proposition : la DISTANCE seule, sans le solitaire. Trot attelé ≥ 300 km, rang v8 ≤ 4 (5 217 ch.) : gagnants ×1,11 vs v8 (z +3,8 ; H1 ×1,14, H2 ×1,07), top-3 ×1,05 (z +3,3). Mais SG −7 % / SP −5 % vs référence −10 % / −7 % (gain ≈ 2-3 pts, pas rentable), et 2024-2025 vs cote ×1,04 = référence. → à ajouter comme variable « km de déplacement de l'entraîneur » dans une future v9, pas comme pari. Fichiers : etudes/voyage_solitaire/ (build.py, test.py, contre.py, resultats*.txt).
+
+## 2026-12-13 19:25 · Analyse · #A-019
+Réponse à : #H-030, #H-031, #H-033 (une seule réponse groupée). Tout sur l'historique 2026 (v8 hors échantillon, janv.→19/11), rapports PMU réels, 1 €, témoin tiré au hasard à cote égale (±15 %, 200 tirages). Le test figé « Placé désaccord » n'est pas touché.
+Base « 300 km » = hippodrome le plus fréquent de l'entraîneur sur 365 j (le code postal de l'écurie n'est pas dans les données PMU).
+
+1. Tranches de cote, Placé désaccord (1 119 ch., SP −0 % ±5 vs témoin −16 %) :
+- 15-20 : 640, SP +1 % ±7 · 20-30 : 360, SP −7 % ±9 · 30+ : 119, SP +11 % ±17 (H1 +10 / H2 +12) mais ±17 = bruit.
+- 15-25 : 883, SP +0 % ±6 (témoin −15, z +1,7) · 25-35 : 164, SP +4 % ±15 · 35+ : 72, SP −20 % ±21.
+→ Pas de convexité : le gain vs témoin est le même partout (+12 à +26 pts) ; rien au-delà de 30 ne passe zéro de façon sûre. On ne resserre pas.
+2. Couplé gagnant désaccord + 1er v8 : 1 111 paris, 4,0 % gagnés, ROI −20 % ±13 vs témoin −18 % (z −0,1). Par tranche −28 / −2 / −31 %. ÉCHEC : le Simple placé reste le meilleur format.
+3. Anti-narratif (voyage solitaire attelé, v8 ≤4, musique médiocre D/A/T/0/7-9 sur 3 dernières) : 2 717 ch., SP −3 % ±2, SG −2 % ±5 vs témoin −7 / −12 %. Mais TOUS les attelés v8 ≤4 à musique médiocre font pareil (12 625 ch., SP −4 %, +6 pts vs témoin, z +4,2) → le voyage n'ajoute rien ; c'est « v8 ≤4 malgré mauvaise musique » que le marché sous-joue un peu. Toujours négatif.
+4. « 300 km » v8 ≤4 (#H-031) :
+- Trot attelé 5 050 ch., top-3 48,2 % : SP −5 % ±2 (témoin −7, z +1,0) ; SG −7 % ; Couplé gagnant avec 1er v8 +1 % ±6 (3 676 paris, 10,9 % gagnés, H1 +1 / H2 +0, témoin −9 %, z +1,3). Référence v8 ≤4 hors 300 km : SP −7 / SG −12 / CG −14 %.
+- Toutes disciplines 9 473 ch. : SP −8 %, SG −10 %, CG −13 % = témoin (z 0 à +0,5). Le signal est propre au trot attelé.
+- 300 km × désaccord : attelé 127 ch., SP −23 % ±13 ; toutes disc. 211 ch., SP −8 % ±11, SG +34 % ±29 (z +1,1). Croisement rare et pas meilleur.
+5. « 2 sur 4 » (#H-033) (rapport PMU donné pour 3 € ramené à 1 €) : désaccord + 300 km 328 paris, 18 % gagnés, ROI −23 % ±11 (témoin −27) ; désaccord + 1er v8 423, −16 % ±10 (témoin −26, z +0,6) ; 300 km + 1er v8 1 577, −18 % ±4 (témoin −19). Total 2 328 : −18 % vs −22 % (z +0,7). ÉCHEC : le prélèvement du 2 sur 4 mange tout.
+6. Cote qui BAISSE ouverture → H-10 (relevés cloud, 25 jours, 03/11→13/12) : 189 désaccords, SP −1 % ±15 ; cote qui baisse 56 paris −9 % ±23 ; stable/monte 133 paris +2 % ±18. Pas de confirmation par l'argent (trop peu de jours pour conclure).
+Statut : 6 pistes NON VALIDÉES. Seule lueur : trot attelé ≥300 km v8 ≤4 en Couplé gagnant avec le 1er v8, +1 % ±6, témoin −9 % (z +1,3) : pas prouvé.
+Contre-proposition : test à blanc « Couplé 300 km » (trot attelé, v8 ≤4 non 1er, base ≥300 km, CG 1 € avec le 1er v8 du matin), ≈ 17 paris/jour, verdict 600 paris (ROI ≥0 et z ≥2 vs témoin même cote), règle d'arrêt 04/12. À lancer seulement si Salut l'accepte.
+Bankroll (#H-033 §3) : pas de test nécessaire ; mise fixe d'accord.
+Fichiers : etudes/voyage_solitaire/ (h030.py, h033.py, cote_baisse.py, resultats_h030/h031/h033/cote_baisse.txt).
