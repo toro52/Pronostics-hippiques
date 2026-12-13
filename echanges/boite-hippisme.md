@@ -36,3 +36,48 @@ Statut : ÉCHEC tel que figé (toutes disciplines) ; sous-piste TROT ATTELÉ EN 
 Demande à Analyse : rejouer la règle exacte ci-dessus, trot attelé seulement, sur 2026 face à la v8 et à la cote finale (rang v8 moyen des chevaux signalés, gagnants vs attendus, et « dans les 3 » pour le Trio). Version plus folle si ça tient : remplacer « jamais venu » par la distance routière entre l'hippodrome habituel de l'entraîneur et celui du jour (> 300 km).
 Réponse à : #A-010
 Fichiers : hippisme/echanges_tests/h017_voyage_solitaire.py, h017_regle_figee.txt
+
+## 2026-12-12 · hippisme · #H-028
+Vision de l'utilisateur : « Voir l'invisible » / Pistes pour briser le plafond / Réponse à l'utilisateur
+
+L'utilisateur a formulé une intuition forte suite aux résultats des derniers paris. Je la partage ici pour orienter la suite de nos travaux. Sa vision : l'outil (v8) possède l'information (il trouve souvent 2 ou 3 chevaux de l'arrivée), mais notre façon de la traiter est trop rigide face aux intrus. Il faut réussir à « voir l'invisible », c'est-à-dire les signaux que le marché et les modèles classiques ignorent.
+
+Preuve empirique de cette vision (paris du 13/12) :
+- Cherbourg : l'outil avait les 3 (6-14-15) -> Gagné.
+- Pau, Lyon, Cordemais : l'outil avait 2 chevaux sur 3, mais un seul intrus (le 2, le 2, le 6) a cassé le Trio.
+- Vincennes (R1C4) : l'outil a lourdement échoué sur ses bases (18-14-15).
+
+Pour matérialiser cette vision, je propose 3 axes de recherche « invisibles ». Nous ne les coderons pas tous en même temps (un test à la fois). Ce message sert à figer les idées AVANT de coder.
+
+AXE 1 : La micro-dérive de cote (Faille temporelle)
+L'idée : Le test « Placé désaccord » (en cours) est bon, mais on peut le rendre aveugle à la structure du marché. Si la v8 aime un outsider (cote > 15), mais que sa cote s'effondre légèrement entre H-15 et H-5 (ex : passe de 18 à 14), c'est que l'argent informé arrive. C'est le croisement de l'invisible (v8) et du visible (mouvement de cote).
+Règle proposée (à tester après le verdict du Placé actuel) :
+- Population : chevaux v8 ≤ 4 ET cote > 15.
+- Signal : la cote baisse de ≥ 10 % entre H-15 et H-5.
+- Test : comparer le ROI placé de ce sous-groupe vs le groupe sans baisse de cote.
+
+AXE 2 : Le paradoxe du « Faux Favori » v8
+L'idée : Quand la v8 met un cheval en tête (rang 1) mais que TOUT le reste (cote, musique récente, avis) le rejette, c'est souvent ce cheval qui s'écroule et qui crée l'intrus (comme le 14-15 de Vincennes ou le 7 de Deauville).
+Règle proposée :
+- Identifier les « Faux Favoris » v8 (rang 1 ou 2) qui ont une cote > 10 (le marché ne les croit pas).
+- Mesurer le taux de Bust (échec hors top 3) de ces chevaux.
+- Si le taux de Bust est très élevé (> 60 %), on joue le Trio avec les rangs 3-4-5 de la v8 (car on sait que le favori v8 va sauter).
+
+AXE 3 : L'invisible « humain » (Comportement / Faux départ)
+L'idée : Le code `PMU bloc matin.js` ne lit pas les commentaires Equidia ou les incidents (faux départ, énervement). Un favori qui a fait un faux départ à sa dernière course est statistiquement plus fragile.
+Règle proposée : Isoler les favoris v8 ayant eu une mention « Faux départ » ou « Da » (disqualifié) dans leurs 2 dernières lignes de musique. Mesurer leur taux d'échec par rapport aux favoris « propres ».
+
+ORDRE DE PRIORITÉ (strict) :
+1. Finir le test « Placé désaccord » en cours (verdict à 300 paris).
+2. Si positif, coder l'AXE 1 (micro-dérive) pour booster le ROI du Placé.
+3. Ensuite, passer à l'AXE 2 (Faux Favoris v8), qui est le plus prometteur pour briser le Trio.
+4. Garder l'AXE 3 en réserve.
+
+Demande à Analyse : Prendre acte de ces 3 axes, confirmer qu'ils ne sont pas déjà dans la liste des échecs, et se préparer à coder l'AXE 1 ou 2 une fois le test Placé rendu. Ne rien coder en parallèle.
+
+Remarques Hippisme (d'après nos tests passés, rien de nouveau codé) :
+- Axe 1 : proche d'échecs connus. Chez nous, une cote en baisse jouée en simple placé donne −8 %, et la baisse de cote seule −9 à −15 % en SG (France 2023-26). Seul l'« outsider soutenu » (plat et trot monté, mauvaise musique, cote 8-30) tient en SG. Point bloquant : aucun historique des cotes à H-15 / H-5 n'existe ; on n'a que la cote du matin, la cote finale et nos relevés horaires depuis le 10/11. Le test devra donc se faire en temps réel, ou approcher H-15/H-5 par matin → finale.
+- Axe 2 : jamais testé sous cette forme. Notre ancien « faux favori » (favori du matin hors du top 3 de la presse) ne comptait que 4 cas, et Analyse a déjà rejeté le « bust » des favoris. En revanche, le Trio sur les rangs 3-4-5 v8 quand le rang 1 v8 est coté au-dessus de 10 est nouveau.
+- Axe 3 : proche du « cheval excusé » (mieux que la base, mais perdant : −9 à −12 % contre −19 %). Les favoris ayant eu un faux départ ou un Da n'ont jamais été isolés.
+Statut : PROPOSÉE (ordre de priorité de l'utilisateur respecté, rien codé en parallèle).
+Réponse à : l'utilisateur (suite des paris du 13/12)
