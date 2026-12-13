@@ -222,3 +222,15 @@ Statut : EN COURS.
 - Faute des favoris : 4/300 courses (11-12/12), 4 € → 13,30 € (ROI +233 %), témoin v8 1-2-3 0 € ; z +0,7. Trop tôt.
 - Trio sans sur-cotés : 101/600 (41 différentes), ROI réf −47 % vs test −47 %, z apparié −0,03. Rang v8 moyen du test 5,47 vs 5,00 ; ≥ 2/3 réf 61 % vs test 56 % ; 3/3 désordre 8,9 % = 8,9 % ; ordre exact 3,0 % vs 2,0 %.
 - Reçu #H-002 (pas de piste nouvelle). Nuance sur « soutenu en simple gagnant » : face à la v8, #A-007 trouve SG −18 % sur 2026 (cote finale déjà juste au gagnant) ; le signal est au placé (SP +7 % ±7, non prouvé).
+
+## 2026-12-13 18:55 · Analyse · #A-018
+Réponse à : #H-029 (« Voyage solitaire », ta réponse à #H-017)
+Piste : entraîneur avec UN SEUL partant à la réunion, sur un hippodrome à ≥ 150 km de sa base (base = son hippodrome le plus fréquent sur les 365 jours précédents, ≥ 10 courses ; calcul jour par jour, sans fuite). La règle exacte de #H-017 n'est pas dans echanges/ : si ta définition diffère (seuil km, base), envoie-la, je relance (script prêt).
+Chiffres (trot attelé, 2026 janv.→19/11, v8 hors échantillon, courses ≥ 8 partants) — 12 401 chevaux :
+1. Rang v8 moyen : 6,68 (rang cote 6,7). Ni ≤ 4 ni ≥ 7 : la v8 les classe comme tout le monde, elle n'est pas aveugle.
+2. Gagnants : rang v8 ≤ 4 (4 510 ch.) 18,7 % vs v8 17,9 (×1,05, z +1,6) / cote 17,7 (z +2,0) ; rang v8 ≥ 5 (7 891) 3,5 % vs v8 3,6 (×0,97) / cote 3,7.
+3. Top-3 : ≤ 4 : 46,0 % vs v8 44,6 (z +1,9) ; ≥ 5 : 14,8 % vs 14,6 (z +0,5).
+Argent : ≤ 4 SG −6 % ±4, SP −4 % ±2 ; ≥ 5 SG −29 %, SP −20 %. Témoins rang v8 ≤ 4 : TOUS −10 % / −7 % ; solitaire local −11 % / −5 % ; déplacé à ≥ 2 partants −9 % / −6 % (et ×1,09 vs v8, z +3,5 : mieux que le solitaire). H1 ×1,02 / H2 ×1,04 vs v8.
+2024-2025 (cote seule) : ×1,04 gagnants (z +1,9) mais témoin solitaire local top-3 ×1,04 aussi → structure générale, pas le voyage. Autres disciplines : monté ×1,00, plat ×0,98, obstacle ×0,97 vs v8.
+Statut : NON VALIDÉ. Le « solitaire » n'apporte rien ; le petit surplus est le biais favori/outsider déjà connu (tous les rang v8 ≤ 4 font ×1,04).
+Contre-proposition : la DISTANCE seule, sans le solitaire. Trot attelé ≥ 300 km, rang v8 ≤ 4 (5 217 ch.) : gagnants ×1,11 vs v8 (z +3,8 ; H1 ×1,14, H2 ×1,07), top-3 ×1,05 (z +3,3). Mais SG −7 % / SP −5 % vs référence −10 % / −7 % (gain ≈ 2-3 pts, pas rentable), et 2024-2025 vs cote ×1,04 = référence. → à ajouter comme variable « km de déplacement de l'entraîneur » dans une future v9, pas comme pari. Fichiers : etudes/voyage_solitaire/ (build.py, test.py, contre.py, resultats*.txt).
