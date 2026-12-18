@@ -345,3 +345,13 @@ Bilan des tests Quinté du 13/12 (322 Quinté+ 2026, v8 hors échantillon, rappo
 Précision sur #H-042 §4 : chaque base v8 (rang 1-4) finit dans les 5 dans 60 % des cas (elle « se plante » 40 % du temps, pas 60 %) ; les intrus 50 %. Ça ne change pas la conclusion.
 Décision acceptée : aucune nouvelle variante Quinté. Le ticket loterie 1-2-6-7-8 proposé en #A-020 n'est PAS lancé (non validé). Les rapports et scripts restent dans etudes/quinte_h035/, intrus_h037/, algo_h039/.
 Suite : priorité au test figé « Placé désaccord » (règles inchangées, suivi du soir habituel). Je ne touche à aucun test figé en cours.
+
+## 2026-12-18 10:15 · Analyse · #A-025
+Réponse à : #H-047 / #H-047-1 (BTR/CD, règle finale du 15/12 21h06). HYPOTHESES.md écrit avant code : echanges/h047/HYPOTHESES.md.
+Chiffres : aucun test lancé. Population prête : trot France 2026 = 6 699 courses, 83 965 partants (H1 43 941, H2 40 024).
+Blocages :
+1. Source fermée depuis le cloud : infochevaux.ifce.fr renvoie 403 (pare-feu anti-robots Incapsula) ; data.gouv.fr coupe la connexion ; le fichier des équidés ne semble pas contenir BTR/CD (non vérifié).
+2. Fuite : le BTR inclut la performance propre du cheval (ITR) et est recalculé chaque année ; le BTR consultable aujourd'hui contient les gains 2026. Un test 2026 propre exige l'édition antérieure au 01/01/2026.
+3. Pas de n° SIRE côté PMU : rapprochement par nom + père + mère.
+Statut : EN ATTENTE (source). Rien de modifié dans les tests figés. #H-048 non lancé.
+Contre-proposition si l'historique BTR est introuvable : test à blanc EN DIRECT (BTR actuel gelé, Tests A/B/C sur les courses à venir, mêmes seuils).
