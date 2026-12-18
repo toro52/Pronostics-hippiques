@@ -1,0 +1,362 @@
+{
+ "R1C7": {
+  "gel": "2026-12-05T16:31",
+  "quinte": false,
+  "formule": [
+   7,
+   3,
+   12,
+   8,
+   9,
+   13,
+   10,
+   4,
+   11,
+   6,
+   2,
+   1,
+   5
+  ],
+  "ordre": [
+   7,
+   3,
+   12,
+   8,
+   9,
+   13,
+   10,
+   4,
+   11,
+   6,
+   2,
+   1,
+   5
+  ],
+  "raisons": {},
+  "avis": "Favorite nette, l'argent la confirme (2,0→1,4). Rien dans le dossier ne justifie de changer le reste."
+ },
+ "R1C8": {
+  "gel": "2026-12-05T16:31",
+  "quinte": false,
+  "formule": [
+   5,
+   11,
+   6,
+   9,
+   4,
+   10,
+   3,
+   8,
+   7,
+   2,
+   1
+  ],
+  "ordre": [
+   11,
+   5,
+   6,
+   9,
+   4,
+   10,
+   3,
+   8,
+   7,
+   2,
+   1
+  ],
+  "raisons": {
+   "11": "cote 4,5→3,4, devenu favori du marché, déjà meilleure chance de gagner selon la formule"
+  },
+  "avis": "Course entre le 5 et le 11 ; l'argent va sur le 11, qui passe devant."
+ },
+ "R4C1": {
+  "gel": "2026-12-05T16:31",
+  "quinte": false,
+  "formule": [
+   2,
+   3,
+   6,
+   11,
+   7,
+   5,
+   8,
+   10,
+   9,
+   1,
+   12,
+   4
+  ],
+  "ordre": [
+   2,
+   6,
+   7,
+   3,
+   11,
+   5,
+   8,
+   10,
+   9,
+   1,
+   12,
+   4
+  ],
+  "raisons": {
+   "7": "cote 22→8,2, très net argent depuis le matin",
+   "6": "cote 9,2→6,1 et fin de course forte la dernière fois",
+   "3": "cote 3,8→6,9, nettement délaissé"
+  },
+  "avis": "Le 2 reste devant ; le 7 et le 6 attirent l'argent, le 3 est lâché par le marché."
+ },
+ "R4C2": {
+  "gel": "2026-12-05T16:31",
+  "quinte": false,
+  "formule": [
+   1,
+   4,
+   7,
+   6,
+   5,
+   2,
+   8,
+   12,
+   11,
+   3,
+   10,
+   9
+  ],
+  "ordre": [
+   1,
+   4,
+   7,
+   6,
+   5,
+   2,
+   8,
+   12,
+   11,
+   3,
+   10,
+   9
+  ],
+  "raisons": {},
+  "avis": "Course très ouverte, mouvements de cote faibles : dans le doute, ordre de la formule conservé."
+ },
+ "R6C7": {
+  "gel": "2026-12-05T16:31",
+  "quinte": false,
+  "formule": [
+   13,
+   10,
+   14,
+   15,
+   9,
+   2,
+   3,
+   11,
+   4,
+   12,
+   7,
+   5,
+   6,
+   8,
+   1
+  ],
+  "ordre": [
+   13,
+   10,
+   14,
+   9,
+   15,
+   2,
+   3,
+   11,
+   4,
+   12,
+   7,
+   5,
+   6,
+   8,
+   1
+  ],
+  "raisons": {
+   "9": "cote 13→8,1, argent qui rentre"
+  },
+  "avis": "Le 13 confirmé par l'argent ; le 9 passe devant le 15, délaissé (5,9→11)."
+ },
+ "R6C8": {
+  "gel": "2026-12-05T16:31",
+  "quinte": false,
+  "formule": [
+   13,
+   12,
+   6,
+   8,
+   11,
+   9,
+   3,
+   10,
+   7,
+   1,
+   4,
+   2,
+   5
+  ],
+  "ordre": [
+   13,
+   12,
+   6,
+   8,
+   11,
+   9,
+   3,
+   10,
+   7,
+   1,
+   4,
+   2,
+   5
+  ],
+  "raisons": {},
+  "avis": "Favori à avis positif, le 12 et le 8 déjà bien placés après leur baisse de cote : rien à changer."
+ },
+ "R4C3": {
+  "gel": "2026-12-05T16:53",
+  "quinte": false,
+  "formule": [
+   9,
+   1,
+   2,
+   4,
+   5,
+   3,
+   13,
+   11,
+   10,
+   7,
+   8,
+   6,
+   12
+  ],
+  "ordre": [
+   9,
+   2,
+   1,
+   4,
+   5,
+   3,
+   13,
+   11,
+   10,
+   7,
+   8,
+   6,
+   12
+  ],
+  "raisons": {
+   "2": "cote 5,7→4,8, meilleure chance de gagner que le 1 selon la formule, a gagné facilement en tête la dernière fois"
+  },
+  "avis": "Le 9 attire l'argent (6,1→3,5) ; le 2 passe devant le 1, délaissé (5,0→6,7)."
+ },
+ "R1C9": {
+  "gel": "2026-12-05T17:53",
+  "quinte": false,
+  "formule": [
+   3,
+   4,
+   2,
+   6,
+   16,
+   8,
+   7,
+   5,
+   1,
+   12,
+   11,
+   14,
+   9,
+   15,
+   10
+  ],
+  "ordre": [
+   3,
+   4,
+   2,
+   6,
+   16,
+   8,
+   7,
+   5,
+   1,
+   12,
+   11,
+   14,
+   9,
+   15,
+   10
+  ],
+  "raisons": {},
+  "avis": "Favorite à avis positif, confirmée par l'argent (4,6→2,8). Rien de net à changer derrière."
+ },
+ "R4C4": {
+  "gel": "2026-12-05T17:53",
+  "quinte": false,
+  "formule": [
+   6,
+   8,
+   4,
+   9,
+   12,
+   10,
+   5,
+   7,
+   1,
+   11,
+   13,
+   2,
+   3
+  ],
+  "ordre": [
+   6,
+   8,
+   9,
+   4,
+   12,
+   10,
+   5,
+   7,
+   1,
+   11,
+   13,
+   2,
+   3
+  ],
+  "raisons": {
+   "9": "cote 17→8,6, très net argent depuis le matin"
+  },
+  "avis": "Le 6 reste devant ; le 9 attire l'argent et passe devant le 4, un peu délaissé."
+ },
+ "R4C5": {
+  "gel": "2026-12-05T17:53",
+  "quinte": false,
+  "formule": [
+   5,
+   7,
+   1,
+   2,
+   4,
+   3,
+   6
+  ],
+  "ordre": [
+   5,
+   7,
+   1,
+   2,
+   4,
+   3,
+   6
+  ],
+  "raisons": {},
+  "avis": "Petit champ, mouvements de cote contradictoires : ordre de la formule conservé."
+ }
+}

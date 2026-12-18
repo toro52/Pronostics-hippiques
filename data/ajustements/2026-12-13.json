@@ -1,0 +1,392 @@
+{
+ "R6C4": {
+  "gel": "2026-12-13T12:56",
+  "quinte": false,
+  "formule": [
+   13,
+   11,
+   14,
+   5,
+   3,
+   12,
+   7,
+   9,
+   1,
+   10,
+   8,
+   4,
+   2,
+   6
+  ],
+  "ordre": [
+   11,
+   13,
+   14,
+   5,
+   3,
+   12,
+   7,
+   9,
+   1,
+   10,
+   8,
+   4,
+   2,
+   6
+  ],
+  "raisons": {
+   "11": "cote en baisse 12→9,5 et rang sans cotes 1",
+   "13": "cote en hausse 6,4→7,6, rang sans cotes 4 seulement"
+  },
+  "avis": "Course ouverte ; Lynx de Bomo soutenu et 1er sans cotes passe devant Lutin du Layon qui dérive."
+ },
+ "R4C7": {
+  "gel": "2026-12-13T13:55",
+  "quinte": false,
+  "formule": [
+   4,
+   3,
+   1,
+   6,
+   5,
+   8,
+   9,
+   2,
+   7,
+   10
+  ],
+  "ordre": [
+   4,
+   6,
+   1,
+   3,
+   5,
+   8,
+   9,
+   2,
+   7,
+   10
+  ],
+  "raisons": {
+   "6": "cote en baisse 5,6→4,8 et rang sans cotes 2",
+   "3": "cote en hausse 5,6→6,6, rang sans cotes 3 seulement"
+  },
+  "avis": "Newton le Dun soutenu et 2e sans cotes passe devant Avaya qui dérive."
+ },
+ "R6C5": {
+  "gel": "2026-12-13T13:55",
+  "quinte": false,
+  "formule": [
+   5,
+   13,
+   10,
+   12,
+   6,
+   14,
+   8,
+   3,
+   11,
+   2,
+   4,
+   9,
+   1,
+   7
+  ],
+  "ordre": [
+   5,
+   13,
+   10,
+   12,
+   14,
+   3,
+   6,
+   8,
+   11,
+   2,
+   4,
+   9,
+   1,
+   7
+  ],
+  "raisons": {
+   "14": "cote en baisse 15→13, rang sans cotes 5",
+   "3": "cote en baisse 25→17, rang sans cotes 6",
+   "6": "avis entraîneur NEGATIF, cote en hausse 6,9→9,9, rang sans cotes 8",
+   "8": "cote en hausse 16→21, rang sans cotes 12"
+  },
+  "avis": "Midinette du Yucca (avis négatif, dérive) recule de 2 rangs."
+ },
+ "R1C4": {
+  "gel": "2026-12-13T14:51",
+  "quinte": true,
+  "formule": [
+   18,
+   14,
+   10,
+   1,
+   5,
+   15,
+   8,
+   9,
+   7,
+   13,
+   17,
+   12,
+   16,
+   11,
+   6,
+   3,
+   4,
+   2
+  ],
+  "ordre": [
+   18,
+   14,
+   10,
+   1,
+   15,
+   5,
+   8,
+   9,
+   7,
+   13,
+   17,
+   12,
+   16,
+   11,
+   6,
+   3,
+   4,
+   2
+  ],
+  "raisons": {
+   "15": "cote en baisse 14→12, avis entraîneur POSITIF, rang sans cotes 5",
+   "5": "cote en hausse 12→13, rang sans cotes 6"
+  },
+  "avis": "Koctel du Dain passe devant Kanto Avis pour la 5e place du quinté."
+ },
+ "R6C6": {
+  "gel": "2026-12-13T14:51",
+  "quinte": false,
+  "formule": [
+   6,
+   13,
+   7,
+   2,
+   12,
+   11,
+   10,
+   4,
+   5,
+   9,
+   1,
+   3,
+   8
+  ],
+  "ordre": [
+   6,
+   13,
+   2,
+   7,
+   12,
+   11,
+   10,
+   4,
+   5,
+   9,
+   1,
+   3,
+   8
+  ],
+  "raisons": {
+   "2": "cote en baisse 7,3→6,8, rang sans cotes 3",
+   "7": "cote en hausse 10→13, rang sans cotes 4"
+  },
+  "avis": "Javlar devant Jingle Pass qui dérive."
+ },
+ "R6C8": {
+  "gel": "2026-12-13T14:51",
+  "quinte": false,
+  "formule": [
+   12,
+   2,
+   6,
+   11,
+   3,
+   9,
+   16,
+   13,
+   10,
+   8,
+   7,
+   4,
+   5,
+   14,
+   1
+  ],
+  "ordre": [
+   12,
+   11,
+   6,
+   2,
+   3,
+   9,
+   16,
+   13,
+   10,
+   8,
+   7,
+   4,
+   5,
+   14,
+   1
+  ],
+  "raisons": {
+   "11": "cote en forte baisse 20→11, rang sans cotes 3",
+   "2": "cote en forte hausse 4,1→8,9, rang sans cotes 5",
+   "3": "cote en hausse relative non, baisse 30→15",
+   "6": "cote stable, rang sans cotes 4"
+  },
+  "avis": "Hyak des Fontaines soutenu monte, Kantonin du Guivon lâché par les parieurs recule de 2 rangs."
+ },
+ "R5C2": {
+  "gel": "2026-12-13T15:55",
+  "quinte": false,
+  "formule": [
+   2,
+   12,
+   13,
+   11,
+   6,
+   5,
+   7,
+   4,
+   10,
+   1,
+   9,
+   14,
+   3,
+   8
+  ],
+  "ordre": [
+   2,
+   12,
+   13,
+   11,
+   6,
+   5,
+   7,
+   4,
+   9,
+   10,
+   1,
+   14,
+   3,
+   8
+  ],
+  "raisons": {
+   "9": "cote en baisse 24→18, rang sans cotes 5",
+   "10": "cote en hausse 10→13",
+   "1": "cote en hausse 16→21, rang sans cotes 12"
+  },
+  "avis": "Fête Joyeuse, soutenue et 5e sans cotes, gagne 2 rangs."
+ },
+ "R5C3": {
+  "gel": "2026-12-13T16:55",
+  "quinte": false,
+  "formule": [
+   8,
+   5,
+   9,
+   7,
+   2,
+   6,
+   10,
+   3,
+   11,
+   1,
+   4,
+   12,
+   13
+  ],
+  "ordre": [
+   8,
+   9,
+   2,
+   5,
+   7,
+   6,
+   10,
+   3,
+   11,
+   1,
+   4,
+   12,
+   13
+  ],
+  "raisons": {
+   "9": "cote en baisse 10→8",
+   "2": "cote en baisse 10→8,6 et rang sans cotes 2",
+   "5": "rang sans cotes 7 seulement, peu soutenu (12→11)",
+   "7": "cote stable, rang sans cotes 3"
+  },
+  "avis": "Follow You (soutenue, 2e sans cotes) et Beringia passent devant Ridwaan."
+ },
+ "R5C5": {
+  "gel": "2026-12-13T17:55",
+  "quinte": false,
+  "formule": [
+   1,
+   5,
+   3,
+   2,
+   4,
+   7,
+   6
+  ],
+  "ordre": [
+   1,
+   5,
+   2,
+   3,
+   4,
+   7,
+   6
+  ],
+  "raisons": {
+   "2": "cote en baisse 6,1→5,3, rang sans cotes 3",
+   "3": "cote en hausse 4,3→5,2, rang sans cotes 4"
+  },
+  "avis": "Heiligenstein soutenu passe devant Piccolo Angelo qui dérive."
+ },
+ "R5C6": {
+  "gel": "2026-12-13T17:55",
+  "quinte": false,
+  "formule": [
+   7,
+   3,
+   5,
+   2,
+   6,
+   8,
+   1,
+   4
+  ],
+  "ordre": [
+   7,
+   3,
+   2,
+   6,
+   5,
+   8,
+   1,
+   4
+  ],
+  "raisons": {
+   "2": "rang sans cotes 3",
+   "6": "rang sans cotes 4",
+   "5": "cote en forte hausse 6,6→14, rang sans cotes 6"
+  },
+  "avis": "Pearl of Lips, lâchée par les parieurs, recule de 2 rangs."
+ }
+}

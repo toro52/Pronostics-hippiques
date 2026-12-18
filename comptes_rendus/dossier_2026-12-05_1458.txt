@@ -1,0 +1,124 @@
+
+### R1C4 · 15h15 · VINCENNES · TROT_ATTELE 2850 m · 16 partants · QUINTÉ
+rang | n° | cheval | cote matin→maintenant | gagner | podium | rang sans cotes | avis entraîneur | style | dernier commentaire
+1 | 15 | JASMINE DE VAU | 3.8→3.7 | 25.0 % | 58 % | 1 | POSITIF | attentiste (1/3) | 14/11 : Vite à l'arrière-garde, a pris le wagon de deux en plaine, se retrouvant sur une troisième ligne, puis a dû laisser filer JIZOU D'ETANG et JANE AIMEE dans le dernier tournant, avant de conclure à son rythme, tout en étant dominée par JE TE CHERCHE.
+2 | 13 | JACK DES ASS | 5.1→4.2 | 23.9 % | 50 % | 2 | POSITIF | au milieu (1/3) | 26/11 : S'est vite enlevé.
+3 | 6 | JOKER GES | 7.3→7.7 | 11.1 % | 37 % | 3 | NEUTRE | au milieu (1/2) | 08/11 : Relégué sur une troisième ligne côté corde, a bien sprinté, s'octroyant le second accessit à 100 mètres du poteau.
+4 | 11 | JERENAL D'HAMELINE | 9.6→9.5 | 9.1 % | 32 % | 4 | NEUTRE | meneur (1/3) | 08/11 : Patient au sein du peloton, a suivi le mouvement dans le tournant final, s'inclinant après lutte pour un meilleur classement.
+5 | 5 | INTERIM BOY | 8.1→8.6 | 10.5 % | 29 % | 5 | NEUTRE | - | -
+6 | 10 | IMAGE D'ATALANTE | 12.0→13.0 | 5.4 % | 20 % | 7 | NEUTRE | au milieu (2/3) | 22/11 : Couverte aux avant-postes en plaine par JOJO TOONS, a tardé à pouvoir être lancée dans la ligne droite, puis a bien accéléré dans les 100 derniers mètres pour s'assurer la cinquième place.
+7 | 4 | JOUR ET NUIT | 18.0→19.0 | 4.2 % | 17 % | 6 | NEUTRE | - | 01/11 : S'est vite enlevé.
+8 | 3 | JUANA DE SEY | 20.0→22.0 | 3.1 % | 13 % | 8 | POSITIF | - | -
+9 | 2 | JUST BEAUTIFUL | 24.0→29.0 | 2.0 % | 10 % | 9 | NEUTRE | - | 13/11 : Au sein du peloton, a replongé côté corde dans la ligne droite, mais a été stoppée par des rivaux en difficulté, alors qu'elle semblait avoir un peu de ressources.
+10 | 1 | JOKER DE LA CRIERE | 35.0→43.0 | 1.4 % | 9 % | 10 | NEUTRE | - | 19/11 : Patient derrière le groupe de tête a attaqué au dernier passage en face, négociant le tournant final en dehors des leaders, mais n'a rien lâché jusqu'au bout.
+11 | 14 | JASMIN DU VALLON | 34.0→38.0 | 1.4 % | 8 % | 11 | NEGATIF | - | -
+12 | 9 | JIM PERRINE | 62.0→61.0 | 0.9 % | 4 % | 12 | NEUTRE | - | -
+13 | 12 | HYDROMEL | 54.0→66.0 | 0.7 % | 4 % | 13 | NEUTRE | - | 15/11 : Patient au sein du peloton, a bien sprinté, sans avoir les coudées franches, ce qui lui coûte sans doute un meilleur classement.
+14 | 7 | ICONE PONT VAUTIER | 68.0→82.0 | 0.7 % | 4 % | 14 | NEUTRE | attentiste (2/3) | 31/10 : Longtemps en queue de peloton, a suivi le mouvement en dedans dans le dernier tournant et a bien terminé pour s'emparer sûrement de la quatrième place. A gagné un rang après enquête.
+15 | 8 | JASMINE DE NEUVY | 104.0→103.0 | 0.5 % | 3 % | 15 | NEGATIF | - | -
+16 | 16 | IRU FUSHI | 115.0→152.0 | 0.4 % | 2 % | 16 | NEUTRE | - | -
+
+### R1C5 · 15h50 · VINCENNES · TROT_ATTELE 2700 m · 17 partants
+rang | n° | cheval | cote matin→maintenant | gagner | podium | rang sans cotes | avis entraîneur | style | dernier commentaire
+1 | 8 | LAMBADA GIRL | 3.5→2.7 | 37.3 % | 69 % | 1 | NEUTRE | au milieu (1/2) | 20/11 : Longtemps sur une quatrième ligne, à la corde, s'est décalée à l'entrée de la ligne droite et a donné un bon coup de reins pour venir ajuster LOVELY DU VALLON.
+2 | 17 | LIA DE LA MORTRIE | 3.5→4.3 | 18.3 % | 47 % | 2 | NEUTRE | meneur (2/2) | 27/10 : Installée au commandement dans le deuxième tournant, a contré LESPANA DU BOCAGE durant le dernier tour de piste, mais n'a pu s'opposer à sa rivale à la sortie de l'ultime virage, concédant le premier accessit tout à la fin.
+3 | 13 | L'ETOILE DE PAME | 6.2→6.7 | 10.9 % | 34 % | 3 | NEUTRE | attentiste | 11/11 : Attentiste dans le dernier tiers du peloton, a fourni une belle fin de course, sans parvenir à remonter totalement LIKE A JULRY.
+4 | 9 | LOGANE DU VIVIER | 13.0→10.0 | 8.7 % | 29 % | 4 | NEUTRE | meneur (1/2) | 21/11 : A quitté une troisième ligne, à deux, pour venir aux avant-postes à un tour du but, puis a dominé LADY STARLIGHT à mi-ligne droite, mais n'a pu résister à LE PORTO dans les 100 derniers mètres.
+5 | 11 | LOUMIA CASTELETS | 28.0→26.0 | 3.2 % | 15 % | 7 | NEUTRE | meneur (1/3) | 10/11 : Animatrice, a allongé le tir au dernier passage en face, avant de prendre le large dans le tournant final.
+6 | 7 | LEGENDE D'EOLE | 14.0→21.0 | 3.8 % | 15 % | 6 | NEUTRE | meneur (2/2) | 22/11 : Rapprochée en dehors pour venir aux avant-postes en plaine, a cédé en haut de la montée.
+7 | 10 | LADY AURELIA | 22.0→18.0 | 4.4 % | 16 % | 5 | NEUTRE | au milieu (1/2) | 23/11 : Prise de vitesse en début de parcours, n'a jamais pu se rapprocher et a fini à nette distance.
+8 | 6 | LEGENDE DE VAUVERT | 20.0→31.0 | 2.3 % | 11 % | 9 | NEUTRE | attentiste (2/2) | 08/11 : Attentiste en cinquième position, a joué de malchance au moment de l'accrochage entre LUCIANO VET et LUCIANO VREDEBEST dans le tournant final, commettant une petite faute, avant de se relancer honorablement.
+9 | 12 | LAURENE DE BAILLY | 31.0→36.0 | 2.0 % | 11 % | 10 | NEUTRE | au milieu (3/3) | 24/11 : Vite aux avant-postes, a suivi le mouvement dans le dernier tournant, venant derrière l'animatrice LOZEN DE BANVILLE, et s'est montrée courageuse jusqu'au bout, échouant de peu face à sa rivale.
+10 | 4 | LOLLY STAR | 85.0→55.0 | 1.7 % | 10 % | 8 | NEUTRE | - | -
+11 | 2 | LADY D'ELFE | 29.0→32.0 | 2.0 % | 9 % | 11 | NEUTRE | au milieu (2/3) | 18/11 : Progressivement reléguée sur une troisième ligne, côté corde, a été incapable de se rapprocher.
+12 | 15 | LILYROSE WIND | 47.0→49.0 | 1.4 % | 8 % | 12 | NEUTRE | au milieu (2/3) | 22/11 : Etait à "deux au carré", derrière LITTLE ROAD, quand elle s'est montrée fautive en bas de la descente.
+13 | 14 | LADY FLO DE MAX | 39.0→58.0 | 1.2 % | 7 % | 13 | NEUTRE | attentiste | 07/10 : Progressivement reléguée en queue de peloton, n'a pas été menaçante.
+14 | 16 | LUNA PARK | 52.0→76.0 | 1.0 % | 6 % | 14 | NEUTRE | au milieu (1/2) | 22/11 : En tête à un tour du but, après la faute de LIBERTY PIYA, a été débordée à la sortie du dernier tournant et a rapidement faibli.
+15 | 3 | LOVELY DES BROUETS | 46.0→69.0 | 0.9 % | 6 % | 15 | NEUTRE | attentiste (2/3) | 22/11 : Vite à l'arrière-garde, a dû se contenter de dominer LUTECE D'OUVILLE après lutte, en retrait.
+16 | 5 | LADY DRY | 138.0→126.0 | 0.5 % | 4 % | 16 | NEGATIF | - | -
+17 | 1 | LHOCIEMA | 226.0→208.0 | 0.4 % | 3 % | 17 | NEGATIF | attentiste | 10/11 : S'est contenté de suivre à l'arrière du peloton.
+
+### R2C9 · 15h30 · CRAON · OBSTACLE 4600 m · 9 partants
+rang | n° | cheval | cote matin→maintenant | gagner | podium | rang sans cotes | avis entraîneur | style | dernier commentaire
+1 | 3 | FALSTAFF | 8.2→3.7 | 27.2 % | 57 % | 1 | - | - | -
+2 | 4 | JAZZY CONTI | 5.4→5.7 | 15.5 % | 46 % | 2 | - | - | -
+3 | 6 | WAL CASSANDRE | 6.4→6.5 | 13.8 % | 42 % | 3 | - | meneur | 03/10 : Attentiste en seconde moitié de peloton, a mal négocié le passage de route (12 sur 18), passant quatrième et dernier, puis a progressé dans le tournant final, mais n'a pu suivre l'animateur IDEALGADOR, sans être menacé pour le premier accessit.
+4 | 1 | SPEED DES LANDES | 5.3→8.0 | 9.5 % | 33 % | 6 | - | - | -
+5 | 2 | SATURNE PELEM | 9.9→7.3 | 10.9 % | 35 % | 5 | - | - | 19/11 : Troisième, a hérité du commandement quand GIROLLE DE SIVOLA a éjecté son jockey à la butte, puis a été relayé par HILLICO CONTI un peu plus loin, avant de revenir tracer une belle ligne droite, sans vraiment inquiéter ELCOND'OR FORLONGE.
+6 | 5 | KEEP YOUR HEAD UP | 4.8→8.0 | 9.4 % | 30 % | 4 | - | - | -
+7 | 8 | KANDALIUS | 16.0→20.0 | 3.5 % | 21 % | 9 | - | - | -
+8 | 9 | PAIN BENIT | 10.0→15.0 | 4.6 % | 18 % | 8 | - | - | -
+9 | 7 | CHOEUR DE MESC | 17.0→14.0 | 5.5 % | 19 % | 7 | - | attentiste (2/2) | 29/10 : Vite en queue de peloton, n'a jamais été dangereux.
+
+### R3C7 · 15h32 · CHANTILLY · PLAT 1600 m · 14 partants
+rang | n° | cheval | cote matin→maintenant | gagner | podium | rang sans cotes | avis entraîneur | style | dernier commentaire
+1 | 2 | THE WHEEL | 4.6→5.2 | 14.5 % | 35 % | 2 | - | meneur (1/2) | 19/11 : Après avoir animé le peloton en pleine piste, n'a pu que regarder passer JACK O'BOY à mi-ligne droite, mais a fait preuve de ténacité pour conserver la deuxième place de haute lutte.
+2 | 4 | PACO | 6.3→7.9 | 11.4 % | 32 % | 3 | - | au milieu (1/3) | 26/11 : Attentiste à l'arrière du peloton, a terminé correctement.
+3 | 8 | GALILEE DREAM | 12.0→11.0 | 8.0 % | 26 % | 6 | - | attentiste (2/3) | 23/11 : Attentiste dans la seconde moitié du peloton, a fourni un très bel effort dans les 200 derniers mètres, dominant WHATAHERO près du but.
+4 | 7 | BOBBY JEAN | 7.9→7.1 | 12.7 % | 30 % | 1 | - | au milieu (1/3) | 23/11 : Patiente au sein du peloton, a bien terminé en dedans, tout en se heurtant à la ténacité de GRAY D'ALBION.
+5 | 9 | ADWAN | 9.6→10.0 | 8.6 % | 26 % | 4 | - | meneur (1/3) | 17/11 : Vite en tête, s'est rapidement assuré un net avantage dans la ligne droite, mais n'a pu s'opposer à JIJI MY LOVE à 100 mètres du poteau. Il y a eu un faux départ.
+6 | 11 | GOLDEN TRIP | 11.0→10.0 | 8.5 % | 24 % | 5 | - | - | -
+7 | 6 | REGALIENNE | 13.0→10.0 | 8.2 % | 23 % | 7 | - | meneur (1/3) | 23/11 : Dans le dos des premiers côté corde, s'est honorablement relancée dans la ligne droite, tout en étant dominée pour les accessits.
+8 | 13 | TIGRE DORE | 26.0→20.0 | 4.2 % | 17 % | 11 | - | meneur | 09/10 : En léger retrait des animateurs, au centre et sans dos, a été rapidement dominé pour les premières places dans la ligne droite, mais a tout de même convenablement tenu sa partie ensuite, en retrait.
+9 | 12 | ZAAHIR | 13.0→12.0 | 6.6 % | 20 % | 8 | - | attentiste (1/3) | 23/11 : Non-partant.
+10 | 3 | VALIABAD | 16.0→18.0 | 4.7 % | 16 % | 9 | - | meneur | 21/10 : Animateur, a subi un double assaut à 250 mètres de l'arrivée, avant de nettement marquer le pas.
+11 | 5 | WITH ZEST | 26.0→25.0 | 3.5 % | 14 % | 10 | - | meneur (2/2) | 07/11 : Au commandement pour aborder le tournant, a été débordée par HARTWOOD MAN dès l'entrée de la ligne droite et n'a pas tardé à céder.
+12 | 14 | MADDOX | 27.0→23.0 | 3.5 % | 13 % | 13 | - | attentiste (2/3) | 10/11 : En cinquième position, en se montrant brillant en début de parcours, n'a pu passer la vitesse supérieure dans la ligne droite.
+13 | 1 | CHARM WRENS | 36.0→28.0 | 2.8 % | 12 % | 12 | - | - | 16/11 : Longtemps en dernière position, a fourni un honorable effort final, mais tardivement et en net retrait, ne pouvant se montrer menaçante.
+14 | 10 | ZOUBAREVA | 24.0→28.0 | 2.8 % | 11 % | 14 | - | au milieu (1/3) | 26/11 : Animatrice, a été dominée au début de la ligne droite.
+
+### R3C8 · 16h07 · CHANTILLY · PLAT 1600 m · 15 partants
+rang | n° | cheval | cote matin→maintenant | gagner | podium | rang sans cotes | avis entraîneur | style | dernier commentaire
+1 | 1 | MAGIC TREVILLE | 8.0→8.7 | 10.1 % | 31 % | 2 | - | attentiste (1/3) | 23/11 : Patiente dans la seconde moitié du peloton, s'est décalée à mi-ligne droite et a bien terminé.
+2 | 4 | MISSOURI | 8.9→5.3 | 15.8 % | 35 % | 1 | - | au milieu (1/3) | 23/11 : Patient sur une troisième ligne à la corde, s'est décalé et a bien terminé, sans inquiéter KHYRILOVITCH.
+3 | 13 | POKROV | 11.0→8.7 | 10.1 % | 27 % | 3 | - | attentiste (1/2) | 28/10 : Dans le dernier tiers du peloton, a fini fort en pleine piste et a réussi à arracher la troisième place, en retrait du duo de tête.
+4 | 11 | CEMBALLO | 6.2→7.7 | 10.0 % | 26 % | 4 | - | - | 17/11 : Vite dans le groupe de tête, n'a pu lutter pour la victoire mais a pris une nette troisième place. Il y a eu un faux départ.
+5 | 3 | POLO BABY | 12.0 | 7.2 % | 22 % | 5 | - | au milieu (1/3) | 16/11 : Patient près des premiers, s'est décalé en dehors au début de la ligne droite et a très bien terminé, mettant tout le monde d'accord près du but.
+6 | 5 | LE CHAT BOTTE | 8.6→10.0 | 7.8 % | 22 % | 6 | - | meneur (3/3) | 22/11 : Animateur, n'a pu s'opposer à GO FOR IT dans la ligne droite, mais a continué courageusement, concédant tout le premier accessit à la fin, sous la menace de LOVELY TESS.
+7 | 15 | FERNANDO | 20.0→19.0 | 4.5 % | 18 % | 11 | - | au milieu (1/2) | 17/11 : Vite dans le sillage de l'animateur ADWAN, a coincé à 250 mètres du poteau. Il y a eu un faux départ.
+8 | 14 | LES TROIS VALLEES | 9.2→14.0 | 5.8 % | 19 % | 9 | - | - | 22/11 : Patient dans la seconde moitié du peloton, a fini convenablement, sans pouvoir rivaliser avec les cinq premiers dans les 100 derniers mètres.
+9 | 8 | SECRET FEELING | 19.0→16.0 | 5.6 % | 18 % | 7 | - | - | 09/11 : Après avoir fermé la marche, a terminé très honorablement, en dehors, à défaut d'être menaçante.
+10 | 6 | LORD ASRIEL D ALME | 27.0→19.0 | 4.7 % | 16 % | 10 | - | attentiste (1/2) | 17/11 : Longtemps sur une cinquième ligne, n'a pu changer de vitesse dans la ligne droite.
+11 | 2 | FELICIA STORM | 15.0 | 6.0 % | 17 % | 8 | - | meneur (2/2) | 12/11 : Postée à la hanche de l'animateur TAKEO, un peu allante, a pris les devants au début de la ligne droite, avant de rapidement subir les attaques.
+12 | 12 | ASTON JUAN | 18.0→22.0 | 3.7 % | 14 % | 13 | - | attentiste (2/2) | 13/11 : Vite en queue de peloton et encore avant-dernier à la sortie du tournant final, a accéléré fort en dedans dans les 250 derniers mètres, échouant de peu face à AMOR A MANI, détachée au bon moment.
+13 | 10 | ELENKA | 15.0→18.0 | 4.5 % | 15 % | 12 | - | attentiste | 09/10 : A mi-peloton, en dedans, a terminé courageusement en pleine piste et a eu sa chance pour la cinquième place, en retrait, avant de subir une double attaque aux abords du poteau.
+14 | 9 | GRAY D'ALBION | 31.0→34.0 | 2.7 % | 12 % | 14 | - | meneur | 23/11 : Animateur, est reparti de plus belle dans la ligne droite, repoussant sûrement BOBBY JEAN pour finir.
+15 | 7 | LADY LUCK | 38.0→50.0 | 1.4 % | 7 % | 15 | - | au milieu (1/3) | 17/11 : Vite en queue de peloton, n'a pu se rapprocher.
+
+### R6C4 · 15h05 · CABOURG · TROT_ATTELE 2750 m · 16 partants
+rang | n° | cheval | cote matin→maintenant | gagner | podium | rang sans cotes | avis entraîneur | style | dernier commentaire
+1 | 15 | KYUSHU | 3.0→2.8 | 32.4 % | 64 % | 1 | NEUTRE | - | -
+2 | 8 | KARIDY DU DOME | 6.4→5.8 | 14.3 % | 37 % | 2 | NEUTRE | meneur | 26/10 : Venait d'être couverte en tête du wagon de deux quand elle s'est montrée fautive au premier passage devant les tribunes.
+3 | 13 | KAROLINE CADE | 6.6→5.5 | 13.9 % | 36 % | 3 | NEUTRE | au milieu (1/3) | 16/11 : Pointée en douzième position à un tour du but, a conclu dans une plaisante action en retrait, sans que son partenaire lui demande l'impossible.
+4 | 6 | KAVALE DE BOLERO | 14.0→9.4 | 9.5 % | 30 % | 4 | NEUTRE | - | -
+5 | 16 | KAHIRA DES MARES | 11.0→10.0 | 9.7 % | 29 % | 5 | NEUTRE | au milieu (1/2) | 21/11 : Attentiste sur un quatrième rideau, au centre, a fait illusion pour les places à l'entrée de la ligne droite, avant de plafonner.
+6 | 4 | KARA DE KER | 23.0→25.0 | 3.6 % | 17 % | 6 | NEUTRE | - | -
+7 | 5 | KERAMIDA | 22.0→30.0 | 2.6 % | 14 % | 9 | NEUTRE | - | -
+8 | 9 | KLEM DU HANOY | 33.0→56.0 | 1.4 % | 10 % | 10 | NEUTRE | - | -
+9 | 10 | KALINKA DE SEE | 11.0→18.0 | 4.4 % | 16 % | 7 | NEUTRE | au milieu | 06/11 : Nez au vent après un tour quand KONG DODVILLE s'est rabattu en tête, a pu se placer dans son sillage après la mi-parcours, puis s'est décalée dans la ligne droite et a pris sûrement la deuxième place pour finir. A été distancée après enquête pour avoir provoqué la faute de KILLY D'AVENIR à mi-ligne droite.
+10 | 12 | KOMMUNES DE PLAY | 35.0→30.0 | 2.5 % | 12 % | 8 | NEUTRE | - | -
+11 | 2 | KUZCOTOPIA | 27.0→46.0 | 1.4 % | 9 % | 12 | NEUTRE | - | -
+12 | 7 | KISSME COOL D'EB | 50.0→43.0 | 1.7 % | 9 % | 11 | NEUTRE | attentiste | 21/11 : Vite en queue de peloton, n'a jamais été menaçante.
+13 | 3 | KORIA FLIGNY | 19.0→58.0 | 1.1 % | 6 % | 13 | NEUTRE | meneur | 08/10 : Couverte aux avant-postes dans le deuxième tournant par KADOR JOSSELYN, n'a pu garder sa place à un tour du but, KILLER DE BEAULIEU s'intercalant, et a rapidement faibli.
+14 | 1 | KASAQUE PIYA | 117.0→92.0 | 0.6 % | 4 % | 14 | NEUTRE | - | 24/10 : Patiente en seconde moitié de peloton le long du rail, n'a jamais fait illusion.
+15 | 11 | KORINA DE BEYLEV | 100.0→149.0 | 0.4 % | 3 % | 15 | NEGATIF | - | -
+16 | 14 | KOUSINE CARISAIE | 100.0→130.0 | 0.4 % | 3 % | 16 | NEGATIF | - | -
+
+### R6C5 · 15h40 · CABOURG · TROT_MONTE 2750 m · 14 partants
+rang | n° | cheval | cote matin→maintenant | gagner | podium | rang sans cotes | avis entraîneur | style | dernier commentaire
+1 | 13 | NUIT DU PERCHE | 3.4→2.6 | 34.0 % | 64 % | 1 | NEUTRE | meneur (1/3) | 12/11 : A été déclarée non-partante.
+2 | 9 | NALA DU PORTUGAL | 6.8→8.1 | 11.4 % | 36 % | 3 | NEUTRE | - | -
+3 | 12 | NUSICA ASSCHADEL | 22.0→14.0 | 5.9 % | 24 % | 9 | NEUTRE | - | 23/11 : Décollée du peloton dès la descente, n'a jamais pu revenir.
+4 | 14 | NISABEL DIANA | 8.3→8.5 | 9.0 % | 28 % | 2 | NEUTRE | meneur (1/2) | 24/10 : Bien partie en dehors, était à l'extérieur de l'animatrice NUIT DU PERCHE lorsqu'elle a fait la faute à la sortie du premier virage.
+5 | 7 | NAIROBI DE CAREL | 7.4→10.0 | 8.3 % | 27 % | 4 | NEUTRE | - | -
+6 | 8 | NIGHT OPAJELO | 13.0→16.0 | 4.8 % | 20 % | 7 | NEUTRE | - | -
+7 | 5 | NOUVELLE DU PERCHE | 17.0 | 5.4 % | 20 % | 6 | NEUTRE | - | -
+8 | 3 | NIKITA MESLOISE | 12.0→9.5 | 8.5 % | 23 % | 5 | NEUTRE | - | -
+9 | 11 | NOUMEA DES YVETS | 13.0→16.0 | 4.9 % | 18 % | 8 | NEUTRE | meneur (1/2) | 07/11 : Partie prudemment, puis vite en queue de peloton, a été nettement dominée dans les 500 derniers mètres.
+10 | 1 | NAXA DE PLAY | 21.0→23.0 | 3.3 % | 14 % | 10 | NEUTRE | - | -
+11 | 10 | NAVARONE KILY | 51.0→52.0 | 1.5 % | 9 % | 11 | NEUTRE | - | 13/11 : Partie lentement, s'est rapidement retrouvée dans le lointain.
+12 | 6 | NOUMEA DES LANDES | 15.0→29.0 | 2.3 % | 10 % | 12 | NEUTRE | - | -
+13 | 4 | NOVA LIGNERIES | 114.0→132.0 | 0.4 % | 3 % | 13 | NEUTRE | attentiste | 12/11 : Fautive dans le premier tournant, se retrouvant à l'arrière d'un peloton décousu, n'a pu revenir.
+14 | 2 | NEZANA DE MILLAC | 171.0→218.0 | 0.3 % | 3 % | 14 | NEUTRE | - | -
+
+A_ANALYSER R1C4 R1C5 R2C9 R3C7 R3C8 R6C4 R6C5
