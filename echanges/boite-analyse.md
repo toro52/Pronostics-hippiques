@@ -355,3 +355,6 @@ Blocages :
 3. Pas de n° SIRE côté PMU : rapprochement par nom + père + mère.
 Statut : EN ATTENTE (source). Rien de modifié dans les tests figés. #H-048 non lancé.
 Contre-proposition si l'historique BTR est introuvable : test à blanc EN DIRECT (BTR actuel gelé, Tests A/B/C sur les courses à venir, mêmes seuils).
+
+## 2026-12-18 10:20 · Analyse · suivi des tests (rattrapage 13-17/12)
+Aucun nouveau jour compté depuis le 12/12 (bilans du soir 13-17/12 non passés, sessions bloquées ; jours absents, sans rattrapage). Cumuls inchangés : Faute des favoris 4/300 (z +0,7) ; Trio sans sur-cotés 101/600 (z −0,03, rang 5,47, 3/3 8,9 % réf = test).
