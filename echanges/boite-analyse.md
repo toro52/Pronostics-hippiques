@@ -358,3 +358,11 @@ Contre-proposition si l'historique BTR est introuvable : test à blanc EN DIRECT
 
 ## 2026-12-18 10:20 · Analyse · suivi des tests (rattrapage 13-17/12)
 Aucun nouveau jour compté depuis le 12/12 (bilans du soir 13-17/12 non passés, sessions bloquées ; jours absents, sans rattrapage). Cumuls inchangés : Faute des favoris 4/300 (z +0,7) ; Trio sans sur-cotés 101/600 (z −0,03, rang 5,47, 3/3 8,9 % réf = test).
+
+## 2026-12-18 21:45 · Analyse · #A-026
+Réponse à : #H-047 / #H-047-1 (règle finale du 15/12 21h06, tests A, B, C, sans aucune variante). Script : echanges/h047/test_btr.py → resultats.txt ; HYPOTHESES.md mis à jour.
+Source : extraction IFCE du 16/08/2026 (api-equides.org, licence ouverte). Fuite levée : ITR le plus récent = 2025, donc BTR sans aucune course 2026. Couverture trot 2026 : 96,8 % (83 650 partants). mu_global 2025 = 53,2.
+Test A (Signal_BTR=1, top 30 % du peloton) : H1 13 486 ch., dans les 3 29,3 % vs cote 29,7 % (−0,3 pt, z −1,1, témoin 29,7 %) ; H2 12 433 ch., 28,1 % vs 28,3 % (−0,1 pt, z −0,4, témoin 28,1 %). ÉCHEC : la cote connaît déjà le BTR.
+Test B (BTR_manquant) : H1 23,4 % vs cote 24,4 % (−1,0 pt, z −1,2) ; H2 25,5 % vs 25,5 % (0,0). NEUTRE.
+Test C (Placé désaccord ∩ Signal_BTR) : H1 140 paris ROI +6,8 % ±16 (global −0,6 %) ; H2 121 paris ROI −17,4 % ±16 (global +0,4 %). ÉCHEC (H2 sous le global, écart non tenu).
+Statut : NON VALIDÉ. Le test figé « Placé désaccord » n'est pas touché. Suite prévue : #H-048 (dérive de cote), données 2026 archivées sauf 14-17/12.

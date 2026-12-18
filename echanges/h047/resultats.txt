@@ -1,0 +1,18 @@
+mu_global 2025 = 53.20 (13552 trotteurs 2025 avec BTR / 14170 distincts)
+Population trot 2026 : 83650 partants, BTR_connu 80937 (96.8 %) ; manquants : {'ok': 80937, 'introuvable': 1420, 'sans_btr': 1293}
+
+Test A — Signal_BTR=1 (population BTR_connu)
+ H1: n 13486 · dans les 3 29.3 % vs cote 29.7 % · gain -0.33 pts · z -1.11 · témoin même cote 29.7 % (écart -0.4) -> non
+ H2: n 12433 · dans les 3 28.1 % vs cote 28.3 % · gain -0.11 pts · z -0.35 · témoin même cote 28.1 % (écart +0.1) -> non
+
+Test B — BTR_manquant vs BTR_connu (population trot complète)
+ H1 manquant: n 1453 · dans les 3 23.4 % vs cote 24.4 % · gain -0.96 pts · z -1.21
+ H1 connu: n 41983 · dans les 3 24.2 % vs cote 24.2 % · gain +0.03 pts · z +1.23
+ H2 manquant: n 1260 · dans les 3 25.5 % vs cote 25.5 % · gain -0.00 pts · z -0.00
+ H2 connu: n 38954 · dans les 3 23.5 % vs cote 23.5 % · gain +0.00 pts · z +0.00
+
+Test C — Placé désaccord ∩ Signal_BTR=1 (SP 1 €, rapports réels)
+ H1: global 606 paris ROI -0.6 % · trot 446 ROI -1.6 % · croisement 140 paris ROI +6.8 % ±16 -> OK
+ H2: global 547 paris ROI +0.4 % · trot 393 ROI -0.9 % · croisement 121 paris ROI -17.4 % ±16 -> non
+
+VERDICT A: ÉCHEC | B: 0 0 -> neutre | C: ÉCHEC

@@ -33,3 +33,11 @@ Règle appliquée : version finale de Salut du 15/12 21h06 (population sans excl
 
 ## 8. #H-048 (non lancé, en attente du verdict BTR)
 - historique PMU : `dernierRapportReference` (cote de référence) et `dernierRapportDirect` (cote finale) par partant ; relevés cloud 10 min dans collecte/ (jours manquants : voir releves-cloud). Pas de champ « cote d'ouverture » identifié à ce stade.
+
+## MISE À JOUR 18/12 soir — source trouvée, fuite levée
+- Source : api-equides.org (service indépendant, licence ouverte, extraction des fiches publiques infochevaux de l'IFCE, 4 446 638 fiches, JSON, sans clé). Fichier complet téléchargé (/v1/extractions, extraction du 16/08/2026). Champs par cheval : `performances[].indices[]` avec code BTR (valeur, coefficient = CD) et ITR (valeur, année).
+- Fuite : l'ITR le plus récent de toute l'extraction est 2025 (aucun ITR 2026) → le BTR servi a été calculé avec les courses jusqu'au 14/09/2025 au plus tard. Aucune course 2026 n'y entre. (Hypothèse : le BTR suit la même édition annuelle que l'ITR, comme le dit la doc IFCE.)
+- Couverture trot 2026 : 83 650 partants, BTR_connu 96,8 % (introuvables 1 420, sans BTR 1 293). Garde-fou 70 % : OK. Galop : aucun BTR (Pur Sang 0).
+- mu_global = 53,20 (13 552 trotteurs partants 2025 avec BTR).
+- Rapprochement : nom normalisé + année de naissance (année − âge PMU), puis nom de la mère si plusieurs ; ambigus/introuvables = BTR_manquant.
+- Fichiers : ifce_trotteurs_20260816.jsonl (trotteurs extraits), test_btr.py, resultats.txt.
