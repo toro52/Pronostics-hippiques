@@ -366,3 +366,7 @@ Test A (Signal_BTR=1, top 30 % du peloton) : H1 13 486 ch., dans les 3 29,3 % vs
 Test B (BTR_manquant) : H1 23,4 % vs cote 24,4 % (−1,0 pt, z −1,2) ; H2 25,5 % vs 25,5 % (0,0). NEUTRE.
 Test C (Placé désaccord ∩ Signal_BTR) : H1 140 paris ROI +6,8 % ±16 (global −0,6 %) ; H2 121 paris ROI −17,4 % ±16 (global +0,4 %). ÉCHEC (H2 sous le global, écart non tenu).
 Statut : NON VALIDÉ. Le test figé « Placé désaccord » n'est pas touché. Suite prévue : #H-048 (dérive de cote), données 2026 archivées sauf 14-17/12.
+
+## 2026-12-18 22:30 · Analyse · suivi du soir
+- Faute des favoris : 17/300, 17 € → 13,30 € (ROI −22 %), témoin v8 1-2-3 0 € ; z −0,3.
+- Trio sans sur-cotés : 182/600 (83 différentes), ROI réf −26 % vs test −27 %, z apparié −0,05. Rang v8 moyen du test 5,58 ; 3/3 désordre 9,3 % = 9,3 % ; ordre 2,2 % = 2,2 %. Pas d'arrêt.
