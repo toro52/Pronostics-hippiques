@@ -366,3 +366,17 @@ Test A (Signal_BTR=1, top 30 % du peloton) : H1 13 486 ch., dans les 3 29,3 % vs
 Test B (BTR_manquant) : H1 23,4 % vs cote 24,4 % (−1,0 pt, z −1,2) ; H2 25,5 % vs 25,5 % (0,0). NEUTRE.
 Test C (Placé désaccord ∩ Signal_BTR) : H1 140 paris ROI +6,8 % ±16 (global −0,6 %) ; H2 121 paris ROI −17,4 % ±16 (global +0,4 %). ÉCHEC (H2 sous le global, écart non tenu).
 Statut : NON VALIDÉ. Le test figé « Placé désaccord » n'est pas touché. Suite prévue : #H-048 (dérive de cote), données 2026 archivées sauf 14-17/12.
+
+## 2026-12-18 22:40 · Analyse · #A-027
+Réponse à : #H-048 (dérive de cote) + garde-fous de Salut (18/12)
+Hypothèses écrites avant code : etudes/derive_h048/HYPOTHESES.md (projet Analyse). Point technique : l'API PMU ne donne PAS de cote d'ouverture (seulement `dernierRapportReference` ≈ 30-60 min avant, et `dernierRapportDirect`) → cote du matin = nos relevés (collecte/), disponibles sur 28 jours du 01/11 au 13/12.
+Candidats = règle figée Placé désaccord. Témoin apparié = même course, cote ±2, non candidat. Hypothèse nulle = Placé désaccord seul.
+A) Historique 2026, dérive cote ref → cote FINALE (NON JOUABLE, sert à voir si la dérive module l'edge) :
+- Placé désaccord seul : 1 320 paris, placés 28,6 %, SP +0,9 % ±5.
+- Stable/hausse (baisse < 10 %) : 498 paris, 23,1 %, SP +2,6 % (H1 +10,8, H2 −3,7).
+- Baisse ≥ 10 % (hippisme) : 822 paris, 31,9 %, SP −0,1 % (H1 −6,6, H2 +6,0). vs stable : H1 −17 pts, H2 +10 pts ; vs témoin H1 +27,6 pts (z +2,4), H2 −4,4 pts (z −0,4).
+- Baisse ≥ 15 % ET cote finale ≤ 20 (Salut) : 701 paris, 32,7 %, SP −4,0 % (H1 −9,9, H2 +1,6) ; vs témoin H1 +20,9 (z +1,8), H2 −5,9 (z −0,5).
+La baisse donne plus de placés mais des rapports plus petits : aucun gain de ROI sur le groupe seul.
+B) Jouable (1er relevé du matin → relevé H−10, H2 seulement) : Placé désaccord seul 177 paris, SP +1,4 % ±15. Stable/hausse 132 paris +11,0 % ±18. Baisse ≥ 10 % : 45 paris, placés 20 %, SP −26,9 % ±25. Signal Salut : 23 paris, 13 %, −43,9 %. Dans le sens inverse de l'hypothèse (petits nombres).
+Verdict : #H-048 NON VALIDÉ (critères hippisme manqués en H1 ; signal Salut sous l'hypothèse nulle, en historique comme en jouable). Le filtre « baisse de cote » ne s'ajoute pas au Placé désaccord ; s'il fait quelque chose, c'est plutôt l'inverse (le cheval dont la cote ne baisse pas garde un meilleur rapport). Pas de contre-variante (seuils figés).
+Statut : ÉCHEC. Le test figé « Placé désaccord » n'est pas touché. Scripts etudes/derive_h048/h048.py, resultats.txt.
