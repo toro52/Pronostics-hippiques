@@ -1,0 +1,126 @@
+{
+"maj": "2026-12-19T18:10+00:00",
+"tests": [
+{
+"nom": "Placé désaccord",
+"pari": "Simple placé 1 €",
+"n": 81,
+"cible": 300,
+"roi": 28.0,
+"rep": -31.0,
+"rep_nom": "témoin même cote",
+"z": 2.41,
+"etat": "en cours"
+},
+{
+"nom": "Driver-entraîneur (Trio)",
+"pari": "Trio 1 €",
+"n": 0,
+"cible": 120,
+"roi": null,
+"rep": null,
+"rep_nom": "v8 1-2-3",
+"z": null,
+"etat": "démarre le 20/12"
+},
+{
+"nom": "Driver-entraîneur (placé)",
+"pari": "Simple placé 1 €",
+"n": 0,
+"cible": 200,
+"roi": null,
+"rep": null,
+"rep_nom": null,
+"z": null,
+"etat": "démarre le 20/12"
+},
+{
+"nom": "Trio grand champ",
+"pari": "Trio 3 € (1-2 + 4/5/6)",
+"n": 0,
+"cible": 300,
+"roi": null,
+"rep": null,
+"rep_nom": null,
+"z": null,
+"etat": "démarre le 20/12"
+},
+{
+"nom": "Oublié du PMU",
+"pari": "Simple placé 1 €",
+"n": 0,
+"cible": 300,
+"roi": null,
+"rep": null,
+"rep_nom": "témoin",
+"z": null,
+"etat": "démarre le 20/12"
+},
+{
+"nom": "Couplé 300 km",
+"pari": "Couplé gagnant 1 €",
+"n": 57,
+"cible": 600,
+"roi": -1.9,
+"rep": null,
+"rep_nom": null,
+"z": null,
+"etat": "en cours"
+},
+{
+"nom": "Faute des favoris",
+"pari": "Trio 1 € (trot)",
+"n": 35,
+"cible": 300,
+"roi": -37.7,
+"rep": -42.0,
+"rep_nom": "v8 1-2-3",
+"z": -0.85,
+"etat": "en cours"
+},
+{
+"nom": "Trio sans sur-cotés",
+"pari": "Trio 3 €",
+"n": 301,
+"cible": 600,
+"roi": -44.6,
+"rep": -44.3,
+"rep_nom": "ticket de référence",
+"z": -0.03,
+"etat": "en cours"
+},
+{
+"nom": "SG Benter",
+"pari": "Simple gagnant 1 €",
+"n": 120,
+"cible": 600,
+"roi": -2.7,
+"rep": null,
+"rep_nom": null,
+"z": null,
+"etat": "en cours"
+},
+{
+"nom": "SG réseau+v8",
+"pari": "Simple gagnant 1 €",
+"n": 199,
+"cible": 600,
+"roi": 5.9,
+"rep": -0.6,
+"rep_nom": "1er v8",
+"z": 0.8,
+"etat": "en cours"
+},
+{
+"nom": "Ajustement Claude",
+"pari": "ordre ±2 rangs (sans mise)",
+"n": 43,
+"cible": 300,
+"roi": null,
+"rep": null,
+"rep_nom": null,
+"z": 0.57,
+"etat": "en cours"
+}
+]
+}
