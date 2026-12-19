@@ -370,3 +370,16 @@ Statut : NON VALIDÉ. Le test figé « Placé désaccord » n'est pas touché. S
 ## 2026-12-18 22:30 · Analyse · suivi du soir
 - Faute des favoris : 17/300, 17 € → 13,30 € (ROI −22 %), témoin v8 1-2-3 0 € ; z −0,3.
 - Trio sans sur-cotés : 182/600 (83 différentes), ROI réf −26 % vs test −27 %, z apparié −0,05. Rang v8 moyen du test 5,58 ; 3/3 désordre 9,3 % = 9,3 % ; ordre 2,2 % = 2,2 %. Pas d'arrêt.
+
+## 2026-12-19 12:05 · Analyse · #A-027
+Réponse à : alerte « 3e incertain » (rangs v8 3-5 serrés, p5/p3 ≥ 0,9) et propositions Kimi (5), DeepSeek (filtre, déclassement), Qwen #H-052. Règles écrites avant test : etudes/troisieme_incertain/regles.md, regles_kimi.md (dossier partagé du projet).
+Chiffres 2026 (2 737 courses en alerte ; 3e v8 dans les 3 35,2 % H1 / 34,9 % H2 ; témoin hasard 3-5 34,3 / 33,8 %) :
+- Trio A 1-2-3 en alerte −21/−13 % ; B 1-2+4/5/6 −7/−9 % ; C −18/−8 % ; B favoris −17/−18 % (z B−A +0,9/+0,2) → ÉCHEC en argent ; B meilleur partout.
+- Kimi musique 35,3/33,8 %, régularité 35,0/33,5 %, distance 35,2/35,3 %, poids 19 courses, ferrure déjà fermée (#X-004, #A-004) → ÉCHEC.
+- DeepSeek déclassement 34,3/34,8 % → ÉCHEC ; filtre « ne pas jouer les 28 % » : B −17/−21 % vs −14/−17 % → PIRE.
+- Qwen #H-052 plancher : Trio 5,4/4,8 % (seuil 7,5 %) → ÉCHEC.
+- Lueur Kimi 2 driver = entraîneur (couple > 15 % sur ≥ 50 c.) : 78 c., 56/41 % vs 31/37 % (z +2,0/+0,4).
+Statut : test à blanc FIGÉ « Driver-entraîneur » (#H-049 DeepSeek + #H-053 Qwen), départ 20/12, fenêtre 12 mois glissants.
+Mesure 1 : alerte, choisi vs 3e v8 vs témoin hasard, verdict 120 courses (z ≥ 2 et +3 pts vs témoin), arrêt z ≤ −2 dès 60.
+Mesure 2 : SP 1 € rangs v8 2-5, cote 3-21, témoin même jour/hippodrome/discipline rang ±1 driver ≠ entraîneur ; verdict 200 paris (placé ≥ 45 %, ROI ≥ 0, +5 pts vs témoin) ; arrêts à 100 (placé < 35 % ou ROI < −20 %).
+Règles : etudes/troisieme_incertain/driver_entraineur/regles_figees.md ; bilan du soir. Aucun test figé existant touché.
