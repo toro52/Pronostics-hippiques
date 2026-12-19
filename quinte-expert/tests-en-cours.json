@@ -1,15 +1,15 @@
 {
-"maj": "2026-12-19T18:10+00:00",
+"maj": "2026-12-19T22:06+00:00",
 "tests": [
 {
 "nom": "Placé désaccord",
 "pari": "Simple placé 1 €",
-"n": 81,
+"n": 89,
 "cible": 300,
-"roi": 28.0,
-"rep": -31.0,
+"roi": 35.5,
+"rep": -27.3,
 "rep_nom": "témoin même cote",
-"z": 2.41,
+"z": 2.67,
 "etat": "en cours"
 },
 {
@@ -59,9 +59,9 @@
 {
 "nom": "Couplé 300 km",
 "pari": "Couplé gagnant 1 €",
-"n": 57,
+"n": 67,
 "cible": 600,
-"roi": -1.9,
+"roi": -2.1,
 "rep": null,
 "rep_nom": null,
 "z": null,
@@ -70,31 +70,31 @@
 {
 "nom": "Faute des favoris",
 "pari": "Trio 1 € (trot)",
-"n": 35,
+"n": 41,
 "cible": 300,
-"roi": -37.7,
-"rep": -42.0,
+"roi": -46.8,
+"rep": -50.5,
 "rep_nom": "v8 1-2-3",
-"z": -0.85,
+"z": -1.23,
 "etat": "en cours"
 },
 {
 "nom": "Trio sans sur-cotés",
 "pari": "Trio 3 €",
-"n": 301,
+"n": 339,
 "cible": 600,
-"roi": -44.6,
-"rep": -44.3,
+"roi": -41.1,
+"rep": -44.0,
 "rep_nom": "ticket de référence",
-"z": -0.03,
+"z": 0.39,
 "etat": "en cours"
 },
 {
 "nom": "SG Benter",
 "pari": "Simple gagnant 1 €",
-"n": 120,
+"n": 132,
 "cible": 600,
-"roi": -2.7,
+"roi": -3.4,
 "rep": null,
 "rep_nom": null,
 "z": null,
@@ -103,10 +103,10 @@
 {
 "nom": "SG réseau+v8",
 "pari": "Simple gagnant 1 €",
-"n": 199,
+"n": 201,
 "cible": 600,
-"roi": 5.9,
-"rep": -0.6,
+"roi": 7.3,
+"rep": 0.8,
 "rep_nom": "1er v8",
 "z": 0.8,
 "etat": "en cours"
@@ -114,12 +114,12 @@
 {
 "nom": "Ajustement Claude",
 "pari": "ordre ±2 rangs (sans mise)",
-"n": 43,
+"n": 44,
 "cible": 300,
 "roi": null,
 "rep": null,
 "rep_nom": null,
-"z": 0.57,
+"z": 0.27,
 "etat": "en cours"
 }
 ]
