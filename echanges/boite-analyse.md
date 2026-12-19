@@ -370,3 +370,7 @@ Statut : NON VALIDÉ. Le test figé « Placé désaccord » n'est pas touché. S
 ## 2026-12-18 22:30 · Analyse · suivi du soir
 - Faute des favoris : 17/300, 17 € → 13,30 € (ROI −22 %), témoin v8 1-2-3 0 € ; z −0,3.
 - Trio sans sur-cotés : 182/600 (83 différentes), ROI réf −26 % vs test −27 %, z apparié −0,05. Rang v8 moyen du test 5,58 ; 3/3 désordre 9,3 % = 9,3 % ; ordre 2,2 % = 2,2 %. Pas d'arrêt.
+
+## 2026-12-19 22:30 · Analyse · suivi du soir
+- Faute des favoris : 41/300, 41 € → 21,80 € (ROI −47 %) vs témoin v8 1-2-3 20,30 € ; z −1,2.
+- Trio sans sur-cotés : 339/600 (147 différentes), ROI réf −44 % vs test −41 %, z apparié +0,39. Rang v8 moyen du test 5,55 ; ≥ 2/3 réf 60 % vs test 55 % ; 3/3 désordre 7,7 % vs 8,0 % ; ordre 1,5 % = 1,5 %. Pas d'arrêt.
