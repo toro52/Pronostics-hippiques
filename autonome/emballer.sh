@@ -1,7 +1,7 @@
 #!/bin/bash
 # Compresse les données de /mnt/project-files vers le dossier de la branche « donnees » ($1).
 # Ne réécrit un fichier que si son contenu a changé (le commit reste petit).
-# Usage : bash autonome/emballer.sh <dossier donnees> <quoi...>   quoi = historique historique_hf equidia temps cloud:AAAAMMJJ sorties:AAAAMMJJ
+# Usage : bash autonome/emballer.sh <dossier donnees> <quoi...>   quoi = historique historique_hf equidia temps cloud:AAAAMMJJ sorties:AAAAMMJJ pmugel:AAAAMMJJ
 #         mois limités avec MOIS="202612 202611" (défaut : tous)
 set -e; D=$(cd "$1" && pwd); shift; P=/mnt/project-files
 mois_de() { if [ -n "$MOIS" ]; then echo $MOIS; else ls "$1" | grep -oE '^2[0-9]{5}' | sort -u; fi; }
@@ -21,5 +21,7 @@ for q in "$@"; do case $q in
   temps) for m in $(mois_de $P/collecte/temps); do tar_si_change $P/collecte/temps $m "$D/collecte/temps/$m.tar.xz"; done ;;
   cloud:*) j=${q#cloud:}; [ -f $P/collecte/cloud/$j.json ] && xz_si_change $P/collecte/cloud/$j.json "$D/collecte/cloud/$j.json.xz" ;;
   sorties:*) j=${q#sorties:}; mkdir -p "$D/sorties/ia_v7"; for f in $P/etudes/ia_v7/direct/*_$j.json; do [ -f "$f" ] && cp "$f" "$D/sorties/ia_v7/"; done ;;
+  # 22/12 : gel du matin des pronos PMU (test « Oublié du PMU »), fait par le secours quand Claude est absent
+  pmugel:*) j=${q#pmugel:}; mkdir -p "$D/sorties/pmu_gels"; [ -f $P/etudes/pronos_pmu/direct/gels/$j.json ] && cp $P/etudes/pronos_pmu/direct/gels/$j.json "$D/sorties/pmu_gels/" ;;
 esac; done
 echo EMBALLE_OK
