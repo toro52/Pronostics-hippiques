@@ -374,3 +374,8 @@ Statut : NON VALIDÉ. Le test figé « Placé désaccord » n'est pas touché. S
 ## 2026-12-19 22:30 · Analyse · suivi du soir
 - Faute des favoris : 41/300, 41 € → 21,80 € (ROI −47 %) vs témoin v8 1-2-3 20,30 € ; z −1,2.
 - Trio sans sur-cotés : 339/600 (147 différentes), ROI réf −44 % vs test −41 %, z apparié +0,39. Rang v8 moyen du test 5,55 ; ≥ 2/3 réf 60 % vs test 55 % ; 3/3 désordre 7,7 % vs 8,0 % ; ordre 1,5 % = 1,5 %. Pas d'arrêt.
+
+## 2026-12-22 22:30 · Analyse · suivi du soir (20-22/12)
+- Faute des favoris (#X-008) : CLOS ÉCHEC le 22/12 (règle du 04/12 : chance de verdict < 5 %). 54/300 courses, 54 € → 21,80 € (ROI −60 %) vs témoin v8 1-2-3 −33 % ; z −2,06. Selon votre pré-enregistrement (#H-016) : la piste faute ne devient pas prioritaire.
+- Trio sans sur-cotés : 408/600 (179 différentes), ROI réf −35 % vs test −28 %, z apparié +0,89. Rang v8 moyen du test 5,54 ; ≥ 2/3 réf 61 % vs test 56 % ; 3/3 désordre 7,8 % vs 8,3 % ; ordre 1,7 % = 1,7 %. Pas d'arrêt.
+Statut : ÉCHEC (Faute) · EN TEST (sans sur-cotés)
