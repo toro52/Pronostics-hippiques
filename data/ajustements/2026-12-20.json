@@ -1,0 +1,513 @@
+{
+ "R4C4": {
+  "gel": "2026-12-20T12:54",
+  "quinte": false,
+  "formule": [
+   10,
+   13,
+   8,
+   4,
+   9,
+   7,
+   14,
+   1,
+   11,
+   3,
+   5,
+   12,
+   2
+  ],
+  "ordre": [
+   10,
+   13,
+   8,
+   4,
+   7,
+   9,
+   14,
+   1,
+   11,
+   3,
+   5,
+   12,
+   2
+  ],
+  "raisons": {
+   "7": "rang sans cotes 5, devant Mutine de l'Iton dont la cote monte 12→16"
+  },
+  "avis": "Magia la Trigale passe devant Mutine de l'Iton."
+ },
+ "R4C5": {
+  "gel": "2026-12-20T12:54",
+  "quinte": false,
+  "formule": [
+   6,
+   14,
+   7,
+   10,
+   5,
+   11,
+   13,
+   4,
+   2,
+   8,
+   15,
+   3,
+   1,
+   9,
+   12
+  ],
+  "ordre": [
+   6,
+   7,
+   14,
+   5,
+   13,
+   10,
+   11,
+   4,
+   2,
+   8,
+   15,
+   3,
+   1,
+   9,
+   12
+  ],
+  "raisons": {
+   "7": "avis POSITIF, cote en baisse 7.4→6.4, rang sans cotes 2",
+   "5": "cote en baisse 9.7→8.6, rang sans cotes 3",
+   "13": "cote en baisse 13→11, rang sans cotes 6",
+   "10": "cote en hausse 10→14, rang sans cotes 8"
+  },
+  "avis": "Jedeo des Vaux passe 2e ; Jaguar de Villetot recule de 2 rangs."
+ },
+ "R4C6": {
+  "gel": "2026-12-20T13:54",
+  "quinte": false,
+  "formule": [
+   17,
+   4,
+   9,
+   15,
+   11,
+   2,
+   14,
+   7,
+   12,
+   13,
+   6,
+   5,
+   10,
+   16,
+   8,
+   3,
+   1
+  ],
+  "ordre": [
+   4,
+   17,
+   9,
+   15,
+   14,
+   11,
+   2,
+   7,
+   12,
+   13,
+   6,
+   5,
+   10,
+   16,
+   8,
+   3,
+   1
+  ],
+  "raisons": {
+   "4": "cote en forte baisse 8.2→5.2, meilleure chance de gagner",
+   "14": "cote en baisse 11→9.4, rang sans cotes 5"
+  },
+  "avis": "Kansas Djob passe 1er ; Kopa Vrie monte au 5e rang."
+ },
+ "R4C7": {
+  "gel": "2026-12-20T13:54",
+  "quinte": false,
+  "formule": [
+   9,
+   4,
+   11,
+   12,
+   13,
+   14,
+   10,
+   7,
+   8,
+   1,
+   2,
+   5,
+   6,
+   3
+  ],
+  "ordre": [
+   11,
+   9,
+   4,
+   13,
+   12,
+   14,
+   10,
+   7,
+   8,
+   1,
+   2,
+   5,
+   6,
+   3
+  ],
+  "raisons": {
+   "11": "avis POSITIF, cote en baisse 4.4→3.4, rang sans cotes 1",
+   "13": "avis POSITIF, rang sans cotes 4"
+  },
+  "avis": "Melissa Match passe 1re ; Magistralo Bello devant Maya Pont Vautier."
+ },
+ "R1C5": {
+  "gel": "2026-12-20T14:50",
+  "quinte": false,
+  "formule": [
+   10,
+   11,
+   12,
+   5,
+   9,
+   6,
+   4,
+   7,
+   8,
+   1,
+   3,
+   2
+  ],
+  "ordre": [
+   10,
+   11,
+   5,
+   12,
+   9,
+   6,
+   4,
+   7,
+   8,
+   1,
+   3,
+   2
+  ],
+  "raisons": {
+   "5": "avis POSITIF, cote en baisse 7.5→6.5, meilleure chance de gagner que le n°12, rang sans cotes 3"
+  },
+  "avis": "Mellow Speed passe 3e."
+ },
+ "R4C8": {
+  "gel": "2026-12-20T14:50",
+  "quinte": false,
+  "formule": [
+   6,
+   9,
+   3,
+   8,
+   17,
+   2,
+   10,
+   5,
+   15,
+   1,
+   11,
+   16,
+   18,
+   13,
+   4,
+   7,
+   12,
+   14
+  ],
+  "ordre": [
+   6,
+   9,
+   3,
+   17,
+   8,
+   2,
+   10,
+   5,
+   15,
+   1,
+   11,
+   16,
+   18,
+   13,
+   4,
+   7,
+   12,
+   14
+  ],
+  "raisons": {
+   "17": "cote en forte baisse 17→10, rang sans cotes 4"
+  },
+  "avis": "Jewel Touch passe devant Juana de Sey, dont la cote monte."
+ },
+ "R1C6": {
+  "gel": "2026-12-20T15:53",
+  "quinte": false,
+  "formule": [
+   14,
+   18,
+   17,
+   8,
+   10,
+   1,
+   13,
+   11,
+   15,
+   12,
+   16,
+   7,
+   6,
+   9,
+   3,
+   4,
+   5,
+   2
+  ],
+  "ordre": [
+   14,
+   8,
+   18,
+   17,
+   1,
+   10,
+   13,
+   11,
+   15,
+   12,
+   16,
+   7,
+   6,
+   9,
+   3,
+   4,
+   5,
+   2
+  ],
+  "raisons": {
+   "8": "avis POSITIF, cote en forte baisse 10→6.9, 2e chance de gagner",
+   "1": "cote en baisse 12→11, rang sans cotes 3"
+  },
+  "avis": "Monsieur Chocolat passe 2e ; Florida Bi devant Loco Fligny."
+ },
+ "R5C1": {
+  "gel": "2026-12-20T15:53",
+  "quinte": false,
+  "formule": [
+   9,
+   7,
+   14,
+   13,
+   2,
+   4,
+   11,
+   3,
+   8,
+   1,
+   5,
+   12,
+   10,
+   6
+  ],
+  "ordre": [
+   7,
+   9,
+   14,
+   13,
+   2,
+   4,
+   11,
+   3,
+   8,
+   1,
+   5,
+   12,
+   10,
+   6
+  ],
+  "raisons": {
+   "7": "cote en forte baisse 10→5.7, meilleure chance de gagner"
+  },
+  "avis": "Ektoria passe 1re."
+ },
+ "R5C2": {
+  "gel": "2026-12-20T15:53",
+  "quinte": false,
+  "formule": [
+   5,
+   6,
+   1,
+   9,
+   14,
+   8,
+   4,
+   7,
+   2,
+   12,
+   13,
+   11,
+   10,
+   3
+  ],
+  "ordre": [
+   5,
+   6,
+   1,
+   8,
+   9,
+   14,
+   4,
+   7,
+   2,
+   12,
+   13,
+   11,
+   10,
+   3
+  ],
+  "raisons": {
+   "8": "cote en baisse 16→12, rang sans cotes 4"
+  },
+  "avis": "Charm Wrens monte au 4e rang, devant Sekku dont la cote monte."
+ },
+ "R1C8": {
+  "gel": "2026-12-20T16:54",
+  "quinte": false,
+  "formule": [
+   1,
+   6,
+   4,
+   3,
+   7,
+   5,
+   9,
+   13,
+   10,
+   8,
+   12,
+   2,
+   11
+  ],
+  "ordre": [
+   1,
+   6,
+   4,
+   7,
+   3,
+   5,
+   9,
+   13,
+   10,
+   8,
+   12,
+   2,
+   11
+  ],
+  "raisons": {
+   "7": "avis POSITIF, cote en baisse 8.5→7.3, rang sans cotes 4"
+  },
+  "avis": "Jilord Viva passe devant Rikita JP."
+ },
+ "R5C4": {
+  "gel": "2026-12-20T16:54",
+  "quinte": false,
+  "formule": [
+   4,
+   2,
+   1,
+   7,
+   3,
+   5,
+   9,
+   8,
+   6
+  ],
+  "ordre": [
+   4,
+   2,
+   1,
+   5,
+   7,
+   3,
+   9,
+   8,
+   6
+  ],
+  "raisons": {
+   "5": "cote en forte baisse 16→10, meilleure chance de gagner que le n°7, rang sans cotes 5"
+  },
+  "avis": "Pikes Peak monte au 4e rang."
+ },
+ "R5C5": {
+  "gel": "2026-12-20T17:54",
+  "quinte": false,
+  "formule": [
+   2,
+   3,
+   5,
+   1,
+   4,
+   8,
+   6,
+   7
+  ],
+  "ordre": [
+   2,
+   5,
+   3,
+   1,
+   4,
+   8,
+   6,
+   7
+  ],
+  "raisons": {
+   "5": "meilleure chance de gagner (18,2 % contre 15,1 %), rang sans cotes 2, devant Loulé dont la cote monte 3.6→4.9"
+  },
+  "avis": "Pardo Bay passe 2e."
+ },
+ "R5C6": {
+  "gel": "2026-12-20T17:54",
+  "quinte": false,
+  "formule": [
+   7,
+   5,
+   6,
+   1,
+   2,
+   3,
+   8,
+   4
+  ],
+  "ordre": [
+   5,
+   6,
+   7,
+   2,
+   1,
+   3,
+   8,
+   4
+  ],
+  "raisons": {
+   "5": "meilleure chance de gagner (17,9 %), rang sans cotes 1",
+   "6": "cote en forte baisse 9.9→5.9",
+   "2": "rang sans cotes 2, devant Agoureil dont la cote monte",
+   "7": "rang sans cotes 3 seulement, chance de gagner inférieure aux n°5 et n°6"
+  },
+  "avis": "Ready To Go passe 1er ; Lagoone Chope 2e."
+ }
+}

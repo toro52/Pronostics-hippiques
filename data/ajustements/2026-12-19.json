@@ -1,0 +1,894 @@
+{
+ "R2C6": {
+  "gel": "2026-12-19T13:00",
+  "quinte": false,
+  "formule": [
+   7,
+   9,
+   6,
+   8,
+   4,
+   3,
+   5,
+   2,
+   1
+  ],
+  "ordre": [
+   9,
+   7,
+   8,
+   4,
+   6,
+   3,
+   5,
+   2,
+   1
+  ],
+  "raisons": {
+   "9": "cote en baisse 4.1→3.3, rang sans cotes 1",
+   "8": "rang sans cotes 3",
+   "4": "cote en baisse 10→8.6",
+   "6": "avis NEGATIF, cote en forte hausse 4.1→7.0"
+  },
+  "avis": "Nous Quatre recule de 2 rangs (avis négatif)."
+ },
+ "R2C7": {
+  "gel": "2026-12-19T13:00",
+  "quinte": false,
+  "formule": [
+   11,
+   2,
+   6,
+   9,
+   10,
+   5,
+   7,
+   8,
+   1,
+   4,
+   3
+  ],
+  "ordre": [
+   11,
+   2,
+   9,
+   6,
+   10,
+   5,
+   7,
+   8,
+   1,
+   4,
+   3
+  ],
+  "raisons": {
+   "9": "avis POSITIF, cote en baisse 9.5→8.8, rang sans cotes 3"
+  },
+  "avis": "Mystic Bond devant King Size Renka, dont la cote monte."
+ },
+ "R3C5": {
+  "gel": "2026-12-19T13:00",
+  "quinte": false,
+  "formule": [
+   14,
+   12,
+   10,
+   1,
+   2,
+   7,
+   6,
+   5,
+   15,
+   11,
+   13,
+   4,
+   3,
+   9,
+   8
+  ],
+  "ordre": [
+   12,
+   14,
+   10,
+   1,
+   2,
+   7,
+   6,
+   5,
+   15,
+   11,
+   13,
+   4,
+   3,
+   9,
+   8
+  ],
+  "raisons": {
+   "12": "cote en baisse 4.1→3.6, rang sans cotes 1"
+  },
+  "avis": "Time Is Money passe 1er."
+ },
+ "R6C1": {
+  "gel": "2026-12-19T13:00",
+  "quinte": false,
+  "formule": [
+   11,
+   12,
+   9,
+   6,
+   10,
+   1,
+   2,
+   7,
+   5,
+   4
+  ],
+  "ordre": [
+   11,
+   12,
+   9,
+   6,
+   1,
+   10,
+   2,
+   7,
+   5,
+   4
+  ],
+  "raisons": {
+   "1": "cote en baisse 10→9.1, rang sans cotes 5"
+  },
+  "avis": "Nobel de Busset devant Narvick du Vivier."
+ },
+ "R1C1": {
+  "gel": "2026-12-19T13:01",
+  "quinte": false,
+  "formule": [
+   9,
+   14,
+   4,
+   15,
+   11,
+   13,
+   6,
+   3,
+   2,
+   10,
+   12,
+   5,
+   7,
+   8,
+   1
+  ],
+  "ordre": [
+   14,
+   9,
+   4,
+   15,
+   11,
+   13,
+   3,
+   2,
+   6,
+   10,
+   12,
+   5,
+   7,
+   8,
+   1
+  ],
+  "raisons": {
+   "14": "avis POSITIF, cote en baisse 4.4→4.0, meilleure chance de gagner",
+   "6": "rang sans cotes 12, cote en hausse 15→17",
+   "3": "cote en baisse 20→18, profite du recul du n°6",
+   "2": "avis POSITIF, profite du recul du n°6"
+  },
+  "avis": "Major du Belver passe 1er ; Mustang Haufor recule."
+ },
+ "R2C8": {
+  "gel": "2026-12-19T14:00",
+  "quinte": false,
+  "formule": [
+   4,
+   3,
+   10,
+   5,
+   2,
+   1,
+   7,
+   9,
+   6,
+   8
+  ],
+  "ordre": [
+   4,
+   5,
+   3,
+   10,
+   2,
+   1,
+   9,
+   6,
+   7,
+   8
+  ],
+  "raisons": {
+   "5": "cote en baisse 6.1→5.2, rang sans cotes 1",
+   "7": "cote en forte hausse 11→23, rang sans cotes 10",
+   "9": "cote en baisse 24→19",
+   "6": "profite du recul du n°7"
+  },
+  "avis": "Kel Prestance monte au 2e rang ; Hyak des Fontaines recule de 2 rangs."
+ },
+ "R3C6": {
+  "gel": "2026-12-19T14:00",
+  "quinte": false,
+  "formule": [
+   5,
+   8,
+   13,
+   1,
+   9,
+   6,
+   3,
+   10,
+   11,
+   4,
+   2,
+   12,
+   7
+  ],
+  "ordre": [
+   5,
+   8,
+   1,
+   13,
+   9,
+   6,
+   3,
+   11,
+   4,
+   10,
+   2,
+   12,
+   7
+  ],
+  "raisons": {
+   "1": "cote stable 13 et rang sans cotes 4, devant Mostra dont la cote monte 10→14",
+   "10": "cote en forte hausse 16→29, rang sans cotes 13",
+   "11": "profite du recul du n°10",
+   "4": "cote stable 25, rang sans cotes 8"
+  },
+  "avis": "Mozambique passe devant Mostra ; Matador des Obeaux recule de 2 rangs."
+ },
+ "R6C3": {
+  "gel": "2026-12-19T14:00",
+  "quinte": false,
+  "formule": [
+   11,
+   8,
+   5,
+   4,
+   6,
+   2,
+   3,
+   10,
+   7,
+   9,
+   12,
+   1
+  ],
+  "ordre": [
+   11,
+   8,
+   4,
+   5,
+   6,
+   2,
+   3,
+   10,
+   7,
+   9,
+   12,
+   1
+  ],
+  "raisons": {
+   "4": "meilleure chance de gagner (10.7 % contre 8.2 %), rang sans cotes 3"
+  },
+  "avis": "Mystream du Dome passe devant Magnum Royal."
+ },
+ "R3C8": {
+  "gel": "2026-12-19T14:56",
+  "quinte": false,
+  "formule": [
+   11,
+   2,
+   12,
+   5,
+   13,
+   7,
+   9,
+   1,
+   8,
+   6,
+   10,
+   4,
+   3
+  ],
+  "ordre": [
+   2,
+   11,
+   12,
+   5,
+   9,
+   13,
+   7,
+   1,
+   8,
+   6,
+   10,
+   4,
+   3
+  ],
+  "raisons": {
+   "2": "cote en forte baisse 4.6→2.9, rang sans cotes 1",
+   "9": "cote en baisse 18→14, rang sans cotes 5"
+  },
+  "avis": "Martagnan d'Athon passe 1er ; Mevoila à Vassy devant Mighty Raffles et Macaria, dont les cotes montent."
+ },
+ "R4C1": {
+  "gel": "2026-12-19T14:56",
+  "quinte": false,
+  "formule": [
+   14,
+   10,
+   12,
+   7,
+   2,
+   8,
+   1,
+   3,
+   5,
+   6,
+   16,
+   11,
+   15,
+   4,
+   13
+  ],
+  "ordre": [
+   14,
+   12,
+   10,
+   7,
+   2,
+   8,
+   1,
+   3,
+   5,
+   6,
+   16,
+   11,
+   15,
+   4,
+   13
+  ],
+  "raisons": {
+   "12": "meilleure chance de gagner (14 % contre 11,3 %), rang sans cotes 2, devant Parva Scurra dont la cote monte 6.5→7.8"
+  },
+  "avis": "Vino passe 2e."
+ },
+ "R6C4": {
+  "gel": "2026-12-19T14:56",
+  "quinte": false,
+  "formule": [
+   12,
+   10,
+   15,
+   8,
+   14,
+   11,
+   16,
+   7,
+   6,
+   9,
+   13,
+   5,
+   2,
+   4,
+   3,
+   1
+  ],
+  "ordre": [
+   12,
+   15,
+   8,
+   10,
+   14,
+   11,
+   16,
+   7,
+   6,
+   9,
+   13,
+   5,
+   2,
+   4,
+   3,
+   1
+  ],
+  "raisons": {
+   "10": "cote en hausse 7.0→8.6, rang sans cotes 6",
+   "15": "rang sans cotes 3",
+   "8": "avis POSITIF, cote en baisse 9.9→9.1"
+  },
+  "avis": "La Miss Royale recule de 2 rangs."
+ },
+ "R6C5": {
+  "gel": "2026-12-19T14:56",
+  "quinte": false,
+  "formule": [
+   3,
+   7,
+   11,
+   9,
+   10,
+   8,
+   6,
+   12,
+   5,
+   2,
+   1,
+   4
+  ],
+  "ordre": [
+   3,
+   7,
+   11,
+   9,
+   6,
+   10,
+   8,
+   12,
+   5,
+   2,
+   1,
+   4
+  ],
+  "raisons": {
+   "6": "avis POSITIF, cote en baisse 27→17, rang sans cotes 5"
+  },
+  "avis": "Nikita de Laurma monte au 5e rang."
+ },
+ "R1C6": {
+  "gel": "2026-12-19T16:00",
+  "quinte": false,
+  "formule": [
+   4,
+   3,
+   5,
+   8,
+   10,
+   7,
+   2,
+   6,
+   1,
+   9
+  ],
+  "ordre": [
+   4,
+   5,
+   3,
+   8,
+   10,
+   7,
+   2,
+   6,
+   1,
+   9
+  ],
+  "raisons": {
+   "5": "cote en baisse 5.2→4.3, rang sans cotes 2"
+  },
+  "avis": "Freedom passe 2e devant Readly Lavec, dont la cote monte."
+ },
+ "R4C2": {
+  "gel": "2026-12-19T16:00",
+  "quinte": false,
+  "formule": [
+   7,
+   14,
+   13,
+   6,
+   1,
+   8,
+   10,
+   2,
+   16,
+   12,
+   4,
+   11,
+   3,
+   9,
+   5
+  ],
+  "ordre": [
+   7,
+   13,
+   14,
+   6,
+   1,
+   8,
+   10,
+   2,
+   16,
+   12,
+   4,
+   11,
+   3,
+   9,
+   5
+  ],
+  "raisons": {
+   "13": "cote en baisse 6.6→6.2, rang sans cotes 2"
+  },
+  "avis": "Cascadeo passe 2e."
+ },
+ "R6C6": {
+  "gel": "2026-12-19T16:00",
+  "quinte": false,
+  "formule": [
+   9,
+   11,
+   6,
+   12,
+   7,
+   8,
+   4,
+   3,
+   10,
+   2,
+   1,
+   5
+  ],
+  "ordre": [
+   11,
+   9,
+   6,
+   7,
+   8,
+   12,
+   4,
+   3,
+   10,
+   2,
+   1,
+   5
+  ],
+  "raisons": {
+   "11": "cote en baisse 4.9→3.7, rang sans cotes 1",
+   "7": "cote en baisse 11→8.6, rang sans cotes 4",
+   "8": "rang sans cotes 3",
+   "12": "cote en forte hausse 4.7→9.4, rang sans cotes 6"
+  },
+  "avis": "Ma Cabale passe 1re ; Milady du Bouffey recule de 2 rangs."
+ },
+ "R6C7": {
+  "gel": "2026-12-19T16:00",
+  "quinte": false,
+  "formule": [
+   11,
+   7,
+   9,
+   6,
+   10,
+   3,
+   5,
+   2,
+   8,
+   12,
+   1,
+   4
+  ],
+  "ordre": [
+   7,
+   11,
+   9,
+   6,
+   10,
+   5,
+   2,
+   3,
+   8,
+   12,
+   1,
+   4
+  ],
+  "raisons": {
+   "7": "avis POSITIF, cote en baisse 5.5→4.0, rang sans cotes 1",
+   "3": "cote en forte hausse 34→57, rang sans cotes 10",
+   "5": "rang sans cotes 7",
+   "2": "rang sans cotes 6"
+  },
+  "avis": "Malicia Jiel passe 1re ; Moune Verderie recule de 2 rangs."
+ },
+ "R1C8": {
+  "gel": "2026-12-19T17:01",
+  "quinte": false,
+  "formule": [
+   5,
+   3,
+   2,
+   12,
+   7,
+   4,
+   1,
+   6,
+   8,
+   9,
+   13,
+   11,
+   10
+  ],
+  "ordre": [
+   3,
+   5,
+   2,
+   4,
+   12,
+   7,
+   1,
+   6,
+   8,
+   9,
+   13,
+   11,
+   10
+  ],
+  "raisons": {
+   "3": "avis POSITIF, cote en baisse 4.9→3.5, meilleure chance de gagner",
+   "4": "avis POSITIF, cote en baisse 17→15, rang sans cotes 4"
+  },
+  "avis": "Manhattan Emge passe 1er ; Magico de Lou monte au 4e rang."
+ },
+ "R4C3": {
+  "gel": "2026-12-19T17:01",
+  "quinte": false,
+  "formule": [
+   7,
+   4,
+   10,
+   15,
+   2,
+   1,
+   9,
+   3,
+   8,
+   11,
+   6,
+   13,
+   5,
+   12,
+   14
+  ],
+  "ordre": [
+   7,
+   4,
+   10,
+   1,
+   15,
+   2,
+   9,
+   3,
+   8,
+   11,
+   6,
+   13,
+   5,
+   12,
+   14
+  ],
+  "raisons": {
+   "1": "cote en baisse 8.6→7.3, meilleure chance de gagner du lot (11,2 %)"
+  },
+  "avis": "Divine Chrisnat monte au 4e rang."
+ },
+ "R4C4": {
+  "gel": "2026-12-19T17:01",
+  "quinte": false,
+  "formule": [
+   5,
+   9,
+   2,
+   6,
+   7,
+   1,
+   3,
+   10,
+   4
+  ],
+  "ordre": [
+   9,
+   5,
+   2,
+   6,
+   7,
+   1,
+   3,
+   10,
+   4
+  ],
+  "raisons": {
+   "9": "cote en forte baisse 5.4→3.3, rang sans cotes 1"
+  },
+  "avis": "Daynight passe 1er."
+ },
+ "R6C8": {
+  "gel": "2026-12-19T17:01",
+  "quinte": false,
+  "formule": [
+   2,
+   8,
+   3,
+   15,
+   6,
+   5,
+   13,
+   9,
+   4,
+   16,
+   7,
+   1,
+   11,
+   12,
+   10
+  ],
+  "ordre": [
+   8,
+   3,
+   2,
+   15,
+   6,
+   5,
+   13,
+   9,
+   4,
+   16,
+   7,
+   1,
+   11,
+   12,
+   10
+  ],
+  "raisons": {
+   "8": "cote en baisse 5.4→4.1, rang sans cotes 1",
+   "3": "cote en baisse 6.6→4.6, rang sans cotes 2",
+   "2": "cote en hausse 2.5→4.0, rang sans cotes 3"
+  },
+  "avis": "Jazz Opera et Klarissa passent devant Julie du Nord, dont la cote monte."
+ },
+ "R4C5": {
+  "gel": "2026-12-19T18:01",
+  "quinte": false,
+  "formule": [
+   5,
+   2,
+   6,
+   3,
+   4,
+   1,
+   7
+  ],
+  "ordre": [
+   5,
+   2,
+   3,
+   6,
+   4,
+   1,
+   7
+  ],
+  "raisons": {
+   "3": "cote en baisse 6.3→5.3, meilleure chance de gagner, rang sans cotes 3"
+  },
+  "avis": "Jemaa El Fna passe devant Breizh Story."
+ },
+ "R4C6": {
+  "gel": "2026-12-19T18:01",
+  "quinte": false,
+  "formule": [
+   2,
+   7,
+   4,
+   5,
+   1,
+   9,
+   10,
+   3,
+   8,
+   12,
+   11,
+   6
+  ],
+  "ordre": [
+   2,
+   7,
+   4,
+   5,
+   1,
+   9,
+   10,
+   12,
+   3,
+   8,
+   11,
+   6
+  ],
+  "raisons": {
+   "12": "cote en baisse 24→20, rang sans cotes 6"
+  },
+  "avis": "Honeybliss monte au 8e rang."
+ },
+ "R4C7": {
+  "gel": "2026-12-19T18:59",
+  "quinte": false,
+  "formule": [
+   1,
+   6,
+   4,
+   3,
+   8,
+   12,
+   11,
+   7,
+   2,
+   10,
+   5,
+   9
+  ],
+  "ordre": [
+   1,
+   4,
+   3,
+   6,
+   8,
+   12,
+   11,
+   7,
+   2,
+   10,
+   5,
+   9
+  ],
+  "raisons": {
+   "6": "cote en hausse 7.6→11, rang sans cotes 6",
+   "4": "rang sans cotes 2",
+   "3": "cote en baisse 18→14, rang sans cotes 4"
+  },
+  "avis": "Mystère du Repas recule de 2 rangs."
+ },
+ "R4C8": {
+  "gel": "2026-12-19T19:54",
+  "quinte": false,
+  "formule": [
+   6,
+   3,
+   5,
+   2,
+   1,
+   4
+  ],
+  "ordre": [
+   6,
+   3,
+   2,
+   5,
+   1,
+   4
+  ],
+  "raisons": {
+   "2": "cote en forte baisse 12→6.6, rang sans cotes 3"
+  },
+  "avis": "Mapaquita passe devant Exxpert, dont la cote monte."
+ }
+}
