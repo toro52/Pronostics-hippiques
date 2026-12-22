@@ -21,3 +21,4 @@ etudes/outsiders_v2/appli/ia_modele_final.txt
 etudes/reprise_2211/tickets_jour.py
 etudes/courses_sensibles/sens_jour.py
 etudes/refonte_0412/v80_jour.py
+etudes/pronos_pmu/direct/gel_pmu.py
