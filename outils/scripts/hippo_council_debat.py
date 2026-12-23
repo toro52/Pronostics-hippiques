@@ -66,6 +66,35 @@ def prompt_tour(h_id, question, context, tour, role, precedent):
     )
 
 
+ATTENTES_429 = (30,)  # les modèles :free sont souvent saturés ; un seul nouvel essai pour ménager le quota
+
+
+def appel_avec_reprise(cfg, role, system_prompt, user):
+    """Réessaie après une saturation (HTTP 429), puis passe au modèle "secours" du rôle s'il existe.
+    Toute autre erreur est rendue telle quelle."""
+    secours = cfg["roles"][role].get("secours")
+    for attente in ATTENTES_429 + (None,):
+        try:
+            return hc.extract_json(hc.call_role(cfg, role, system_prompt, user))
+        except Exception as e:
+            err = str(e)
+            if "HTTP 429" not in err:
+                return {"_error": err}
+            if attente is None:
+                break
+            print(f"    {role} saturé, nouvel essai dans {attente} s")
+            time.sleep(attente)
+    if not secours:
+        return {"_error": err}
+    print(f"    {role} toujours saturé → modèle de secours {secours}")
+    cfg2 = {**cfg, "roles": {**cfg["roles"], role: {**cfg["roles"][role], "model": secours}}}
+    try:
+        res = hc.extract_json(hc.call_role(cfg2, role, system_prompt, user))
+    except Exception as e:
+        return {"_error": str(e)}
+    return {"_modele_secours": secours, **res}
+
+
 def debat(cfg, question, h_id, tours=2, dry_run=False):
     roles_md = hc.parse_roles_md(cfg["paths"]["roles_md"])
     base = {"id": h_id, "phase": 1, "date": datetime.now().isoformat(), "question": question}
@@ -83,10 +112,7 @@ def debat(cfg, question, h_id, tours=2, dry_run=False):
                 res[role] = {"_dry_run": True, "role": role, "tour": tour}
                 continue
             user = prompt_tour(h_id, question, roles_md["context"], tour, role, precedent)
-            try:
-                res[role] = hc.extract_json(hc.call_role(cfg, role, roles_md[role], user))
-            except Exception as e:
-                res[role] = {"_error": str(e)}
+            res[role] = appel_avec_reprise(cfg, role, roles_md[role], user)
             time.sleep(cfg["limits"]["sleep_between_calls_s"])
         historique.append(res)
 
