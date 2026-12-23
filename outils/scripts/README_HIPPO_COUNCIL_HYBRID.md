@@ -57,3 +57,28 @@ refusée avec le statut `RE-SEUILLAGE_REFUSE`, sans aucun appel API.
 - Logs : `direct/hippo_council_logs/`
 - Rapports : `rapports/`
 - Boîte commune (phase 2 avec `--validate-boite`) : `echanges/boite-hippisme.md`
+
+## Mode débat (sans copier-coller)
+
+Les trois IA se répondent entre elles : au tour 1 chacune répond seule, puis à
+chaque tour suivant elle lit les réponses des deux autres et réagit.
+```bash
+python3 outils/scripts/hippo_council_debat.py --id H-047 \
+  --question "Tester le signal BTR IFCE sur trot 2026" --tours 2
+```
+Tout l'échange est dans `direct/hippo_council_logs/debat_H-047.md`. Le bundle
+(`bundle_H-047.md`) garde exactement le même format. Coût : 3 requêtes par tour
+(2 tours = 6 requêtes ; le quota gratuit OpenRouter est de 50 requêtes par jour).
+
+Qui joue quel rôle : la section `QWEN` de `hippo_council_roles.md` est le
+mathématicien, `KIMI` le philosophe, `RED TEAM` l'expert hippique et contradicteur.
+Le modèle appelé pour chacun se change dans `hippo_council_hybrid_config.json`
+(champ `model`), sans toucher au reste.
+
+Pour que Claude lise le débat sans copier-coller :
+- soit le débat tourne directement dans le projet Claude (clé OpenRouter enregistrée
+  dans les réglages du projet) ;
+- soit tu le lances sur ton Mac, puis tu pousses le résultat :
+  `git add direct/hippo_council_logs && git commit -m "Débat H-047" && git push`,
+  et tu dis à Claude « lis le débat H-047 ». Claude écrit `cadrage_H-047.json` dans
+  le même dossier ; après `git pull`, tu lances la phase 2.

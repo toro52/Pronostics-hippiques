@@ -23,7 +23,10 @@ Règles communes, non négociables :
 Organisation du conseil :
 - Claude = le cerveau (architecte). Il reçoit le bundle dans le chat, tranche, et produit le
   CADRAGE CLAUDE (JSON). Il n'est pas appelé par le script.
-- Qwen = le mathématicien. Kimi = le philosophe. DeepSeek = l'expert hippique et contradicteur.
+- Le mathématicien (section QWEN), le philosophe (section KIMI), l'expert hippique et
+  contradicteur (section RED TEAM). Les noms de section sont des emplacements : le modèle
+  réellement appelé pour chacun est choisi dans hippo_council_hybrid_config.json.
+- Dans le débat, chaque membre lit les réponses des deux autres et réagit.
 - Analyse = le codeur, en phase 2, à partir du cadrage validé.
 
 Format de réponse : UN SEUL objet JSON valide, sans texte autour, en français.
