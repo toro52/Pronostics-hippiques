@@ -1,0 +1,13 @@
+{
+  "statut": "CORRECTION_REQUISE",
+  "reformulation": "« Briser le plafond de verre » est un objectif, pas une hypothèse : Qwen et Kimi concluent NON_TESTABLE, à raison. Il faut une piste précise #H-NNN, écrite avant tout code : quoi (variable ou règle de ticket), sur quelles courses (Quinté+ 2026, ~322 c. disponibles), quelle mesure (5/5, 4/5+, ROI réel, top 5 face à la chance v8), quel seuil.",
+  "regle_proposee": {},
+  "corrections": [
+    "Angles déjà fermés, à ne pas rouvrir sous un autre nom : remplacer le 5e v8 par un « intrus » 6-10 (#A-021 : 32 % vs 50 %, ROI −45 % → −60 %) ; entraîneur changé ≤ 30 j (#A-021/#A-023 : rien ou négatif) ; config miroir (#A-021 : déjà dans la v8) ; algorithme bayésien + entropie + gap (#A-022/#A-023).",
+    "Seule lueur existante : flag « plafond de gains » (+1,4 pt vs v8, z +2,1, mais H2 +0,6 seulement). #A-021 propose d'en faire une VARIABLE d'une future v9 (avec les conditions de course), pas une règle de ticket.",
+    "Piste ticket déjà suggérée par Analyse (#A-021) : AJOUTER en 6e cheval un 6-10 flaggé plafond, sans jamais retirer le 5e v8. À n'ouvrir que sur décision de Toro.",
+    "Kimi rappelle l'objection de marché : une piste qui ne bat pas la cote finale (jouable = cote de référence) n'est pas un gain, même si elle bat la v8.",
+    "L'expert hippique (Red Team) n'a pas répondu (GLM saturé, secours vide) : débat à refaire à 3 avant de figer une règle."
+  ],
+  "hash_rules": "sha256:44136fa355b3678a"
+}
