@@ -82,3 +82,15 @@ Pour que Claude lise le débat sans copier-coller :
   `git add direct/hippo_council_logs && git commit -m "Débat H-047" && git push`,
   et tu dis à Claude « lis le débat H-047 ». Claude écrit `cadrage_H-047.json` dans
   le même dossier ; après `git pull`, tu lances la phase 2.
+
+## Dans le projet Claude « Analyse » (depuis le 24/12/2026)
+
+- Claude lance le débat lui-même dans le cloud : la clé OpenRouter y est déjà branchée
+  (le réseau du projet l'ajoute), il suffit de `OPENROUTER_API_KEY=sk-or-v1-proxy`.
+  Salut n'a aucune clé à coller nulle part.
+- **Modèles gratuits seulement** (règle de Salut, 24/12) : tout modèle sans `:free` est refusé
+  avant l'appel.
+- Chaque rôle a un modèle principal et une liste `secours` d'autres familles (Nvidia, Google,
+  Z-ai, Prime Intellect). Le modèle réellement servi est écrit à chaque réponse (`_modele`) :
+  les noms qwen/kimi/deepseek du code ne sont que des noms de rôles.
+- Saturation fréquente des `:free` : deux nouveaux essais par modèle (20 s, 60 s), puis secours.

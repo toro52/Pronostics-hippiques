@@ -28,10 +28,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hippo_council_hybrid as hc  # noqa: E402  (réutilise appels, parsing et garde-fous)
 
 ROLES = ("qwen", "kimi", "deepseek")
+# Les clés qwen/kimi/deepseek ne sont que des noms de rôles : le vrai modèle est noté à chaque réponse.
 NOMS = {
-    "qwen": "QWEN (Mathématicien)",
-    "kimi": "KIMI (Philosophe)",
-    "deepseek": "DEEPSEEK (Expert hippique / Red Team)",
+    "qwen": "Mathématicien",
+    "kimi": "Philosophe",
+    "deepseek": "Expert hippique / Red Team",
 }
 
 REACTION = """## Tour {tour} du débat
@@ -66,33 +67,32 @@ def prompt_tour(h_id, question, context, tour, role, precedent):
     )
 
 
-ATTENTES_429 = (30,)  # les modèles :free sont souvent saturés ; un seul nouvel essai pour ménager le quota
+ATTENTES_429 = (20, 60)  # les :free sont souvent saturés : deux nouveaux essais par modèle
 
 
 def appel_avec_reprise(cfg, role, system_prompt, user):
-    """Réessaie après une saturation (HTTP 429), puis passe au modèle "secours" du rôle s'il existe.
-    Toute autre erreur est rendue telle quelle."""
-    secours = cfg["roles"][role].get("secours")
-    for attente in ATTENTES_429 + (None,):
-        try:
-            return hc.extract_json(hc.call_role(cfg, role, system_prompt, user))
-        except Exception as e:
-            err = str(e)
-            if "HTTP 429" not in err:
-                return {"_error": err}
-            if attente is None:
-                break
-            print(f"    {role} saturé, nouvel essai dans {attente} s")
-            time.sleep(attente)
-    if not secours:
-        return {"_error": err}
-    print(f"    {role} toujours saturé → modèle de secours {secours}")
-    cfg2 = {**cfg, "roles": {**cfg["roles"], role: {**cfg["roles"][role], "model": secours}}}
-    try:
-        res = hc.extract_json(hc.call_role(cfg2, role, system_prompt, user))
-    except Exception as e:
-        return {"_error": str(e)}
-    return {"_modele_secours": secours, **res}
+    """Essaie le modèle du rôle puis ses secours (liste, autres familles si possible).
+    Chaque modèle saturé (429) ou introuvable (404) est réessayé puis abandonné.
+    Le modèle réellement servi est noté dans la réponse (_modele)."""
+    sec = cfg["roles"][role].get("secours") or []
+    modeles = [cfg["roles"][role]["model"]] + ([sec] if isinstance(sec, str) else list(sec))
+    err = ""
+    for m in modeles:
+        cfg2 = {**cfg, "roles": {**cfg["roles"], role: {**cfg["roles"][role], "model": m}}}
+        for attente in ATTENTES_429 + (None,):
+            try:
+                res = hc.extract_json(hc.call_role(cfg2, role, system_prompt, user))
+                return {"_modele": hc.DERNIER_MODELE or m, **res}
+            except Exception as e:
+                err = str(e)
+                if '"code": 404' in err or "HTTP 404" in err:
+                    break  # modèle retiré : secours suivant tout de suite
+                if "429" not in err or attente is None:
+                    break
+                print(f"    {role} ({m}) saturé, nouvel essai dans {attente} s")
+                time.sleep(attente)
+        print(f"    {role} : {m} indisponible, secours suivant")
+    return {"_error": err, "_modeles_essayes": modeles}
 
 
 def debat(cfg, question, h_id, tours=2, dry_run=False):
@@ -140,7 +140,7 @@ def ecrire_debat(cfg, res):
     for i, tour in enumerate(res["tours"], 1):
         lignes += [f"## Tour {i} — " + ("réponses seules" if i == 1 else "réactions"), ""]
         for r in ROLES:
-            lignes += [f"### {NOMS[r]} — {cfg['roles'][r]['model']}", "```json",
+            lignes += [f"### {NOMS[r]} — {tour[r].get('_modele', 'aucune réponse')}", "```json",
                        json.dumps(tour[r], ensure_ascii=False, indent=2), "```", ""]
     lignes += [
         "## Pour Claude (le cerveau)",

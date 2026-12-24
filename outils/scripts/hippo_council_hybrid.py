@@ -57,8 +57,14 @@ def http_post_json(url, headers, payload, timeout=90):
 # 2. Appel OpenRouter
 # ============================================================
 
+DERNIER_MODELE = None
+
+
 def call_role(cfg, role_name, system_prompt, user_prompt):
     role_cfg = cfg["roles"][role_name]
+    if not role_cfg["model"].endswith(":free"):
+        # règle de Salut (24/12) : modèles gratuits seulement, jamais de crédit dépensé
+        raise RuntimeError(f"Modèle payant refusé : {role_cfg['model']} (seuls les :free sont permis)")
     gw = cfg["gateways"]["openrouter"]
     api_key = os.environ.get(gw["api_key_env"])
     if not api_key:
@@ -84,6 +90,8 @@ def call_role(cfg, role_name, system_prompt, user_prompt):
                           timeout=cfg["limits"]["timeout_s"])
     if "choices" not in resp:
         raise RuntimeError(f"Réponse inattendue : {json.dumps(resp)[:400]}")
+    global DERNIER_MODELE
+    DERNIER_MODELE = resp.get("model", role_cfg["model"])  # modèle réellement servi
     return resp["choices"][0]["message"]["content"]
 
 
