@@ -41,11 +41,11 @@ Voici les dernières réponses des deux autres membres du conseil :
 {autres}
 
 Lis-les et réagis, toujours dans ton rôle. Dis avec quoi tu es d'accord, ce que tu contestes
-(avec une raison vérifiable), pose une question précise à un autre membre si besoin, puis
-donne ta position révisée. Réponds avec UN SEUL objet JSON :
+(avec une raison vérifiable), puis donne ta proposition révisée : ta meilleure réponse concrète
+à la question, améliorée par ce que les autres ont apporté. Ne juge pas la question, réponds-y. Réponds avec UN SEUL objet JSON :
 {{"role": "{role}", "d_accord_avec": ["..."], "desaccords": ["..."],
  "questions_aux_autres": {{"<qwen|kimi|deepseek>": "..."}},
- "position_revisee": "...", "verdict": "..."}}"""
+ "proposition_revisee": "...", "idee_retenue_des_autres": "..."}}"""
 
 
 def prompt_tour(h_id, question, context, tour, role, precedent):
