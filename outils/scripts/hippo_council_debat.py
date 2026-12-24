@@ -18,6 +18,7 @@ Usage :
 """
 
 import argparse
+import concurrent.futures
 import json
 import sys
 import time
@@ -66,7 +67,23 @@ def prompt_tour(h_id, question, context, tour, role, precedent):
     )
 
 
-ATTENTES_429 = (30,)  # les modèles :free sont souvent saturés ; un seul nouvel essai pour ménager le quota
+DUREE_MAX_S = 900  # urlopen ne borne que chaque lecture : un modèle gratuit peut « répondre » sans fin
+ATTENTES_429 = (30, 90)  # les modèles :free sont souvent saturés quelques minutes
+
+
+def appel_borne(cfg, role, system_prompt, user):
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+    fut = ex.submit(hc.call_role, cfg, role, system_prompt, user)
+    try:
+        brut = fut.result(timeout=DUREE_MAX_S)
+        res = hc.extract_json(brut)
+        if res.get("_parse_error"):
+            res["_raw"] = brut  # garder tout le texte : extract_json le coupe à 600 caractères
+        return res
+    except concurrent.futures.TimeoutError:
+        raise RuntimeError(f"pas de réponse après {DUREE_MAX_S} s")
+    finally:
+        ex.shutdown(wait=False)
 
 
 def appel_avec_reprise(cfg, role, system_prompt, user):
@@ -75,7 +92,7 @@ def appel_avec_reprise(cfg, role, system_prompt, user):
     secours = cfg["roles"][role].get("secours")
     for attente in ATTENTES_429 + (None,):
         try:
-            return hc.extract_json(hc.call_role(cfg, role, system_prompt, user))
+            return appel_borne(cfg, role, system_prompt, user)
         except Exception as e:
             err = str(e)
             if "HTTP 429" not in err:
@@ -89,10 +106,18 @@ def appel_avec_reprise(cfg, role, system_prompt, user):
     print(f"    {role} toujours saturé → modèle de secours {secours}")
     cfg2 = {**cfg, "roles": {**cfg["roles"], role: {**cfg["roles"][role], "model": secours}}}
     try:
-        res = hc.extract_json(hc.call_role(cfg2, role, system_prompt, user))
+        res = appel_borne(cfg2, role, system_prompt, user)
     except Exception as e:
         return {"_error": str(e)}
     return {"_modele_secours": secours, **res}
+
+
+def sauver_partiel(cfg, h_id, historique):
+    """Garde les réponses déjà obtenues si le débat est interrompu."""
+    d = Path(cfg["paths"]["logs_dir"])
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"debat_{h_id}_partiel.json").write_text(
+        json.dumps(historique, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def debat(cfg, question, h_id, tours=2, dry_run=False):
@@ -115,6 +140,7 @@ def debat(cfg, question, h_id, tours=2, dry_run=False):
             res[role] = appel_avec_reprise(cfg, role, roles_md[role], user)
             time.sleep(cfg["limits"]["sleep_between_calls_s"])
         historique.append(res)
+        sauver_partiel(cfg, h_id, historique)
 
     return {
         **base,
