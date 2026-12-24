@@ -1,21 +1,21 @@
 {
-"maj": "2026-12-23T22:06+00:00",
+"maj": "2026-12-24T22:06+00:00",
 "tests": [
 {
 "nom": "Placé désaccord",
 "pari": "Simple placé 1 €",
-"n": 107,
+"n": 108,
 "cible": 300,
-"roi": 29.5,
-"rep": -19.2,
+"roi": 28.3,
+"rep": -20.4,
 "rep_nom": "témoin même cote",
-"z": 2.31,
+"z": 2.33,
 "etat": "en cours"
 },
 {
 "nom": "Driver-entraîneur (Trio)",
 "pari": "Trio 1 €",
-"n": 1,
+"n": 2,
 "cible": 120,
 "roi": -100.0,
 "rep": -100.0,
@@ -26,9 +26,9 @@
 {
 "nom": "Driver-entraîneur (placé)",
 "pari": "Simple placé 1 €",
-"n": 4,
+"n": 10,
 "cible": 200,
-"roi": 92.5,
+"roi": 59.0,
 "rep": null,
 "rep_nom": null,
 "z": null,
@@ -48,10 +48,10 @@
 {
 "nom": "Oublié du PMU",
 "pari": "Simple placé 1 €",
-"n": 16,
+"n": 19,
 "cible": 300,
-"roi": -9.4,
-"rep": -12.5,
+"roi": -1.1,
+"rep": -9.6,
 "rep_nom": "témoin",
 "z": null,
 "etat": "en cours"
@@ -59,9 +59,9 @@
 {
 "nom": "Couplé 300 km",
 "pari": "Couplé gagnant 1 €",
-"n": 92,
+"n": 93,
 "cible": 600,
-"roi": -26.1,
+"roi": -26.9,
 "rep": null,
 "rep_nom": null,
 "z": null,
@@ -103,23 +103,23 @@
 {
 "nom": "SG réseau+v8",
 "pari": "Simple gagnant 1 €",
-"n": 251,
+"n": 267,
 "cible": 600,
-"roi": -5.4,
-"rep": -9.1,
+"roi": -7.5,
+"rep": -12.7,
 "rep_nom": "1er v8",
-"z": 0.53,
+"z": 0.76,
 "etat": "en cours"
 },
 {
 "nom": "Ajustement Claude",
 "pari": "ordre ±2 rangs (sans mise)",
-"n": 89,
+"n": 105,
 "cible": 300,
 "roi": null,
 "rep": null,
 "rep_nom": null,
-"z": 0.81,
+"z": 0.39,
 "etat": "en cours"
 }
 ]
