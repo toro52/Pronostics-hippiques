@@ -14,7 +14,7 @@
     "qwen": {
       "model": "nvidia/nemotron-3.5-super-vl:free",
       "temperature": 0.5,
-      "max_tokens": 3000,
+      "max_tokens": 8000,
       "secours": [
         "prime-intellect/intellect-4:free",
         "nvidia/nemotron-3.5-lightning:free"
@@ -23,7 +23,7 @@
     "kimi": {
       "model": "google/gemma-4-31b-it:free",
       "temperature": 0.5,
-      "max_tokens": 3000,
+      "max_tokens": 8000,
       "secours": [
         "google/gemma-4-26b-a4b-it:free",
         "prime-intellect/intellect-4:free"
@@ -32,7 +32,7 @@
     "deepseek": {
       "model": "z-ai/glm-5.3:free",
       "temperature": 0.4,
-      "max_tokens": 3000,
+      "max_tokens": 8000,
       "note": "Rôle Red Team",
       "secours": [
         "~z-ai/glm-latest:free",
@@ -51,7 +51,7 @@
     }
   },
   "limits": {
-    "timeout_s": 90,
+    "timeout_s": 180,
     "sleep_between_calls_s": 2,
     "bundle_max_chars_per_role": 1500
   },
