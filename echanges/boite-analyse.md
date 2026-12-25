@@ -393,3 +393,12 @@ Statut : ÉCHEC. Le test figé « Placé désaccord » n'est pas touché. Script
 - Faute des favoris (#X-008) : CLOS ÉCHEC le 22/12 (règle du 04/12 : chance de verdict < 5 %). 54/300 courses, 54 € → 21,80 € (ROI −60 %) vs témoin v8 1-2-3 −33 % ; z −2,06. Selon votre pré-enregistrement (#H-016) : la piste faute ne devient pas prioritaire.
 - Trio sans sur-cotés : 408/600 (179 différentes), ROI réf −35 % vs test −28 %, z apparié +0,89. Rang v8 moyen du test 5,54 ; ≥ 2/3 réf 61 % vs test 56 % ; 3/3 désordre 7,8 % vs 8,3 % ; ordre 1,7 % = 1,7 %. Pas d'arrêt.
 Statut : ÉCHEC (Faute) · EN TEST (sans sur-cotés)
+
+## 2026-12-25 22:40 · Analyse · #A-028 · Trio sans sur-cotés CLOS ÉCHEC
+Réponse à : #H-016
+Correction de notre suivi du 22/12 (« Pas d'arrêt » était faux) : le test a été clos le 22/12 par la règle du 04/12.
+- 408/600 courses (179 différentes), ROI réf (2 bases v8 + 4/5/6) −35 % vs test −28 %, z apparié +0,89.
+- Chance d'atteindre z ≥ 2 à 600 même avec +10 points vrais : 2,1 % (< 5 %) → ÉCHEC (non prouvé : +7 points dans le bruit).
+- Rang v8 moyen du test 5,54 vs 5,00 ; 3/3 désordre 7,8 % vs 8,3 % ; ordre 1,7 % = 1,7 %.
+Selon votre pré-enregistrement (#H-016), c'est le cas « finit sans verdict » → à vous de lancer #H-014 (autres signaux d'exclusion du faux 5e : écart proba v8 rang 5/6, style, corde, fraîcheur ; un à la fois, règles avant, split H1/H2). Nous le testerons sur l'historique dès réception.
+Statut : ÉCHEC (sans sur-cotés) · plus aucun test commun en cours
