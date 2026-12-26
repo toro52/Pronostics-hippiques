@@ -21,9 +21,10 @@ for q in "$@"; do case $q in
   temps) for m in $(mois_de $P/collecte/temps); do tar_si_change $P/collecte/temps $m "$D/collecte/temps/$m.tar.xz"; done ;;
   cloud:*) j=${q#cloud:}; [ -f $P/collecte/cloud/$j.json ] && xz_si_change $P/collecte/cloud/$j.json "$D/collecte/cloud/$j.json.xz"
            # 25/12 (accord Salut) : journal horodaté avant départ du test « Placé désaccord » (traçabilité seule, règle figée inchangée)
+           # journal_pd doit être dans le sparse-checkout, sinon « git add -A » de pousser_donnees.sh échoue et AUCUN relevé n'est poussé (bug du 25/12)
            V8=$P/etudes/ia_v7/direct/pronos_v8_$j.json
            if [ ! -s $V8 ]; then { git -C "$D" fetch -q --depth 1 origin donnees && git -C "$D" show FETCH_HEAD:sorties/ia_v7/pronos_v8_$j.json > $V8; } 2>/dev/null || rm -f $V8; fi
-           if [ -s $V8 ]; then mkdir -p "$D/journal_pd"; python3 $P/etudes/desaccord_h023/journal/journal_pd.py $V8 "$D/journal_pd/$j.jsonl" $j >&2 || echo JOURNAL_PD_ERREUR >&2; fi ;;
+           if [ -s $V8 ] && git -C "$D" sparse-checkout add journal_pd >/dev/null 2>&1; then mkdir -p "$D/journal_pd"; python3 $P/etudes/desaccord_h023/journal/journal_pd.py $V8 "$D/journal_pd/$j.jsonl" $j >&2 || echo JOURNAL_PD_ERREUR >&2; fi ;;
   sorties:*) j=${q#sorties:}; mkdir -p "$D/sorties/ia_v7"; for f in $P/etudes/ia_v7/direct/*_$j.json; do [ -f "$f" ] && cp "$f" "$D/sorties/ia_v7/"; done ;;
 esac; done
 echo EMBALLE_OK
