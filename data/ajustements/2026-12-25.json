@@ -1,0 +1,365 @@
+{
+ "R1C2": {
+  "gel": "2026-12-25T12:54",
+  "quinte": false,
+  "formule": [
+   12,
+   3,
+   11,
+   2,
+   10,
+   13,
+   14,
+   4,
+   5,
+   9,
+   1,
+   8,
+   6,
+   7
+  ],
+  "ordre": [
+   12,
+   3,
+   11,
+   2,
+   10,
+   13,
+   14,
+   5,
+   1,
+   4,
+   9,
+   8,
+   6,
+   7
+  ],
+  "raisons": {
+   "5": "chance de gagner 4,7 % contre 3,9 % au n°4, rang sans cotes 6 contre 10",
+   "1": "chance de gagner 5,0 % et rang sans cotes 9, au-dessus des n°4 et n°9",
+   "4": "chance de gagner 3,9 % seulement, rang sans cotes 10, cote stable à 24-25"
+  },
+  "avis": "n°1 remonte au 9e rang, n°4 recule"
+ },
+ "R1C3": {
+  "gel": "2026-12-25T12:54",
+  "quinte": false,
+  "formule": [
+   10,
+   7,
+   5,
+   9,
+   3,
+   8,
+   2,
+   6,
+   1,
+   4
+  ],
+  "ordre": [
+   10,
+   7,
+   5,
+   8,
+   9,
+   3,
+   2,
+   1,
+   6,
+   4
+  ],
+  "raisons": {
+   "8": "chance de gagner 9,4 % contre 8,2 % au n°9 et 5,2 % au n°3, rang sans cotes 4",
+   "1": "chance de gagner 2,1 % contre 1,6 % au n°6, rang sans cotes 8 contre 9"
+  },
+  "avis": "n°8 remonte au 4e rang"
+ },
+ "R2C3": {
+  "gel": "2026-12-25T12:54",
+  "quinte": false,
+  "formule": [
+   3,
+   7,
+   1,
+   5,
+   4,
+   6,
+   2
+  ],
+  "ordre": [
+   3,
+   7,
+   1,
+   5,
+   6,
+   4,
+   2
+  ],
+  "raisons": {
+   "6": "chance de gagner 6,0 % contre 5,3 % au n°4 dont la cote monte 8,5→14, rang sans cotes 5 contre 6"
+  },
+  "avis": "n°6 passe devant le n°4"
+ },
+ "R2C4": {
+  "gel": "2026-12-25T12:54",
+  "quinte": false,
+  "formule": [
+   8,
+   2,
+   3,
+   7,
+   1,
+   9,
+   5,
+   6,
+   4
+  ],
+  "ordre": [
+   8,
+   2,
+   3,
+   1,
+   7,
+   9,
+   6,
+   5,
+   4
+  ],
+  "raisons": {
+   "1": "cote en baisse 9,2→8,5, chance de gagner 9,5 % contre 8,4 % au n°7, rang sans cotes 4 contre 5",
+   "6": "cote en baisse 18→15 alors que le n°5 monte 10→16 ; chance de gagner 5,3 % contre 4,3 %, rang sans cotes 7 contre 8"
+  },
+  "avis": "n°1 devant le n°7, n°6 devant le n°5"
+ },
+ "R1C4": {
+  "gel": "2026-12-25T13:55",
+  "quinte": false,
+  "formule": [
+   10,
+   1,
+   9,
+   6,
+   11,
+   8,
+   5,
+   2,
+   13,
+   12,
+   4,
+   3,
+   7
+  ],
+  "ordre": [
+   10,
+   1,
+   9,
+   6,
+   11,
+   8,
+   5,
+   2,
+   13,
+   4,
+   12,
+   3,
+   7
+  ],
+  "raisons": {
+   "4": "chance de gagner 3,2 % contre 3,0 % au n°12 dont la cote monte 17→28, rang sans cotes 9 contre 10"
+  },
+  "avis": "n°4 passe devant le n°12"
+ },
+ "R2C6": {
+  "gel": "2026-12-25T13:55",
+  "quinte": false,
+  "formule": [
+   1,
+   5,
+   6,
+   4,
+   2,
+   9,
+   7,
+   3,
+   10,
+   8
+  ],
+  "ordre": [
+   1,
+   4,
+   2,
+   5,
+   6,
+   7,
+   9,
+   3,
+   10,
+   8
+  ],
+  "raisons": {
+   "4": "chance de gagner 12,0 %, rang sans cotes 3, au-dessus des n°5 et n°6",
+   "2": "chance de gagner 13,1 % (2e du champ) et rang sans cotes 2",
+   "5": "rang sans cotes 6 et chance de gagner 10,0 %, la plus faible des cinq premiers",
+   "6": "cote en hausse 6,5→7,2, chance de gagner 11,7 % sous celles des n°4 et n°2, rang sans cotes 5",
+   "7": "cote en nette baisse 11→8,3, chance de gagner 10,2 % contre 8,5 % au n°9, rang sans cotes 4"
+  },
+  "avis": "n°4 et n°2 passent 2e et 3e ; n°5 recule au 4e rang"
+ },
+ "R1C6": {
+  "gel": "2026-12-25T14:50",
+  "quinte": false,
+  "formule": [
+   5,
+   6,
+   8,
+   7,
+   3,
+   10,
+   4,
+   2,
+   9,
+   1
+  ],
+  "ordre": [
+   5,
+   8,
+   6,
+   7,
+   3,
+   4,
+   10,
+   2,
+   9,
+   1
+  ],
+  "raisons": {
+   "8": "cote en baisse 10→7,8 alors que le n°6 monte 6,4→7,7 ; chance de gagner 12,1 % contre 10,1 %",
+   "4": "cote en baisse 14→13 alors que le n°10 monte 12→15 ; chance de gagner 5,9 % contre 4,9 %"
+  },
+  "avis": "n°8 passe 2e, n°4 devant le n°10"
+ },
+ "R2C7": {
+  "gel": "2026-12-25T14:50",
+  "quinte": false,
+  "formule": [
+   2,
+   11,
+   1,
+   12,
+   15,
+   7,
+   4,
+   10,
+   14,
+   3,
+   13,
+   9,
+   8,
+   5
+  ],
+  "ordre": [
+   2,
+   1,
+   11,
+   12,
+   15,
+   7,
+   4,
+   10,
+   3,
+   14,
+   13,
+   9,
+   8,
+   5
+  ],
+  "raisons": {
+   "1": "cote en baisse 7,3→5,2, chance de gagner 15,7 % contre 10,8 % au n°11, rang sans cotes 2",
+   "3": "chance de gagner 2,8 % contre 1,8 % au n°14, rang sans cotes 9 contre 11"
+  },
+  "avis": "n°1 passe 2e, n°3 devant le n°14"
+ },
+ "R1C7": {
+  "gel": "2026-12-25T15:54",
+  "quinte": false,
+  "formule": [
+   12,
+   9,
+   5,
+   6,
+   2,
+   11,
+   8,
+   4,
+   10,
+   3,
+   13,
+   7,
+   1
+  ],
+  "ordre": [
+   12,
+   6,
+   9,
+   5,
+   2,
+   11,
+   8,
+   4,
+   10,
+   3,
+   13,
+   7,
+   1
+  ],
+  "raisons": {
+   "6": "cote en baisse 9,1→7,3 alors que les n°9 et n°5 montent ; chance de gagner 12,2 %, la 2e du champ"
+  },
+  "avis": "n°6 passe 2e"
+ },
+ "R1C8": {
+  "gel": "2026-12-25T15:54",
+  "quinte": false,
+  "formule": [
+   1,
+   7,
+   6,
+   14,
+   11,
+   3,
+   16,
+   2,
+   5,
+   15,
+   4,
+   9,
+   8,
+   10,
+   12,
+   13
+  ],
+  "ordre": [
+   1,
+   6,
+   7,
+   14,
+   11,
+   3,
+   16,
+   2,
+   15,
+   5,
+   4,
+   9,
+   8,
+   10,
+   12,
+   13
+  ],
+  "raisons": {
+   "6": "cote en très nette baisse 11→6,5, chance de gagner 15,1 % contre 14,3 % au n°7",
+   "15": "chance de gagner 3,2 % contre 2,8 % au n°5, rang sans cotes 9 contre 11"
+  },
+  "avis": "n°6 passe 2e, n°15 devant le n°5"
+ }
+}
