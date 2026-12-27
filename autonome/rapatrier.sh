@@ -13,6 +13,9 @@ for f in $T/sorties/ia_v7/*.json; do c=$P/etudes/ia_v7/direct/$(basename "$f")
   if [ ! -e "$c" ]; then cp "$f" "$c"; echo "v8 reprise : $(basename "$c")"; j=$(basename "$f" .json); ajoute ${j: -8}; fi; done
 for f in $T/collecte/cloud/*.json.xz; do j=$(basename "$f" .json.xz); c=$P/collecte/cloud/$j.json
   if [ ! -e "$c" ]; then xz -dc "$f" > "$c"; echo "relevés repris : $j"; ajoute $j; fi; done
+# 27/12 : avis Equidia collectés par GitHub (jours absents ici) ; avant, ils restaient sur la branche donnees
+for a in $T/collecte/equidia/2*.tar.xz; do for f in $(tar -tJf "$a" | grep '\.jsonl$'); do
+  [ -e $P/collecte/equidia/$f ] || { tar -xJf "$a" -C $P/collecte/equidia "$f" "$f.done" 2>/dev/null || tar -xJf "$a" -C $P/collecte/equidia "$f"; echo "Equidia repris : $f"; }; done; done
 (cd $P/automatisation && python3 historique_pmu.py $(date -d '30 days ago' +%F) $(date -d yesterday +%F) | tail -2)
 for j in $JOURS; do
   [ "$j" -lt "$AUJ" ] && [ -e $P/etudes/ia_v7/direct/pronos_v8_$j.json ] && [ -e $P/collecte/cloud/$j.json ] || continue
