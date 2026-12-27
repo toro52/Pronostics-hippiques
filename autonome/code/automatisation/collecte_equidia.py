@@ -5,7 +5,7 @@
 # Usage : python3 -I collecte_equidia.py DEBUT FIN [pause_s]   (dates AAAA-MM-JJ ; FIN → DEBUT si DEBUT > FIN : ordre inverse)
 # Courses : FR ≥ 8 partants d'après historique/ (jour J : programme PMU). Jour déjà fait (fichier .done) sauté.
 import json, sys, os, time, datetime as dt, urllib.request, glob
-OUT = "/mnt/project-files/collecte/equidia"; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("EQ_OUT", "/mnt/project-files/collecte/equidia"); os.makedirs(OUT, exist_ok=True)  # 27/12 : EQ_OUT pour essai
 UA = {"User-Agent": "Mozilla/5.0 (collecte personnelle, 1 page/2 s)"}
 def get(u):
     for i in range(3):
@@ -69,5 +69,6 @@ while (d <= d1) if step > 0 else (d >= d1):
                 if not S: continue
                 P = extraire(S)
                 if P: fo.write(json.dumps({"date": ds, "R": R, "C": C, "p": P}, ensure_ascii=False, separators=(",", ":")) + "\n"); n += 1
-        open(fn + ".done", "w").write(str(n)); print(ds, n, flush=True)
+        if n: open(fn + ".done", "w").write(str(n))  # 27/12 : jour vide = pas de .done, pour pouvoir réessayer
+        print(ds, n, flush=True)
     d += dt.timedelta(days=step)
