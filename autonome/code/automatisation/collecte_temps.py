@@ -6,7 +6,7 @@ Sortie : /mnt/project-files/collecte/temps/AAAAMMJJ.json
 
 - Trot Vincennes / Enghien : bloc « trackings » de la page LeTrot
   (réduction km par tronçon de 500 m, 1 000 et 500 derniers mètres).
-- Galop (plat, haies, steeple) : PDF « Statistiques Tracking » France Galop
+- [ARRÊTÉ le 28/12/2026, CGU] Galop (plat, haies, steeple) : PDF « Statistiques Tracking » France Galop
   https://www7.france-galop.com/Casaques/Tracking//AAAAMMJJ<code PMU hippo><NN>_last_times_fr.pdf
   (temps à chaque tronçon de 200 m, vitesse max, 600 derniers m).
 - Terrain : pénétromètre PMU (valeur, intitulé, heure de mesure) + météo réunion.
@@ -193,7 +193,7 @@ def main():
                     if (C.get("letrot") or {}).get("statut") != "ok":
                         C["letrot"] = letrot(D.isoformat(), lt, c["numOrdre"])
                     n["trot"] += C["letrot"]["statut"] == "ok"
-                elif c.get("discipline") in GALOP and hip.get("code"):
+                elif False and c.get("discipline") in GALOP and hip.get("code"):  # 28/12/2026 (choix de Toro) : plus de lecture France Galop (CGU). Retour : collecte_temps.py.avant_2812
                     if (C.get("fg") or {}).get("statut") != "ok":
                         C["fg"] = fg_pdf(ymd, hip["code"], c["numOrdre"])
                     n["galop"] += C["fg"]["statut"] == "ok"
