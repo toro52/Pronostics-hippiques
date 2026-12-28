@@ -17,6 +17,8 @@ etudes/ia_v7/modele_v7_20261120.txt
 etudes/ia_v7/modele_v8_20261121.txt
 etudes/ia_v7/modele_v8se_20261228.txt
 etudes/ia_v7/couche_pmu_20261228.json
+etudes/ia_v7/modele_v8se_sansV_20261228.txt
+etudes/ia_v7/couche_pmu_sansV_20261228.json
 etudes/ia_v7/pmu_couche.py
 etudes/outsiders_v2/appli/ia_feats.js
 etudes/outsiders_v2/appli/ia_modele_final.txt
