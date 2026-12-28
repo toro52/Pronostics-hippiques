@@ -22,10 +22,11 @@ def pl(t5,n=4000,a=1.3):
     g=rng.gumbel(size=(n,m))+np.log(w); rk=np.argsort(-g,1); p=np.empty_like(rk); np.put_along_axis(p,rk,np.arange(m)[None,:].repeat(n,0),1); return p
   for _ in range(8): w*=np.clip(t5/np.maximum((pos(w)<min(5,m)).mean(0),1e-3),0.5,2)**0.8
   p=pos(w**a); return (p==0).mean(0),(p<3).mean(0)
-out['paris']={};out['val']={};out['tickets']={}
+out['paris']={};out['val']={};out['tickets']={};out['rang']={}  # 05/12 v8.3 : ordre v8 complet pour « Tous les tickets »
 for k,s in P.items():
   par=PAR.get(k,{}); v=sorted(s,key=lambda n:-s[n][1])
   out['paris'][k]=[NOM.get(t,t) for t in par if t in NOM]
+  out['rang'][k]=v
   if len(v)<6: continue
   p1,p3=pl(np.array([s[n][1] for n in v])); out['val'][k]={n:[round(1000*p1[i]),round(1000*p3[i])] for i,n in enumerate(v)}
   T={}

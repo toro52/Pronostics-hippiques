@@ -1,7 +1,6 @@
 # Scripts recopiés de /mnt/project-files (chemins relatifs). Mettre à jour avec : bash autonome/maj_code.sh
 automatisation/historique_pmu.py
 automatisation/collecte_cloud.py
-automatisation/collecte_equidia.py
 automatisation/collecte_temps.py
 etudes/ia_v7/v8_du_jour.sh
 etudes/ia_v7/fetch_jour.py
@@ -16,6 +15,9 @@ etudes/ia_v7/modele_final.py
 etudes/ia_v7/modele_v8.py
 etudes/ia_v7/modele_v7_20261120.txt
 etudes/ia_v7/modele_v8_20261121.txt
+etudes/ia_v7/modele_v8se_20261228.txt
+etudes/ia_v7/couche_pmu_20261228.json
+etudes/ia_v7/pmu_couche.py
 etudes/outsiders_v2/appli/ia_feats.js
 etudes/outsiders_v2/appli/ia_modele_final.txt
 etudes/reprise_2211/tickets_jour.py
