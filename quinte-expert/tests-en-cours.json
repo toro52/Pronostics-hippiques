@@ -1,21 +1,21 @@
 {
-"maj": "2027-01-01T09:02+00:00",
+"maj": "2027-01-01T22:06+00:00",
 "tests": [
 {
 "nom": "Placé désaccord",
 "pari": "Simple placé 1 €",
-"n": 122,
+"n": 146,
 "cible": 300,
-"roi": 19.6,
-"rep": -20.0,
+"roi": 14.0,
+"rep": -21.5,
 "rep_nom": "témoin même cote",
-"z": 2.07,
+"z": 2.03,
 "etat": "en cours"
 },
 {
 "nom": "Driver-entraîneur (Trio)",
 "pari": "Trio 1 €",
-"n": 2,
+"n": 3,
 "cible": 120,
 "roi": -100.0,
 "rep": -100.0,
@@ -26,9 +26,9 @@
 {
 "nom": "Driver-entraîneur (placé)",
 "pari": "Simple placé 1 €",
-"n": 17,
+"n": 23,
 "cible": 200,
-"roi": 38.2,
+"roi": 10.0,
 "rep": null,
 "rep_nom": null,
 "z": null,
@@ -48,10 +48,10 @@
 {
 "nom": "Oublié du PMU",
 "pari": "Simple placé 1 €",
-"n": 38,
+"n": 48,
 "cible": 300,
-"roi": -34.7,
-"rep": -9.8,
+"roi": -43.1,
+"rep": -13.2,
 "rep_nom": "témoin",
 "z": null,
 "etat": "en cours"
@@ -70,23 +70,23 @@
 {
 "nom": "Faute des favoris",
 "pari": "Trio 1 € (trot)",
-"n": 54,
+"n": 57,
 "cible": 300,
-"roi": -59.6,
-"rep": -33.3,
+"roi": -61.8,
+"rep": -36.8,
 "rep_nom": "v8 1-2-3",
-"z": -2.06,
+"z": -2.25,
 "etat": "en cours"
 },
 {
 "nom": "Trio sans sur-cotés",
 "pari": "Trio 3 €",
-"n": 408,
+"n": 420,
 "cible": 600,
-"roi": -27.6,
-"rep": -35.4,
+"roi": -28.9,
+"rep": -36.6,
 "rep_nom": "ticket de référence",
-"z": 0.89,
+"z": 0.87,
 "etat": "en cours"
 },
 {
@@ -103,10 +103,10 @@
 {
 "nom": "SG réseau+v8",
 "pari": "Simple gagnant 1 €",
-"n": 409,
+"n": 425,
 "cible": 600,
 "roi": -7.5,
-"rep": -12.9,
+"rep": -12.8,
 "rep_nom": "1er v8",
 "z": 0.9,
 "etat": "en cours"
@@ -114,12 +114,12 @@
 {
 "nom": "Ajustement Claude",
 "pari": "ordre ±2 rangs (sans mise)",
-"n": 222,
+"n": 237,
 "cible": 300,
 "roi": null,
 "rep": null,
 "rep_nom": null,
-"z": 1.7,
+"z": 1.95,
 "etat": "en cours"
 }
 ]
