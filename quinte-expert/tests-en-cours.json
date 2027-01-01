@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-29T22:06+00:00",
+"maj": "2027-01-01T09:02+00:00",
 "tests": [
 {
 "nom": "Placé désaccord",
@@ -103,10 +103,10 @@
 {
 "nom": "SG réseau+v8",
 "pari": "Simple gagnant 1 €",
-"n": 379,
+"n": 409,
 "cible": 600,
-"roi": -5.8,
-"rep": -11.7,
+"roi": -7.5,
+"rep": -12.9,
 "rep_nom": "1er v8",
 "z": 0.9,
 "etat": "en cours"
@@ -114,12 +114,12 @@
 {
 "nom": "Ajustement Claude",
 "pari": "ordre ±2 rangs (sans mise)",
-"n": 201,
+"n": 222,
 "cible": 300,
 "roi": null,
 "rep": null,
 "rep_nom": null,
-"z": 1.48,
+"z": 1.7,
 "etat": "en cours"
 }
 ]
